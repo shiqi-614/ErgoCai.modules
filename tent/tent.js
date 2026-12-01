@@ -103,7 +103,9 @@ const main = async () => {
         .intersect(box(-BUMPER.d, BUMPER.d, -BUMPER.d, BUMPER.d, -BUMPER.h, 0))
     if (GLB) fs.writeFileSync(path.join(OUT, 'bumper.glb'), glb([{name: 'bumper', solid: bumper, rgb: [0.9, 0.93, 0.96]}]))
 
-    const parts = {seat, 'seat-mirrored': seat.mirror([0, 1, 0])}
+    // the mirror image built again from its triangles: manifold-3d 3.5.5's calculateNormals got a mirrored solid's
+    // normals wrong (seat-mirrored.glb showed in pieces), the same triangles read in anew get them right
+    const parts = {seat, 'seat-mirrored': new Manifold(seat.mirror([0, 1, 0]).getMesh())}
     for (const [name, solid] of Object.entries(parts)) {
         // printed on its bottom, the peg up
         fs.writeFileSync(path.join(OUT, `${name}.stl`), stl(solid.translate([0, 0, H]), `ErgoCai tent ${name} (manifold-3d)`))
