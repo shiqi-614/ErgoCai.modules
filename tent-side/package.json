@@ -1,0 +1,12 @@
+{
+  "name": "tent-side",
+  "private": true,
+  "description": "The side tenting feet's printed block and leg, which turn on a one-way ratchet (one block and one leg for a half's two feet, and their mirror images for the left half), written as STL and glTF by side.js, and their assembly guide (assembly/) drawn by guide.js",
+  "scripts": {
+    "build": "node side.js --glb",
+    "guide": "node guide.js"
+  },
+  "dependencies": {
+    "manifold-3d": "^3.5.5"
+  }
+}
