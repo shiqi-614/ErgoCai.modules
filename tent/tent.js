@@ -83,12 +83,17 @@ const main = async () => {
     const screw = solid => solid.subtract(disc(SCREW.hole, -H - 1, 1)).subtract(disc(SCREW.head, -H - 1, -H + SCREW.sink))
 
     const half = (SLOT.n * SLOT.w + (SLOT.n - 1) * SLOT.inner + 2 * SLOT.outer) / 2
-    let seat = Manifold.union([disc(2 * SEAT.boss, -H, 0), box(SEAT.x0, PIVOT.x + SEAT.front, SEAT.yc - half, SEAT.yc + half, -H, 0),
+    // where the slots start
+    const back = PIVOT.x - LEG.w / 2 - SLOT.room
+    const block = x1 => box(SEAT.x0, x1, SEAT.yc - half, SEAT.yc + half, -H, 0)
+    // the boss and the block behind the slots joined by their hull, which passes the screw beside the boss: a disc
+    // that only touched the block would hang on a thin neck with a sharp notch each side
+    let seat = Manifold.union([Manifold.hull([disc(2 * SEAT.boss, -H, 0), block(back)]), block(PIVOT.x + SEAT.front),
         disc(PEG.d, -1, PEG.h).translate([0, SEAT.yc, 0])])
     for (let i = 0; i < SLOT.n; i++) {
         const y0 = SEAT.yc - half + SLOT.outer + i * (SLOT.w + SLOT.inner)
         // over the pin, room round the leg's round end; under it, the slot's end a standing leg's back is on
-        seat = seat.subtract(box(PIVOT.x - LEG.w / 2 - SLOT.room, PIVOT.x + 99, y0, y0 + SLOT.w, PIVOT.z, 1))
+        seat = seat.subtract(box(back, PIVOT.x + 99, y0, y0 + SLOT.w, PIVOT.z, 1))
             .subtract(box(PIVOT.x - LEG.w / 2, PIVOT.x + 99, y0, y0 + SLOT.w, -H - 1, PIVOT.z + 0.01))
             // the plunger's hole, from the seat's back into the slot, on the line through the pin
             .subtract(Manifold.cylinder(PIVOT.x - SEAT.x0, PLUNGER.hole / 2, PLUNGER.hole / 2, SEGMENTS).rotate([0, 90, 0])
