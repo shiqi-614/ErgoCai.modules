@@ -690,7 +690,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ErgoCai.pretty:MountingHole_2.2mm_M2_DIN965"
+		(property "Footprint" "ErgoCai.pretty:MountingMark_M2"
 			(at 125.73 99.06 0)
 			(effects
 				(font
@@ -721,6 +721,70 @@
 			(project "screen-socket"
 				(path "/7d9f529f-598e-5317-b05e-ba8a29a5efcf"
 					(reference "SCR_H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 106.68 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b5c86b63-ddf4-5588-b62e-171a46c65ece")
+		(property "Reference" "SCR_H6"
+			(at 109.22 97.7899 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 109.22 100.3299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ErgoCai.pretty:MountingMark_M2"
+			(at 106.68 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 106.68 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 106.68 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "screen-socket"
+				(path "/7d9f529f-598e-5317-b05e-ba8a29a5efcf"
+					(reference "SCR_H6")
 					(unit 1)
 				)
 			)
@@ -821,7 +885,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ErgoCai.pretty:MountingHole_2.2mm_M2_DIN965"
+		(property "Footprint" "ErgoCai.pretty:MountingMark_M2"
 			(at 125.73 116.84 0)
 			(effects
 				(font
@@ -852,6 +916,70 @@
 			(project "screen-socket"
 				(path "/7d9f529f-598e-5317-b05e-ba8a29a5efcf"
 					(reference "SCR_H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 106.68 116.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "86932ce2-0c35-5514-929a-af6c7fe74f17")
+		(property "Reference" "SCR_H8"
+			(at 109.22 115.5699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 109.22 118.1099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ErgoCai.pretty:MountingMark_M2"
+			(at 106.68 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 106.68 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 106.68 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "screen-socket"
+				(path "/7d9f529f-598e-5317-b05e-ba8a29a5efcf"
+					(reference "SCR_H8")
 					(unit 1)
 				)
 			)
@@ -1126,7 +1254,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ErgoCai.pretty:MountingHole_2.2mm_M2_DIN965"
+		(property "Footprint" "ErgoCai.pretty:MountingMark_M2"
 			(at 125.73 107.95 0)
 			(effects
 				(font
@@ -1157,6 +1285,70 @@
 			(project "screen-socket"
 				(path "/7d9f529f-598e-5317-b05e-ba8a29a5efcf"
 					(reference "SCR_H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 106.68 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "36186311-1292-56ad-b920-7e31b08e60ef")
+		(property "Reference" "SCR_H7"
+			(at 109.22 106.6799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 109.22 109.2199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ErgoCai.pretty:MountingMark_M2"
+			(at 106.68 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 106.68 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 106.68 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "screen-socket"
+				(path "/7d9f529f-598e-5317-b05e-ba8a29a5efcf"
+					(reference "SCR_H7")
 					(unit 1)
 				)
 			)
@@ -1254,7 +1446,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ErgoCai.pretty:MountingHole_2.2mm_M2_DIN965"
+		(property "Footprint" "ErgoCai.pretty:MountingMark_M2"
 			(at 124.46 90.17 0)
 			(effects
 				(font
@@ -1285,6 +1477,70 @@
 			(project "screen-socket"
 				(path "/7d9f529f-598e-5317-b05e-ba8a29a5efcf"
 					(reference "SCR_H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 106.68 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c9a0250a-1661-5b39-949e-a46e34de0620")
+		(property "Reference" "SCR_H5"
+			(at 109.22 88.8999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 109.22 91.4399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ErgoCai.pretty:MountingMark_M2"
+			(at 106.68 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 106.68 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 106.68 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "screen-socket"
+				(path "/7d9f529f-598e-5317-b05e-ba8a29a5efcf"
+					(reference "SCR_H5")
 					(unit 1)
 				)
 			)
@@ -1357,7 +1613,7 @@
 			)
 		)
 	)
-	(text "Keyboard-side socket for the screen modules, e-paper/2.13inch (GDEY0213B74), oled/2.23inch (SSD1305) and oled/0.96inch\n(SSD1315): one outline, the same holes and FFC, mounted upright on M2 standoffs over the 18650. SCR_FPC1 sits on the\nkeyboard BACK, beyond the 18650 tail, facing the module: the 10P 0.5mm FFC leaves the module's tail, comes down\nthrough the slot in front of the entry and turns into it. Turned over, its pads are numbered the other way, so pin k\nmeets the module's FFC pin 11-k, and its labels are in reverse: each pad position keeps its net. SCR_BUSY also tells\nthe modules apart: the e-paper drives it low after a reset, the OLED holds it high through 1k, open without a module.\nAFD01 is bottom-contact on both boards -> use a same-side-contact (Type A) FFC."
+	(text "Keyboard-side socket for the screen modules, e-paper/2.13inch (GDEY0213B74), oled/2.23inch (SSD1305) and oled/0.96inch\n(SSD1315): the same FFC, each on four M2 standoffs over the 18650, on the case's top plate (SCR_H5-8: the e-paper's,\n23.3 x 64 mm apart; SCR_H1-4: the OLEDs', 23.3 x 68). SCR_FPC1 sits on the\nkeyboard BACK, beyond the 18650 tail, facing the module: the 10P 0.5mm FFC leaves the module's tail, comes down\nthrough the slot in front of the entry and turns into it. Turned over, its pads are numbered the other way, so pin k\nmeets the module's FFC pin 11-k, and its labels are in reverse: each pad position keeps its net. SCR_BUSY also tells\nthe modules apart: the e-paper drives it low after a reset, the OLED holds it high through 1k, open without a module.\nAFD01 is bottom-contact on both boards -> use a same-side-contact (Type A) FFC."
 		(exclude_from_sim no)
 		(at 80.01 146.05 0)
 		(effects
