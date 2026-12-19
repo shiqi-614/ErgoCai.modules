@@ -2,13 +2,15 @@
 # AFD01-S10FCA-00, 10P 0.5 mm, on the keyboard's back; turned over, its pin k meets the module's FFC pin 11-k). The
 # socket takes one module at a time, both with the same outline, holes and FFC:
 # - e-paper (e-paper/2.13inch): GDEY0213B74 (SSD1680, 4-wire SPI with BS1 to GND) and a WS2812B-Mini-V6 LED;
+# - OLED (oled/2.23inch): X223-2832ALBCG02-C24, 128 x 32 (SSD1305, 4-wire SPI; its 12 V from a TLV61046A boost on
+#   the module, enabled by RST, so it is off while the panel is in reset); no LED, BUSY held high;
 # - OLED (oled/0.96inch): X096-2864KSWPG01-H30, 128 x 64 (SSD1315, 4-wire SPI, its own charge pump); no LED, BUSY
-#   held high.
+#   held high. Firmware runs one OLED: its shield in zmk.shields (oled_ssd1305 or oled_ssd1315; both are mapped).
 # The copper is the 2.13inch-socket's, so a keyboard built with that socket takes either module. SCR_BUSY also tells
 # them apart: after a reset on SCR_RST the e-paper drives it low (its BUSY, idle), the OLED holds it high through 1k,
 # and it is open without a module.
 # For whatever assigns the MCU pins to these signals (kbplacer) and writes the ZMK pin config (shields
-# epaper_gdey0213b74, oled_ssd1315 and screen_detect in zmk-ergo-cai; the pins themselves in zmk-config). KicadGen
+# epaper_gdey0213b74, oled_ssd1305 and screen_detect in zmk-ergo-cai; the pins themselves in zmk-config). KicadGen
 # puts it into the project next to screen-socket.kicad_sch; kbplacer finds it from the sheet file of the socket's
 # footprints.
 # - zmk: the west project that has the shields, and shields, the module choices. detect: the shield that resets the
@@ -28,7 +30,7 @@
 #        would drive P0 pins only. The layer colours are layer_led's colors.
 zmk:
   module: {name: zmk-ergo-cai, url: https://github.com/shiqi-614/zmk-ergo-cai, revision: main}
-  shields: [epaper_gdey0213b74, oled_ssd1315]
+  shields: [epaper_gdey0213b74, oled_ssd1305]
   detect: screen_detect
 footprint: SCR_FPC1
 connector: JUSHUO AFD01-S10FCA-00
@@ -50,36 +52,43 @@ signals:
     needs: fast
     zmk:
       epaper_gdey0213b74: {pinctrl: [spi2_default, spi2_sleep], psel: SPIM_SCK}
+      oled_ssd1305: {pinctrl: [spi2_default, spi2_sleep], psel: SPIM_SCK}
       oled_ssd1315: {pinctrl: [spi2_default, spi2_sleep], psel: SPIM_SCK}
   SCR_DIN:
     needs: fast
     zmk:
       epaper_gdey0213b74: {pinctrl: [spi2_default, spi2_sleep], psel: SPIM_MOSI}
+      oled_ssd1305: {pinctrl: [spi2_default, spi2_sleep], psel: SPIM_MOSI}
       oled_ssd1315: {pinctrl: [spi2_default, spi2_sleep], psel: SPIM_MOSI}
   SCR_CS:
     needs: any
     zmk:
       epaper_gdey0213b74: {node: epaper_spi, gpios: cs-gpios, flags: GPIO_ACTIVE_LOW}
+      oled_ssd1305: {node: oled_spi, gpios: cs-gpios, flags: GPIO_ACTIVE_LOW}
       oled_ssd1315: {node: oled_spi, gpios: cs-gpios, flags: GPIO_ACTIVE_LOW}
   SCR_DC:
     needs: any
     zmk:
       epaper_gdey0213b74: {node: mipi_dbi_epaper, gpios: dc-gpios, flags: GPIO_ACTIVE_HIGH}
+      oled_ssd1305: {node: oled_ssd1305, gpios: data_cmd-gpios, flags: GPIO_ACTIVE_HIGH}
       oled_ssd1315: {node: oled_ssd1315, gpios: data-cmd-gpios, flags: GPIO_ACTIVE_HIGH}
   SCR_RST:
     needs: any
     zmk:
       epaper_gdey0213b74: {node: mipi_dbi_epaper, gpios: reset-gpios, flags: GPIO_ACTIVE_LOW}
+      oled_ssd1305: {node: oled_ssd1305, gpios: reset-gpios, flags: GPIO_ACTIVE_LOW}
       oled_ssd1315: {node: oled_ssd1315, gpios: reset-gpios, flags: GPIO_ACTIVE_LOW}
       screen_detect: {node: screen_detect, gpios: reset-gpios, flags: GPIO_ACTIVE_LOW}
   SCR_BUSY:
     needs: any
     zmk:
       epaper_gdey0213b74: {node: ssd16xx_waveshare_epaper_gdey0213b74, gpios: busy-gpios, flags: GPIO_ACTIVE_HIGH}
+      oled_ssd1305: ~
       oled_ssd1315: ~
       screen_detect: {node: screen_detect, gpios: busy-gpios, flags: GPIO_ACTIVE_HIGH}
   SCR_LED:
     needs: fast
     zmk:
       epaper_gdey0213b74: {pinctrl: [epaper_led_default, epaper_led_sleep], psel: SPIM_MOSI}
+      oled_ssd1305: ~
       oled_ssd1315: ~

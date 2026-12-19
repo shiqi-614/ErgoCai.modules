@@ -1357,7 +1357,7 @@
 			)
 		)
 	)
-	(text "Keyboard-side socket for the screen modules, e-paper/2.13inch (GDEY0213B74) and oled/0.96inch (SSD1315): one outline,\nthe same holes and FFC, mounted upright on M2 standoffs over the 18650. SCR_FPC1 sits on the keyboard BACK, beyond\nthe 18650 tail, facing the module: the 10P 0.5mm FFC leaves the module's tail, comes down through the slot in front\nof the entry and turns into it. Turned over, its pads are numbered the other way, so pin k meets the module's FFC pin\n11-k, and its labels are in reverse: each pad position keeps its net. SCR_BUSY also tells the modules apart: the e-paper\ndrives it low after a reset, the OLED holds it high through 1k, open without a module. AFD01 is bottom-contact on both\nboards -> use a same-side-contact (Type A) FFC."
+	(text "Keyboard-side socket for the screen modules, e-paper/2.13inch (GDEY0213B74), oled/2.23inch (SSD1305) and oled/0.96inch\n(SSD1315): one outline, the same holes and FFC, mounted upright on M2 standoffs over the 18650. SCR_FPC1 sits on the\nkeyboard BACK, beyond the 18650 tail, facing the module: the 10P 0.5mm FFC leaves the module's tail, comes down\nthrough the slot in front of the entry and turns into it. Turned over, its pads are numbered the other way, so pin k\nmeets the module's FFC pin 11-k, and its labels are in reverse: each pad position keeps its net. SCR_BUSY also tells\nthe modules apart: the e-paper drives it low after a reset, the OLED holds it high through 1k, open without a module.\nAFD01 is bottom-contact on both boards -> use a same-side-contact (Type A) FFC."
 		(exclude_from_sim no)
 		(at 80.01 146.05 0)
 		(effects
