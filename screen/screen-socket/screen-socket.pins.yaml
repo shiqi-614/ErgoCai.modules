@@ -10,12 +10,13 @@
 #   charge pump); no LED, BUSY held high. Firmware runs one OLED: its shield in zmk.shields (oled_ssd1305 or
 #   oled_ssd1315; both are mapped).
 # SCR_H1-8 mark the holes (MountingMark_M2: no pad, no hole): the module stands on four M2 x 4 standoffs on the case's
-# top plate, screwed to it from under, and a case cuts the plate's holes from these marks, both sets: each pair, 2 mm
-# apart, makes one slot, and a standoff goes in the end its module needs. The keyboard has no holes.
-# The copper is the 2.13inch-socket's, so a keyboard built with that socket takes any of the modules over the FFC;
-# that socket's holes are 64 mm apart along it, which only e-paper/2.13inch fits. SCR_BUSY also tells the modules
-# apart: after a reset on SCR_RST the e-paper drives it low (its BUSY, idle), the OLED holds it high through 1k, and
-# it is open without a module.
+# top plate, screwed to it from under, and a case cuts the plate's holes from these marks, both sets: at each corner
+# two holes 2 mm apart (they run into each other), and a standoff goes in the one its module needs. The keyboard has
+# no holes.
+# The copper is that of the socket the ErgoCai boards had before this one (e-paper/2.13inch-socket, its holes in the
+# board, 64 mm apart along it, which only e-paper/2.13inch fits), so a keyboard made with that socket takes any of the
+# modules over the FFC. SCR_BUSY also tells the modules apart: after a reset on SCR_RST the e-paper drives it low (its
+# BUSY, idle), the OLED holds it high through 1k, and it is open without a module.
 # For whatever assigns the MCU pins to these signals (kbplacer) and writes the ZMK pin config (shields
 # epaper_gdey0213b74, oled_ssd1305 and screen_detect in zmk-ergo-cai; the pins themselves in zmk-config). KicadGen
 # puts it into the project next to screen-socket.kicad_sch; kbplacer finds it from the sheet file of the socket's
