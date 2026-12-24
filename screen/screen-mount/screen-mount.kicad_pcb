@@ -1,0 +1,913 @@
+(kicad_pcb
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(general
+		(thickness 1.6)
+		(legacy_teardrops no)
+	)
+	(paper "A4")
+	(layers
+		(0 "F.Cu" signal)
+		(2 "B.Cu" signal)
+		(9 "F.Adhes" user "F.Adhesive")
+		(11 "B.Adhes" user "B.Adhesive")
+		(13 "F.Paste" user)
+		(15 "B.Paste" user)
+		(5 "F.SilkS" user "F.Silkscreen")
+		(7 "B.SilkS" user "B.Silkscreen")
+		(1 "F.Mask" user)
+		(3 "B.Mask" user)
+		(17 "Dwgs.User" user "User.Drawings")
+		(19 "Cmts.User" user "User.Comments")
+		(21 "Eco1.User" user "User.Eco1")
+		(23 "Eco2.User" user "User.Eco2")
+		(25 "Edge.Cuts" user)
+		(27 "Margin" user)
+		(31 "F.CrtYd" user "F.Courtyard")
+		(29 "B.CrtYd" user "B.Courtyard")
+		(35 "F.Fab" user)
+		(33 "B.Fab" user)
+		(39 "User.1" user)
+		(41 "User.2" user)
+		(43 "User.3" user)
+		(45 "User.4" user)
+	)
+	(setup
+		(pad_to_mask_clearance 0)
+		(allow_soldermask_bridges_in_footprints no)
+		(tenting front back)
+		(pcbplotparams
+			(layerselection 0x00000000_00000000_55555555_5755f5ff)
+			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
+			(disableapertmacros no)
+			(usegerberextensions no)
+			(usegerberattributes yes)
+			(usegerberadvancedattributes yes)
+			(creategerberjobfile yes)
+			(dashed_line_dash_ratio 12.000000)
+			(dashed_line_gap_ratio 3.000000)
+			(svgprecision 4)
+			(plotframeref no)
+			(mode 1)
+			(useauxorigin no)
+			(hpglpennumber 1)
+			(hpglpenspeed 20)
+			(hpglpendiameter 15.000000)
+			(pdf_front_fp_property_popups yes)
+			(pdf_back_fp_property_popups yes)
+			(pdf_metadata yes)
+			(pdf_single_document no)
+			(dxfpolygonmode yes)
+			(dxfimperialunits yes)
+			(dxfusepcbnewfont yes)
+			(psnegative no)
+			(psa4output no)
+			(plot_black_and_white yes)
+			(sketchpadsonfab no)
+			(plotpadnumbers no)
+			(hidednponfab no)
+			(sketchdnponfab yes)
+			(crossoutdnponfab yes)
+			(subtractmaskfromsilk no)
+			(outputformat 1)
+			(mirror no)
+			(drillshape 1)
+			(scaleselection 1)
+			(outputdirectory "")
+		)
+	)
+	(net 0 "")
+	(footprint "ErgoCai.pretty:MountingMark_M2"
+		(layer "F.Cu")
+		(uuid "0ab577a2-257b-409d-8456-e4a629d4debd")
+		(at 11.65 -32)
+		(descr "Where an M2 standoff of a module mounted over the board stands on the case, not on the board: no pad and no hole, so the board under it keeps its copper. Dwgs.User: the case's M2 clearance hole (2.2 mm), the round cut a case takes from it; F.Fab: the screw's head (3.8 mm) and the standoff (M2 hexagon, 3.2 mm across its flats)")
+		(tags "mounting standoff M2 case mark")
+		(property "Reference" "SCR_H5"
+			(at 0 -3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4743537c-249e-4875-a8a3-e30c4a6373a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c0aad91-6f59-46e0-b43c-675fabdcb91e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "49a1ed6a-a272-4ac7-ba20-509bdc0802cc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd481cf6-7043-444d-af56-3042e0778db6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/c9a0250a-1661-5b39-949e-a46e34de0620")
+		(sheetfile "screen-mount.kicad_sch")
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_circle
+			(center 0 0)
+			(end 1.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "Dwgs.User")
+			(uuid "43b68aa2-04c6-4169-9f6a-74d9d1b9145c")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.9 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "8e5a5972-0c1c-4532-8e43-4592f5749687")
+		)
+		(fp_poly
+			(pts
+				(xy 0 1.8475) (xy -1.6 0.9238) (xy -1.6 -0.9238) (xy 0 -1.8475) (xy 1.6 -0.9238) (xy 1.6 0.9238)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "451e538f-1592-4f4d-9842-014acb6c54db")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ErgoCai.pretty:MountingMark_M2"
+		(layer "F.Cu")
+		(uuid "13f63fa8-9d94-4780-abc4-00e328f68722")
+		(at -11.65 -34)
+		(descr "Where an M2 standoff of a module mounted over the board stands on the case, not on the board: no pad and no hole, so the board under it keeps its copper. Dwgs.User: the case's M2 clearance hole (2.2 mm), the round cut a case takes from it; F.Fab: the screw's head (3.8 mm) and the standoff (M2 hexagon, 3.2 mm across its flats)")
+		(tags "mounting standoff M2 case mark")
+		(property "Reference" "SCR_H3"
+			(at 0 -3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82d2c552-300a-4a2a-a93b-42c42a0de1fd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28eccdc1-599f-481a-bf52-beaa1d5a1c94")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "313230ea-3feb-4f37-b0c8-4cd9f2d25573")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7be81d81-1688-4d28-ae20-131dfd5a6df4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/182a3957-42c3-55f3-8369-dfd75ee1d915")
+		(sheetfile "screen-mount.kicad_sch")
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_circle
+			(center 0 0)
+			(end 1.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "Dwgs.User")
+			(uuid "ea2945c8-c1cf-454d-978f-8e66cab22132")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.9 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "76542f80-2fef-48d3-83ae-a4abffde5cf5")
+		)
+		(fp_poly
+			(pts
+				(xy 0 1.8475) (xy -1.6 0.9238) (xy -1.6 -0.9238) (xy 0 -1.8475) (xy 1.6 -0.9238) (xy 1.6 0.9238)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "2ba4a562-eb3f-4a25-b3e7-09acc90617ef")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ErgoCai.pretty:MountingMark_M2"
+		(layer "F.Cu")
+		(uuid "9ed000c9-148a-48fc-aed3-096633987e87")
+		(at 11.65 32)
+		(descr "Where an M2 standoff of a module mounted over the board stands on the case, not on the board: no pad and no hole, so the board under it keeps its copper. Dwgs.User: the case's M2 clearance hole (2.2 mm), the round cut a case takes from it; F.Fab: the screw's head (3.8 mm) and the standoff (M2 hexagon, 3.2 mm across its flats)")
+		(tags "mounting standoff M2 case mark")
+		(property "Reference" "SCR_H6"
+			(at 0 -3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4081648-8dad-451c-9424-a8f9b8d1ccc6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd649bb2-5890-4e13-a65b-a768163c9df2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "25eecb25-f88a-452d-97bb-4e8f7b18f40b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aa20bce9-8e20-4756-92c8-b36ca6d0e122")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/b5c86b63-ddf4-5588-b62e-171a46c65ece")
+		(sheetfile "screen-mount.kicad_sch")
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_circle
+			(center 0 0)
+			(end 1.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "Dwgs.User")
+			(uuid "61e14dfe-49d2-4c37-bba5-d6442dc7cb9f")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.9 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "0d796b90-a2fd-49ac-989d-cbaa3f9b536d")
+		)
+		(fp_poly
+			(pts
+				(xy 0 1.8475) (xy -1.6 0.9238) (xy -1.6 -0.9238) (xy 0 -1.8475) (xy 1.6 -0.9238) (xy 1.6 0.9238)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "a6e95fbc-5b71-450a-a6bd-b7b8a80cfadb")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ErgoCai.pretty:MountingMark_M2"
+		(layer "F.Cu")
+		(uuid "ac4a67c2-1062-409f-99c3-e8e0ced963b1")
+		(at 11.65 34)
+		(descr "Where an M2 standoff of a module mounted over the board stands on the case, not on the board: no pad and no hole, so the board under it keeps its copper. Dwgs.User: the case's M2 clearance hole (2.2 mm), the round cut a case takes from it; F.Fab: the screw's head (3.8 mm) and the standoff (M2 hexagon, 3.2 mm across its flats)")
+		(tags "mounting standoff M2 case mark")
+		(property "Reference" "SCR_H2"
+			(at 0 -3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ea8843e-1e2b-48c5-917f-c8dff79c9830")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4f5a58a-db3c-4299-a8ba-6d8c31258d75")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69771891-6e72-4570-bea4-6097a9f08ff6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "080b2e4f-a0e4-4efe-a7f8-ede949958794")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/c5cef067-8d26-5969-ad96-6f1feed58038")
+		(sheetfile "screen-mount.kicad_sch")
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_circle
+			(center 0 0)
+			(end 1.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "Dwgs.User")
+			(uuid "47ad87f4-71ff-46bd-9ed2-0643818abf57")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.9 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "15334edf-ff02-46b6-b1eb-a43c3ac1aed9")
+		)
+		(fp_poly
+			(pts
+				(xy 0 1.8475) (xy -1.6 0.9238) (xy -1.6 -0.9238) (xy 0 -1.8475) (xy 1.6 -0.9238) (xy 1.6 0.9238)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "900ccd94-d555-42a1-9ec0-5b0830f57286")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ErgoCai.pretty:MountingMark_M2"
+		(layer "F.Cu")
+		(uuid "af39f043-96d1-49ef-9529-1cf6edeea590")
+		(at -11.65 34)
+		(descr "Where an M2 standoff of a module mounted over the board stands on the case, not on the board: no pad and no hole, so the board under it keeps its copper. Dwgs.User: the case's M2 clearance hole (2.2 mm), the round cut a case takes from it; F.Fab: the screw's head (3.8 mm) and the standoff (M2 hexagon, 3.2 mm across its flats)")
+		(tags "mounting standoff M2 case mark")
+		(property "Reference" "SCR_H4"
+			(at 0 -3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b233da5-fa24-4e40-b8c1-f88ea3c06c93")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6312c30-ca45-48cf-9564-ecc6c13f6342")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1eec3735-afd4-49f7-8db6-cc19d0549909")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2028793-a7a4-439f-a119-fee2659bc312")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/7961ca62-535b-5f42-86d9-6fcd80de68ff")
+		(sheetfile "screen-mount.kicad_sch")
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_circle
+			(center 0 0)
+			(end 1.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "Dwgs.User")
+			(uuid "c9734c8e-8573-462d-bcb0-d55056bdff0c")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.9 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "2bd9485e-aaf4-4f5b-8208-f0b5f81e692b")
+		)
+		(fp_poly
+			(pts
+				(xy 0 1.8475) (xy -1.6 0.9238) (xy -1.6 -0.9238) (xy 0 -1.8475) (xy 1.6 -0.9238) (xy 1.6 0.9238)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d6b6e7e7-18d5-45ed-9181-8555d0477b8b")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ErgoCai.pretty:MountingMark_M2"
+		(layer "F.Cu")
+		(uuid "cfe012ae-844d-40a2-bd3a-c3e3c1b19398")
+		(at -11.65 -32)
+		(descr "Where an M2 standoff of a module mounted over the board stands on the case, not on the board: no pad and no hole, so the board under it keeps its copper. Dwgs.User: the case's M2 clearance hole (2.2 mm), the round cut a case takes from it; F.Fab: the screw's head (3.8 mm) and the standoff (M2 hexagon, 3.2 mm across its flats)")
+		(tags "mounting standoff M2 case mark")
+		(property "Reference" "SCR_H7"
+			(at 0 -3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90c24d95-2283-4f90-9c8d-95d2c6bb6a0d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cef9c1e8-9d4f-46fc-8131-278a1f925500")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0104e6b0-4c3b-4f86-8b0f-8d2afb17475d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2f874a6-937d-43e3-8742-f28961340165")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/36186311-1292-56ad-b920-7e31b08e60ef")
+		(sheetfile "screen-mount.kicad_sch")
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_circle
+			(center 0 0)
+			(end 1.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "Dwgs.User")
+			(uuid "9988acaa-602e-45c0-9fd9-fc900b9f6904")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.9 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "24d49838-9bdf-45b4-ba90-c3aa5404497e")
+		)
+		(fp_poly
+			(pts
+				(xy 0 1.8475) (xy -1.6 0.9238) (xy -1.6 -0.9238) (xy 0 -1.8475) (xy 1.6 -0.9238) (xy 1.6 0.9238)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9cdf96d0-c887-4d0a-8b8a-92ee4b0b33e5")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ErgoCai.pretty:MountingMark_M2"
+		(layer "F.Cu")
+		(uuid "d5deebad-bbdb-4af6-9b94-06d3f57da894")
+		(at -11.65 32)
+		(descr "Where an M2 standoff of a module mounted over the board stands on the case, not on the board: no pad and no hole, so the board under it keeps its copper. Dwgs.User: the case's M2 clearance hole (2.2 mm), the round cut a case takes from it; F.Fab: the screw's head (3.8 mm) and the standoff (M2 hexagon, 3.2 mm across its flats)")
+		(tags "mounting standoff M2 case mark")
+		(property "Reference" "SCR_H8"
+			(at 0 -3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "405e5c0f-6a63-4378-8d66-2e826035a919")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c77cb4ba-cf4e-46e7-9898-206271b7ac43")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5442050-3b10-46c7-a695-797747b99458")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5598a8c0-9a06-458c-9d3c-66d7a0416ce0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/86932ce2-0c35-5514-929a-af6c7fe74f17")
+		(sheetfile "screen-mount.kicad_sch")
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_circle
+			(center 0 0)
+			(end 1.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "Dwgs.User")
+			(uuid "c887e22d-37b2-496b-84ec-d39dfbc2f8ae")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.9 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "11981476-77f6-4f7c-aef8-13c79d38dc7d")
+		)
+		(fp_poly
+			(pts
+				(xy 0 1.8475) (xy -1.6 0.9238) (xy -1.6 -0.9238) (xy 0 -1.8475) (xy 1.6 -0.9238) (xy 1.6 0.9238)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d115b295-1c59-43e6-8c85-d8f087386f50")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ErgoCai.pretty:MountingMark_M2"
+		(layer "F.Cu")
+		(uuid "e57fede5-b6a2-40f0-b372-e4851bb1cbde")
+		(at 11.65 -34)
+		(descr "Where an M2 standoff of a module mounted over the board stands on the case, not on the board: no pad and no hole, so the board under it keeps its copper. Dwgs.User: the case's M2 clearance hole (2.2 mm), the round cut a case takes from it; F.Fab: the screw's head (3.8 mm) and the standoff (M2 hexagon, 3.2 mm across its flats)")
+		(tags "mounting standoff M2 case mark")
+		(property "Reference" "SCR_H1"
+			(at 0 -3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ac03714-3ddd-4dd5-9c37-774fb148993a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "beb99051-9a6c-4d32-a51f-5bac6e62bc29")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8563a5a7-0806-45df-be23-5b1568963bd4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60cbd08d-3a4c-4a58-a549-996411c38d90")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/6b7d785f-26da-57f0-a9d3-cba0b3d013d8")
+		(sheetfile "screen-mount.kicad_sch")
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_circle
+			(center 0 0)
+			(end 1.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "Dwgs.User")
+			(uuid "20ec6a2f-4f47-44e8-a772-aedd543d14d2")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.9 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "99f5f4dc-80d4-4829-b1a6-44217b817533")
+		)
+		(fp_poly
+			(pts
+				(xy 0 1.8475) (xy -1.6 0.9238) (xy -1.6 -0.9238) (xy 0 -1.8475) (xy 1.6 -0.9238) (xy 1.6 0.9238)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "5c1fb0ee-f5d9-4fd9-829c-b9ab963eaa2a")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ErgoCai.pretty:e-paper_2.13inch_area"
+		(layer "B.Cu")
+		(uuid "e58a549a-ecd2-485e-b6f3-81845f752046")
+		(at 0 0)
+		(property "Reference" "SCR_AREA1"
+			(at 0 0.5 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "e55da6e1-9e86-4cc0-b5ab-4ecbd2fbb9f3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "e-paper_2.13inch_area"
+			(at 0 -1 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "c0f6a3fd-f47c-484f-ac18-3f583d8a239d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "331b5b14-263f-42c6-bdf0-6b1cc7137541")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e802375b-2b66-4f5f-acfd-3d46b786be1a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/6120960e-32ef-55e0-9f5c-743adb077697")
+		(sheetfile "screen-mount.kicad_sch")
+		(attr smd exclude_from_bom)
+		(fp_rect
+			(start -15 34.4)
+			(end 15 -34.4)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "24df9e2a-942f-4b33-9796-24f6bb7b9191")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -2.5 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "1b8d93d1-2b94-40f9-a300-dde0e289a300")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(embedded_fonts no)
+)
