@@ -6,8 +6,10 @@
 	(paper "A4")
 	(title_block
 		(title "0.96inch OLED module - X096-2864KSWPG01-H30 (SSD1315)")
-		(comment 1 "Plugs into the keyboard's screen socket by the same 10P 0.5 mm FFC as the 2.13inch e-paper module.")
-		(comment 2 "FFC pin 3 (the e-paper's BUSY) is held high through R2: the keyboard tells the modules apart by it. Pin 2 (LED) is open.")
+		(date "2026-12-24")
+		(rev "1.2")
+		(comment 1 "Plugs into the keyboard's screen socket by the same JST PA 10P 2.0 mm cable as the 2.13inch e-paper module (OL_J1, SM10B-PASS-TBT): keyboard pin k = OL_J1 pin 11-k.")
+		(comment 2 "OL_J1 pin 3 (the e-paper's BUSY) is held high through R2: the keyboard tells the modules apart by it. Pin 2 (LED) is open.")
 		(comment 3 "Panel: 4-wire SPI (BS0-BS2 low), internal charge pump from VBAT = 3.3V; parts per its datasheet 3.3.1.2.")
 	)
 	(lib_symbols
@@ -272,292 +274,11 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Mechanical:MountingHole"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(property "Reference" "H"
-				(at 0 5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "MountingHole"
-				(at 0 3.175 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Mounting Hole without connection"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "mounting hole"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "MountingHole*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "MountingHole_0_1"
-				(circle
-					(center 0 0)
-					(radius 1.27)
-					(stroke
-						(width 1.27)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "power:GND"
-			(power)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
+		(symbol "ErgoCai:SM10B-PASS-TBT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "#PWR"
-				(at 0 -6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Value" "GND"
-				(at 0 -3.81 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "GND_0_1"
-				(polyline
-					(pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27))
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "GND_1_1"
-				(pin power_in line
-					(at 0 0 270)
-					(length 0)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "power:PWR_FLAG"
-			(power)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "#FLG"
-				(at 0 1.905 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Value" "PWR_FLAG"
-				(at 0 3.81 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Special symbol for telling ERC where power comes from"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "flag power"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "PWR_FLAG_0_0"
-				(pin power_out line
-					(at 0 0 90)
-					(length 0)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "PWR_FLAG_0_1"
-				(polyline
-					(pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "ErgoCai:AFD01-S10FCA-00"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
+			(property "Reference" "J"
 				(at 0 22.86 0)
 				(effects
 					(font
@@ -565,7 +286,7 @@
 					)
 				)
 			)
-			(property "Value" "AFD01-S10FCA-00"
+			(property "Value" "SM10B-PASS-TBT"
 				(at 0 -20.32 0)
 				(effects
 					(font
@@ -573,7 +294,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:FPC-SMD_10P-P0.50_JS_AFD01-S10FCA-00"
+			(property "Footprint" "ErgoCai.pretty:JST_PA_SM10B-PASS-TBT_1x10-1MP_P2.00mm_Horizontal"
 				(at 0 -22.86 0)
 				(effects
 					(font
@@ -591,7 +312,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "JST PA, 10 pins, 2.0 mm, side entry, surface mount (SM10B-PASS-TBT); 11 and 12 its two tabs"
 				(at 0 0 0)
 				(effects
 					(font
@@ -600,7 +321,7 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC Part" "C18198578"
+			(property "LCSC Part" "C495729"
 				(at 0 -25.4 0)
 				(effects
 					(font
@@ -609,7 +330,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "AFD01-S10FCA-00_0_1"
+			(symbol "SM10B-PASS-TBT_0_1"
 				(rectangle
 					(start -2.54 15.24)
 					(end 5.08 -12.7)
@@ -846,6 +567,188 @@
 								(size 1.27 1.27)
 							)
 						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 			)
@@ -2126,7 +2029,7 @@
 		)
 	)
 	(symbol
-		(lib_id "ErgoCai:AFD01-S10FCA-00")
+		(lib_id "ErgoCai:SM10B-PASS-TBT")
 		(at 165.1 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2134,7 +2037,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d23b8f1e-c181-5c07-8063-d121f740ea5b")
-		(property "Reference" "OL_FPC1"
+		(property "Reference" "OL_J1"
 			(at 167.1 74.93 0)
 			(effects
 				(font
@@ -2143,7 +2046,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AFD01-S10FCA-00"
+		(property "Value" "SM10B-PASS-TBT"
 			(at 167.1 77.47 0)
 			(effects
 				(font
@@ -2152,7 +2055,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ErgoCai.pretty:FPC-SMD_10P-P0.50_JS_AFD01-S10FCA-00"
+		(property "Footprint" "ErgoCai.pretty:JST_PA_SM10B-PASS-TBT_1x10-1MP_P2.00mm_Horizontal"
 			(at 165.1 76.2 0)
 			(effects
 				(font
@@ -2179,7 +2082,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C18198578"
+		(property "LCSC Part" "C495729"
 			(at 165.1 76.2 0)
 			(effects
 				(font
@@ -2227,7 +2130,7 @@
 		(instances
 			(project "0.96inch"
 				(path "/6a3f9c1e-8b52-5d4e-9f07-2c1d0e5b7a96"
-					(reference "OL_FPC1")
+					(reference "OL_J1")
 					(unit 1)
 				)
 			)
