@@ -605,6 +605,17 @@
 			(uuid "08c534bc-6d8f-4922-a5dc-224d12c6caa2")
 		)
 		(fp_rect
+			(start 6.05 0)
+			(end 7.05 0.6)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "88d2a4ed-70ec-447c-a6ff-45aa9647655f")
+		)
+		(fp_rect
 			(start 5.96 1.2)
 			(end 6.96 1.7)
 			(stroke
