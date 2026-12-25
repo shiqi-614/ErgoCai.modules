@@ -12,10 +12,11 @@
 # - gpio, ain: read from the nRF pin, as the M.2 card's (mcu/M.2_ErgoCai_card/M.2_ErgoCai_card.pins.yaml).
 # - low_freq: nRF52840 PS v1.1 Table 142 "Standard drive, low frequency I/O only" (signals up to 10 kHz): fine for a
 #   key matrix, not for an SPI clock or data line. The AIN pins that are not low_freq: IO40 (P0.05) and IO43 (P0.04).
-# - zmk: conf, the Kconfig any firmware for the card needs: BLE (a generic board, nrf52840dk, does not turn it on).
-#   The card has its 32.768 kHz crystal, so no RC low-frequency clock.
+# - zmk: conf, the Kconfig any firmware for the card needs: BLE (a generic board, nrf52840dk, does not turn it on);
+#   the radio at +8 dBm, the nRF52840's most (Zephyr's default is 0 dBm), for the range the card's chip antenna loses
+#   to the keyboard round it. The card has its 32.768 kHz crystal, so no RC low-frequency clock.
 zmk:
-  conf: [CONFIG_ZMK_BLE=y]
+  conf: [CONFIG_ZMK_BLE=y, CONFIG_BT_CTLR_TX_PWR_PLUS_8=y]
 mcu: MCU_U1
 chip: nRF52840
 pins:
