@@ -35,10 +35,13 @@ Scripts made v1.2 from v1.1 and v1.3 from v1.2, and are not kept here: edit the 
 The cable: PAP-10V-S housings, SPHD-001T-P0.5 contacts, 22 AWG, flat and without a twist, so the keyboard's pin k
 meets EP_J1 pin 11 - k (from the keyboard's pin 1: GND, 3V3, DIN, CLK, CS, DC, RST, BUSY, LED, GND). On the keyboard
 it is ErgoCai's B10B-PASK (screen/screen-socket-pa: top entry, on the front) or ErgoCai Curved's carrier's S10B-PASK-2.
-On ErgoCai Curved the plug does not go through the e-ink plate's slot: crimp the contacts, pass the wires through,
-then push the contacts into the housing.
 
-EP_J1 is 5.7 mm tall, 6.2 with its plug in: the standoffs are 8 mm on ErgoCai and 7 mm on ErgoCai Curved.
+EP_J1 is 5.7 mm tall, 6.2 with its plug in: the standoffs are 8 mm on ErgoCai. ErgoCai Curved has none: the module is
+inside the case, under the e-ink's plate, its front against the plate's underside, held by four M2 x 4 self-tapping
+screws up through its holes; the panel shows through the plate's window and the LED through a 3 mm hole, the glass and
+the LED in pockets in the underside. Past the glass's ends (|y| > 29.9) the front lies flat on the plate, but for the
+LED's pocket (|x| < 2.7) at the LED's end and the FPC's (|x| < 8.13) at the other: nothing else may stand on the front
+there. Plug the cable into EP_J1 before the module goes in.
 
 The .glb here is a Linux export (KiCad 9.0.2, OpenCascade 7.6: fewer colours); on main the glb workflow
 (tools/export_glb.py) writes it again with the macOS app's.
