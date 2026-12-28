@@ -6,18 +6,22 @@
 // - The base: a plate 1 mm thick on the keyboard board, the module board's outline, open over the contact pads
 //   (x 9.6..12.4, |y| < 7.75); on it four spacers under the board's corner holes and a post under the stick. The
 //   spacers hold the board 3.8 mm over the keyboard board, so the KTT50003 pins work at 3.8 mm, the top of their
-//   3.50-3.80 range; a spigot under each goes into the mount's hole (2.2 mm) and puts the cartridge, and so the
-//   module's pins, on the contact pads. The post, 5 mm across at the board's centre and as tall as the spacers,
-//   takes a hard push on the stick (its push switch needs more than the six pins' 2.4 N) before the board bends
-//   down into the pins. The board's back is free over the plate: the stick's legs and locating pegs, the lowest
-//   things on it, reach 1.3 mm below the board, 2.5 mm over the keyboard board. It prints upside down, on the
-//   spacers' and the post's tops, so they come out level.
+//   3.50-3.80 range; a spigot under two of them, diagonally across, goes into the mount's hole (2.2 mm) and puts
+//   the cartridge, and so the module's pins, on the contact pads. The other two stand over the screws that hold a
+//   pogo seat down in a case through the mount's other two holes (ErgoCai Curved's seat, on posts on its floor, a
+//   board of its own; the flat ErgoCai's keyboard board has nothing in them): 6 mm round, with a pocket from their
+//   bottom over the M2 pan heads. The plate is open, too, over the pins of the seat's PA socket, which is on its
+//   back and whose pins come up through it (on the flat ErgoCai, over nothing). The post, 5 mm across at the
+//   board's centre and as tall as the spacers, takes a hard push on the stick (its push switch needs more than the
+//   six pins' 2.4 N) before the board bends down into the pins. The board's back is free over the plate: the
+//   stick's legs and locating pegs, the lowest things on it, reach 1.3 mm below the board, 2.5 mm over the keyboard
+//   board. It prints upside down, on the spacers' and the post's tops, so they come out level.
 // - The frame: four feet on the board's top round its corner holes (where the screw heads were), joined by a wall
 //   round the board's edge, in the 1.6 mm between the board and the case's opening, from the board's bottom up to
 //   the cover; it is open only over the hook arms and round the levers. A column over each foot carries the
-//   cover, and four M2 x 12 countersunk machine screws (ISO 7046 / DIN 965) go down from the cover's top through
-//   the columns, the feet and the board's holes into brass heat-set inserts in the spacers, their heads flush, so
-//   the cartridge can be taken apart and put together again as often as needed.
+//   cover, and two M2 x 12 countersunk machine screws (ISO 7046 / DIN 965), at the corners with the spigots, go down
+//   from the cover's top through the columns, the feet and the board's holes into brass heat-set inserts in the
+//   spacers, their heads flush, so the cartridge can be taken apart and put together again as often as needed.
 // - A hook arm on each short side: at the pin end (the column of pins at x 11, where their 2.4 N pushes up) and at
 //   the far end, so the cartridge is held at both ends and cannot turn. Each lies in the frame's plane, rooted at
 //   one end; its hook reaches out under the edge of the case's top layer. The middle layer's opening is 1 mm wider
@@ -49,7 +53,11 @@
 // - its top is taken by the stick (its outline, from the footprint's silkscreen, -10.0..8.25 by -11.75..10.0), and
 //   by the pins' solder at x 9.6..12.4, |y| < 7.5: the frame stays outside those, but for the feet;
 // - the case's opening, from the mount's courtyard (-14.6..14.6 by -13.1..13.1) grown by 1.5: -16.1..16.1 by
-//   -14.6..14.6; the top layer 18..21 and the keyboard board's top at 8.0, over the case's bottom;
+//   -14.6..14.6; the top layer 18..21 and the keyboard board's top at 8.0, over the case's bottom (ErgoCai Curved:
+//   its joystick's plate as thick, its pogo seat's top 13 under the plate's);
+// - ErgoCai Curved's pogo seat (ErgoCaiCurved.ts): screwed down through the mount's holes at (12.35, 10.85) and
+//   (-12.35, -10.85) in this frame, M2 pan heads (ISO 7045 or ISO 14583: 4.0 round, 1.6 tall); its PA socket
+//   (S06B-PASK-2) on its back under the mount, its six pins along y -7 at x -5..5, 1.8 mm out of the seat's top;
 // - the pins' force, 6 x about 0.4 N at 3.8 mm, almost all on the feet at the pin end (x 12.35): taken there by
 //   the pin end's hook;
 // - PETG: the arms bend about 0.5 % (1.5 * t * deflection / length^2), far under its 3-4 %.
@@ -70,6 +78,10 @@ const GLB = arg('glb', '')
 
 const BOARD = {x0: -14.5, x1: 14.5, y0: -13.0, y1: 13.0, t: 1.6}
 const HOLES = [[-12.35, -10.85], [-12.35, 10.85], [12.35, -10.85], [12.35, 10.85]]
+// the two over ErgoCai Curved's seat's screws: no spigot, no insert, and the frame no screw there
+const SEATED = [[12.35, 10.85], [-12.35, -10.85]]
+const seated = ([x, y]) => SEATED.some(([sx, sy]) => sx === x && sy === y)
+const SCREWED = HOLES.filter(hole => !seated(hole))   // the cartridge's own screws
 const KEYBOARD = {top: 8.0, t: 1.6}              // the keyboard board, its top over the case's bottom
 const OPENING = {x0: -16.1, x1: 16.1, y: 14.6}   // the top layer's opening
 const COURTYARD = {x0: -14.6, x1: 14.6, y: 13.1, grown: 1.5}   // the mount's, which the case cuts round, grown
@@ -80,6 +92,9 @@ const FOOT = {d: 4.0, h: 1.2}                    // a column from each foot up t
 // a spacer: 5.2 mm round, for the insert in its top and 1 mm of wall round it; it reaches 0.45 mm past the board's
 // edge, under the frame's rim, and keeps 0.9 mm off the pins' bodies under the board (x 10..12, |y| < 7.35)
 const SPACER = {d: 5.2, spigot: 2.15, spigotH: 1.2, chamfer: 0.2}
+// a spacer over a seat's screw (an M2 pan head): 6 mm round, 0.8 mm of wall round a pocket from its bottom 4.4 round
+// and 1.7 deep; it keeps 0.52 mm off the pins' bodies and reaches 0.85 mm past the board's edges, under the frame's rim
+const SEAT_HOLE = {d: 6.0, pocket: 4.4, depth: 1.7}
 // the screws that make the frame, the module board and the base one: M2 countersunk machine screws, 12 mm overall,
 // from the cover's top down the corner columns and through the board's holes into the inserts; their heads flush
 const SCREW = {length: 12, clear: 2.3, head: 3.8}
@@ -92,6 +107,8 @@ const POST = {d: 5.0, gap: 0}
 // the plate the spacers and the post stand on, on the keyboard board: the board's outline, round at its corners,
 // less the contact pads (x 9.6..12.4, |y| < 7.75) and a little round them
 const PLATE = {t: 1.0, inset: 0.3, r: 2.15, pads: {x0: 9.4, x1: 12.6, y: 8.0}}
+// open, too, over the pins of ErgoCai Curved's seat's PA socket: 0.4 mm round their pads (1.2 x 1.75, x -5..5 at y -7)
+const WINDOW = {x0: -6, x1: 6, y0: -8.28, y1: -5.72}
 const RIM = {gap: 0.15, wall: 1.0, z0: -1.6, z1: 2.0}
 // the hook arms, one on each short side (the pin end, +x, and the far end): y from the root to the free end, the
 // arm's height, its root post; the hook; the lever at the free end, its length along the arm, its thickness (into
@@ -194,7 +211,7 @@ const main = async () => {
     const inside = Manifold.union(parts).intersect(rounded(COURTYARD.grown - (OPENING.y - outer.y), RIM.z0 - 1, coverZ0 + 0.02))
     // the screws: clearance down the columns and the feet, a 90 degree countersink in the cover
     const sink = SCREW.head / 2 + 0.1
-    const screwHoles = Manifold.union(HOLES.flatMap(([x, y]) => [disc(SCREW.clear, x, y, -1, CASE_TOP + 1),
+    const screwHoles = Manifold.union(SCREWED.flatMap(([x, y]) => [disc(SCREW.clear, x, y, -1, CASE_TOP + 1),
         Manifold.cylinder(sink - SCREW.clear / 2 + 0.01, SCREW.clear / 2, sink + 0.01, SEGMENTS).translate([x, -y, CASE_TOP - (sink - SCREW.clear / 2)])]))
     const frame = Manifold.union([inside, cover, ...tabs]).subtract(screwHoles)
 
@@ -210,14 +227,19 @@ const main = async () => {
             .translate([0, 0, SPACER_H - INSERT.length - INSERT.extra]))
     // in place: under the board's holes, from the keyboard board's top (z = -BOARD.t - SPACER_H)
     const floor = -BOARD.t - SPACER_H
-    const placed = ([x, y]) => spacer.translate([x, -y, floor])
+    // (over the seat's screws: wider, the pocket from below, no spigot, no insert)
+    const seatSpacer = Manifold.cylinder(SPACER_H, SEAT_HOLE.d / 2, SEAT_HOLE.d / 2, SEGMENTS)
+    const placed = ([x, y]) => (seated([x, y]) ? seatSpacer : spacer).translate([x, -y, floor])
     // the base: the spacers and the post on the plate
     const plate = CrossSection.square([BOARD.x1 - BOARD.x0 - 2 * PLATE.inset - 2 * PLATE.r, 2 * (BOARD.y1 - PLATE.inset - PLATE.r)])
         .translate([BOARD.x0 + PLATE.inset + PLATE.r, -(BOARD.y1 - PLATE.inset - PLATE.r)]).offset(PLATE.r, 'Round', 2, 64)
         .extrude(PLATE.t).translate([0, 0, floor])
         .subtract(box(PLATE.pads.x0, PLATE.pads.x1, -PLATE.pads.y, PLATE.pads.y, floor - 1, floor + PLATE.t + 1))
     const post = Manifold.cylinder(SPACER_H - POST.gap, POST.d / 2, POST.d / 2, SEGMENTS).translate([0, 0, floor])
+    // less the pockets over the seat's screw heads, up through the plate, and the window over its PA's pins
     const base = Manifold.union([...HOLES.map(placed), post, plate])
+        .subtract(Manifold.union(SEATED.map(([x, y]) => disc(SEAT_HOLE.pocket, x, y, floor - 1, floor + SEAT_HOLE.depth))))
+        .subtract(box(WINDOW.x0, WINDOW.x1, WINDOW.y0, WINDOW.y1, floor - 1, floor + PLATE.t + 1))
 
     fs.writeFileSync(OUT, stl(frame, 'ErgoCai joystick retainer (manifold-3d)'))
     fs.writeFileSync(BASE_OUT, stl(base.translate([0, 0, -floor + SPACER.spigotH]), 'ErgoCai joystick retainer base (manifold-3d)'))
@@ -245,8 +267,10 @@ const main = async () => {
                 `the arms bend ${bend.toFixed(2)} mm over ${length.toFixed(1)} mm (${(strain * 100).toFixed(2)} %)`)
     console.log(`${BASE_OUT}: ${(base.volume() / 1000).toFixed(2)} cm3, ${base.decompose().length} piece(s), the spacers ${SPACER_H} mm ` +
                 `under the board, the post ${POST.gap} mm short of it, the plate ${PLATE.t} mm, open over the contact pads; ` +
-                `the board's top at ${BOARD_TOP.toFixed(1)} over the case's bottom; screws M2 x ${SCREW.length} countersunk, ` +
-                `${reach.toFixed(1)} mm into M2 x ${INSERT.length} x ${INSERT.hole} inserts`)
+                `the board's top at ${BOARD_TOP.toFixed(1)} over the case's bottom; ${SCREWED.length} screws M2 x ${SCREW.length} countersunk, ` +
+                `${reach.toFixed(1)} mm into M2 x ${INSERT.length} x ${INSERT.hole} inserts; over the seat's screws at ` +
+                `${SEATED.map(([x, y]) => `(${x}, ${y})`).join(' and ')}, ${SEAT_HOLE.d} mm spacers, ${SEAT_HOLE.pocket} x ` +
+                `${SEAT_HOLE.depth} mm pockets, no spigots, no inserts; the plate open over ${Object.values(WINDOW).join(',')}`)
 }
 
 // binary STL, as ergogen writes its cases

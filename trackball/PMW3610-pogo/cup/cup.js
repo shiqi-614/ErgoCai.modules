@@ -63,8 +63,9 @@ const PARTS = arg('parts', path.join(__dirname, 'parts.md'))
 // how the cup holds on: tabs, snapped under the edges of the module board (trackball/PMW3610-pogo); screws, four M2
 // through its plate's corners and the keyboard board it sits on (trackball/PMW3610, part of that board), nuts under it
 // cartridge, as joystick/Alpsalpine-pogo's retainer: the cup one print with a frame round the module board, whose two
-// hook arms snap under the case's top layer; a printed base under the board, screwed to the cup through the board's
-// corner holes, puts the module's pins on the mount's pads (--style seat)
+// hook arms snap under the case's top layer; a printed base under the board, screwed to the cup through two of the
+// board's corner holes, puts the module's pins on the mount's pads (--style seat); over the other two, the screws
+// that hold ErgoCai Curved's pogo seat down, in pockets in the base's spacers, and the base open over its PA's pins
 const FIX = arg('fix', 'tabs')
 // (case: the sensor on the keyboard board itself, trackball/PMW3610: the cartridge's frame, standing on the keyboard
 // board, no module board, base or screws; its hooks hold it down under the case's top layer)
@@ -100,6 +101,10 @@ const BOARD = {x0: -14.5, x1: 14.5, y0: -13.0, y1: 13.0, r: 2.15, t: 1.6}
 const LOBES = CASE ? [[-12.35, 10.85], [12.35, 10.85], [-12.35, -10.85], [12.35, -10.85]] : null
 const HOLES = CASE ? [] : FIX === 'screws' ? [[-11.8, 11.8], [12.35, 11.8], [-11.8, -11.8], [12.35, -11.8]]
                                : [[-12.35, 10.85], [12.35, 10.85], [-12.35, -10.85], [12.35, -10.85]]
+// --fix cartridge: the two over ErgoCai Curved's seat's screws, as the retainer's: no spigot, no insert, no screw
+const SEATED = FIX === 'cartridge' ? [[12.35, 10.85], [-12.35, -10.85]] : []
+const seated = ([x, y]) => SEATED.some(([sx, sy]) => sx === x && sy === y)
+const SCREWED = HOLES.filter(hole => !seated(hole))   // the cartridge's own screws
 // --fix cartridge, as joystick/Alpsalpine-pogo/retainer/retainer.js has it (its comments say what each rests on): the
 // keyboard board's top over the case's bottom, the board 3.8 mm over it on the base's spacers (the pins at 3.8 mm),
 // the case's top layer 18..21 and its opening, the mount's courtyard the case cuts round
@@ -114,9 +119,12 @@ const CART = {
     lever: {length: 4.0, t: 1.5, over: 1.5}, slot: 0.5, grip: {ribs: 2, rib: 0.2, pitch: 0.35, depth: 0.3},
     bend: 1.2,                                                   // the arms' room to bend in, past the rim's inside
     solder: {x0: 9.4, x1: 12.6, y: 8.0, h: 1.0},                // the pogo pins' solder on the board's top
-    // the screws: all four (16.4 mm off the ball's axis, past the shell) countersunk down through the cup's bosses
-    // and the board into the inserts in the spacers, as the retainer's
+    // the screws: the two at the spigots' corners (16.4 mm off the ball's axis, past the shell) countersunk down
+    // through the cup's bosses and the board into the inserts in the spacers, as the retainer's
     top: {length: 12, clear: 2.3, head: 3.8, way: 0.4},
+    // the spacers over the seat's screws (M2 pan heads, 4.0 round, 1.6 tall), a pocket from below; the plate open
+    // over the seat's PA's pins
+    seatHole: {d: 6.0, pocket: 4.4, depth: 1.7}, window: {x0: -6, x1: 6, y0: -8.28, y1: -5.72},
 }
 const HEAD = {d: 4.4, h: 2.0}                    // pockets for the screw heads (M2 pan or DIN 965 heads)
 const STANDOFF = 3.0                             // the skirts keep this far from the holes' centres (standoffs 2.51)
@@ -284,7 +292,7 @@ const main = async () => {
     }
     if (FIX === 'cartridge') {
         // the bosses: the screws' clearance, countersunk at the top
-        for (const [x, y] of HOLES) {
+        for (const [x, y] of SCREWED) {
             cut.push(near(CART.top.clear, x, y, -0.1, SEAT_PLINTH + 0.1))
             const sink = CART.top.head / 2 + 0.1
             cut.push(Manifold.cylinder(sink - CART.top.clear / 2 + 0.01, CART.top.clear / 2, sink + 0.01, 48)
@@ -399,23 +407,29 @@ const cartridge = (wasm, seat) => {
         return {cup: frame, base: null}
     }
     // the base: the plate on the keyboard board, open over the contact pads; the spacers under the board's holes,
-    // each with a spigot into the mount's hole and an insert in its top
+    // each with a spigot into the mount's hole and an insert in its top (over the seat's screws: wider, a pocket from
+    // below over the head, no spigot, no insert)
     const floor = -BOARD.t - C.spacer
     const plate = CrossSection.square([BOARD.x1 - BOARD.x0 - 2 * C.plate.inset - 2 * C.plate.r, 2 * (BOARD.y1 - C.plate.inset - C.plate.r)])
         .translate([BOARD.x0 + C.plate.inset + C.plate.r, -(BOARD.y1 - C.plate.inset - C.plate.r)]).offset(C.plate.r, 'Round', 2, 64)
         .extrude(C.plate.t).translate([0, 0, floor])
         .subtract(box(C.plate.pads.x0, C.plate.pads.x1, -C.plate.pads.y, C.plate.pads.y, floor - 1, floor + C.plate.t + 1))
     const spacers = HOLES.map(([x, y]) => {
+        if (seated([x, y])) return disc(C.seatHole.d, x, y, floor, floor + C.spacer)
         return disc(C.spacerD, x, y, floor, floor + C.spacer)
             .add(disc(C.spigot, x, y, floor - C.spigotH, floor + 0.01))
             .add(Manifold.cylinder(C.chamfer, C.spigot / 2 - C.chamfer, C.spigot / 2, 48).translate([x, -y, floor - C.spigotH - C.chamfer]))
             .subtract(disc(C.insert.hole, x, y, floor + C.spacer - C.insert.length - C.insert.extra, floor + C.spacer + 0.01))
     })
     const base = Manifold.union([plate, ...spacers])
+        .subtract(Manifold.union(SEATED.map(([x, y]) => disc(C.seatHole.pocket, x, y, floor - 1, floor + C.seatHole.depth))))
+        .subtract(box(C.window.x0, C.window.x1, C.window.y0, C.window.y1, floor - 1, floor + C.plate.t + 1))
     const topReach = C.top.length - SEAT_PLINTH - BOARD.t
     if (topReach > C.insert.length) throw new Error(`the screws reach ${(topReach - C.insert.length).toFixed(1)} mm past their inserts`)
     console.log(`cartridge: the board's top ${boardTop.toFixed(1)} over the case's bottom, the hooks ${C.clamp} mm over the ledge at ` +
-                `${ledge.toFixed(1)}; screws M2 x ${C.top.length} countersunk, down (${topReach.toFixed(1)} mm into the spacers' inserts)`)
+                `${ledge.toFixed(1)}; ${SCREWED.length} screws M2 x ${C.top.length} countersunk, down (${topReach.toFixed(1)} mm into the spacers' inserts); ` +
+                `over the seat's screws at ${SEATED.map(([x, y]) => `(${x}, ${y})`).join(' and ')}, ${C.seatHole.d} mm spacers, ` +
+                `${C.seatHole.pocket} x ${C.seatHole.depth} mm pockets, no spigots, no inserts; the plate open over ${Object.values(C.window).join(',')}`)
     return {cup: frame, base}
 }
 
@@ -576,11 +590,12 @@ const partsList = () => [
         ? '| Module fasteners | 4 | M2 screws and 4 mm M2 standoffs | or M2 locating pins and 4 x 2 mm disc magnets: the mount ' +
           'takes either (ErgoCaiLib Pogo_ModuleMount_1x6_P2.54mm); the module is fastened first, then the cup snaps on |'
         : FIX === 'cartridge'
-        ? `| Inserts | 4 | M2 heat-set inserts (M2 x 3 x 3.2) | melted into the base's spacers from above |\n` +
-          `| Screws | 4 | M2 x ${CART.top.length} countersunk (DIN 965 / ISO 7046) | the module board in the frame, on the base: ` +
+        ? `| Inserts | ${SCREWED.length} | M2 heat-set inserts (M2 x 3 x 3.2) | melted into the base's spacers from above |\n` +
+          `| Screws | ${SCREWED.length} | M2 x ${CART.top.length} countersunk (DIN 965 / ISO 7046) | the module board in the frame, on the base: ` +
           `down through the cup's corners and the board into the spacers' inserts, their heads flush; the base's spigots go ` +
-          `into the keyboard board's mount holes, and the frame's arms snap under the case's top layer: no screws into the ` +
-          `keyboard |`
+          `into the mount's holes, and the frame's arms snap under the case's top layer: no screws into the keyboard; at ` +
+          `${SEATED.map(([x, y]) => `(${x}, ${y})`).join(' and ')} none: the base's spacers there sit over the pogo seat's ` +
+          `own screws (M2 pan heads, ErgoCai Curved's), which are the case's |`
         : STYLE === 'seat'
         ? `| Cup fasteners | 4 + 4 | M2 heat-set inserts (M2 x 3 x 3.2), M2 x 6 screws (pan heads) | the inserts melted into the ` +
           `bosses from below, the screws up through the keyboard board's holes TB_H1..TB_H4 into them |`
@@ -617,8 +632,9 @@ const partsList = () => [
                 'side): use the slicer\'s compensation (0.1 to 0.2 mm), or scrape the first layer\'s edge inside.',
             `- The hooks' tops stand ${CART.clamp} mm over the case's ledge: if the cartridge will not snap in, file ` +
                 'them down a little; if it rattles, raise `clamp` in cup.js and print again.',
-            '- Base: plate down, flat, no supports; PETG or PLA. The spigots at +x go into the keyboard board\'s ' +
-                `mount holes (2.2 mm): ${CART.spigot} mm, sand them if they bind.`,
+            '- Base: plate down, flat, no supports; PETG or PLA. The spigots go into the mount\'s holes (2.2 mm): ' +
+                `${CART.spigot} mm, sand them if they bind. Over the seat's screws, no spigots: ${CART.seatHole.pocket} mm ` +
+                `pockets, ${CART.seatHole.depth} deep, take their heads.`,
         ] : [
             '- Plinth down, flat: no supports. PETG or PLA.',
         ]),

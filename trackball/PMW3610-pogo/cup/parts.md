@@ -10,8 +10,8 @@ The module board itself is in the KiCad BOM of PMW3610-pogo.
 | Small balls | 6 | 2 mm, PTFE (as the seat's makers use them), or ceramic | three supports pressed half into the wall under the ball (holes 1.95 mm, a press fit), three that hold the ball down dropped into the lugs' holes from above once the ball is in (take them out to take the ball out); no glue: PTFE takes none, and the lens is polycarbonate, which CA attacks |
 | Cup and frame | 1 | cup.stl, printed | PETG (the arms bend as the cartridge snaps under the case's top layer), 3 or more perimeters; the frame's bottom down, supports under the plinth (the rim goes 1.6 mm further down, round the board) and under the arms |
 | Base | 1 | base.stl, printed | PETG or PLA; the plate down, flat: no supports |
-| Inserts | 4 | M2 heat-set inserts (M2 x 3 x 3.2) | melted into the base's spacers from above |
-| Screws | 4 | M2 x 12 countersunk (DIN 965 / ISO 7046) | the module board in the frame, on the base: down through the cup's corners and the board into the spacers' inserts, their heads flush; the base's spigots go into the keyboard board's mount holes, and the frame's arms snap under the case's top layer: no screws into the keyboard |
+| Inserts | 2 | M2 heat-set inserts (M2 x 3 x 3.2) | melted into the base's spacers from above |
+| Screws | 2 | M2 x 12 countersunk (DIN 965 / ISO 7046) | the module board in the frame, on the base: down through the cup's corners and the board into the spacers' inserts, their heads flush; the base's spigots go into the mount's holes, and the frame's arms snap under the case's top layer: no screws into the keyboard; at (12.35, 10.85) and (-12.35, -10.85) none: the base's spacers there sit over the pogo seat's own screws (M2 pan heads, ErgoCai Curved's), which are the case's |
 
 The ball's bottom sits 6.75 mm over the board: the lens's reference plane at 4.35 mm plus 2.4 mm, from the lens's datasheet for a 1.6 mm board; for another, or what a caliper says, run `node cup.js --lens <mm>`.
 
@@ -24,4 +24,4 @@ The ball's bottom sits 6.75 mm over the board: the lens's reference plane at 4.3
 - The arms bend along the layers: keep them whole, with no seam on them (seam "rear" or painted onto the frame's ends), and leave out ironing and fuzzy skin.
 - Elephant's foot on the frame bottom makes the rim tight on the board's edge (0.15 mm each side): use the slicer's compensation (0.1 to 0.2 mm), or scrape the first layer's edge inside.
 - The hooks' tops stand 0.1 mm over the case's ledge: if the cartridge will not snap in, file them down a little; if it rattles, raise `clamp` in cup.js and print again.
-- Base: plate down, flat, no supports; PETG or PLA. The spigots at +x go into the keyboard board's mount holes (2.2 mm): 2.15 mm, sand them if they bind.
+- Base: plate down, flat, no supports; PETG or PLA. The spigots go into the mount's holes (2.2 mm): 2.15 mm, sand them if they bind. Over the seat's screws, no spigots: 4.4 mm pockets, 1.7 deep, take their heads.
