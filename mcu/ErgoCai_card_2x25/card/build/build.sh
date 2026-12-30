@@ -38,7 +38,7 @@ d={'pth_h2h': 0.45, 'j1_body': [round(x-4.88,4), round(y-4.75,4), round(x+4.22,4
    'keep': [{'r': [round(x-3.65,4), round(y-4.55,4), 17.5, round(y+4.55,4)], 'layers': ['F.Cu'], 'block': 1}]}
 print(json.dumps(d))")
 # 1. spec -> board
-python3 -I spec_p8.py card15.json aqfn73_pins.json "$R/card17.json" --layers $LAYERS --rf $RF --ext $EXT --drop $DROP | q
+python3 -I spec_p8.py card15.json aqfn73_pins.json "$R/card17.json" --layers $LAYERS --rf $RF --rf_feed $RF_FEED --ext $EXT --drop $DROP | q
 $K python3 /w/work/make_p4.py /w/run/card17.json /w/lib/card18.pretty /w/run/card17.kicad_pcb /w/run/models 2>&1 \
   | grep -v "Fontconfig\|non-closed\|swig" | tail -2
 cp rules18.kicad_pro "$R/card17.kicad_pro"; cp card_p5.kicad_dru "$R/card17.kicad_dru"

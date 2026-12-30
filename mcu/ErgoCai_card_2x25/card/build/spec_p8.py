@@ -48,7 +48,8 @@ ap.add_argument('--layers', type=int, default=4)
 ap.add_argument('--drop', default='')            # IOs left unconnected: their balls NC, their finger pins NC
 ap.add_argument('--via', default='0.35/0.15')    # escape / signal via d/drill
 ap.add_argument('--gvia', default='0.45/0.2')    # GND via d/drill
-ap.add_argument('--rf', type=float, default=0.18)  # RF line width. 0.18 is round 16's (45.8 ohm on JLC04081H-3313, rf/cases17.out); the round-17 card is built with --rf 0.15 (50.1 ohm)
+ap.add_argument('--rf', type=float, default=0.18)  # RF line width, L5 to R41 and C41. 0.18 is round 16's (45.8 ohm on JLC04081H-3313, rf/cases17.out); the 1.0 mm card is built with --rf 0.33 (50 ohm on JLC04101H-7628)
+ap.add_argument('--rf_feed', type=float, default=0.15)  # RF_FEED's width, R41 to the antenna's feed and C42
 ap.add_argument('--ext', type=float, default=0)  # how much longer the -y end gets: the screw head 5 mm from the antenna's courtyard
 A = ap.parse_args()
 base = json.load(open(A.base))
@@ -297,11 +298,12 @@ tr('DEC1', 'F', 0.1, B('C1'), C(-2.875, -2.55), C(-2.875, -3.75))
 # B5 DEC4 and the DC/DC: B3 -> L2 straight down
 tr('DCC', 'F', 0.15, B('B3'), C(-2.5, -3.6), [7.0, -13.41])
 
-# RF: L5 -> the antenna's feed, 0.18 mm (about 50 ohm on JLC04081H-3313: 0.1 mm to the In1 plane)
+# RF: L5 -> R41 (A.rf: on JLC04101H-7628 0.2104 mm to the In1 plane, 0.33 mm for 50 ohm), then RF_FEED -> the antenna's
+# feed (A.rf_feed), most of it over the antenna's clearance
 feed = [13.74, -20.5]
 PA, PB = -17.2, -18.16   # the match's two nodes (C41's and C42's pad 1), x 13.6; R41 from (CB, PA) to (CB, PA - 1.02)
 tr('RF', 'F', A.rf, rf, (CB, PA))
-tr('RF_FEED', 'F', A.rf, (CB, PA - 1.02), (CB, -19.29), (feed[0], -20.1), feed)
+tr('RF_FEED', 'F', A.rf_feed, (CB, PA - 1.02), (CB, -19.29), (feed[0], -20.1), feed)
 
 # USB: J1's pads 0.85 long from x 13.65 (card), 0.5 pitch: D- B7 (y 0.75), D+ A6 (0.25), D- A7 (-0.25), D+ B6 (-0.75).
 # D+ joined west of them round A7's pad on F.Cu, D- through two vias (0.40 west of the pads) and a jumper on In2
@@ -523,7 +525,7 @@ parts[-1]['dnp'] = True
 two('C42', 'DNP', 'C0402', (13.6, PB), 'W', 'RF_FEED', 'GND')
 parts[-1]['dnp'] = True
 tr('RF', 'F', A.rf, (CB, PA), (13.6, PA))
-tr('RF_FEED', 'F', A.rf, (CB, PB), (13.6, PB))
+tr('RF_FEED', 'F', A.rf_feed, (CB, PB), (13.6, PB))
 for y_ in (PA, PB):
     tr('GND', 'F', 0.3, (12.64, y_), (12.0, y_))
     via('GND', (12.0, y_), GVIA)

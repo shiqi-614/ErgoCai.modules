@@ -1,8 +1,8 @@
 # mcu/ErgoCai_card_2x25/card
 
-The nRF52840 card itself: 4 layers, 17 × 50 mm, its 2×25 header (J3, 1.27 mm) into the keyboard board. One level
-up, `ErgoCai_card_2x25.kicad_pcb` and `.pins.yaml` are the card as the keyboard boards see it (MCU_CARD1, its
-header's holes and nets); this folder is what JLCPCB makes and assembles.
+The nRF52840 card itself: 4 layers, 1.0 mm, 17 × 50 mm, its 2×25 header (J3, 1.27 mm) into the keyboard board.
+One level up, `ErgoCai_card_2x25.kicad_pcb` and `.pins.yaml` are the card as the keyboard boards see it (MCU_CARD1,
+its header's holes and nets); this folder is what JLCPCB makes and assembles.
 
 - `ErgoCai_nRF52840_Card_2x25.kicad_pcb`, `.kicad_pro`: the card, the project with its minimums and net classes.
   `.kicad_dru`: its custom rules (the RF lines' gap to the GND pour, JLCPCB's plated-hole rules), which KiCad's DRC
@@ -35,3 +35,6 @@ says how). 44 parts, all on the top; C41 and C42 are not fitted, J3 is not in th
   automatic corrections (its table by footprint name, `transformations.csv`) off for this board: they would turn
   U2's QFN by another 90°.
 - The vias are 0.15/0.35 mm (147) and 0.20/0.45 mm (35): order with JLCPCB's 0.15 mm via option.
+- Order 4 layers, 1.0 mm, stack-up JLC04101H-7628 (JLCPCB's default for 1.0 mm: one 7628 prepreg, 0.2104 mm, from
+  F.Cu to In1, on which the RF line's 0.33 mm is 50 ohm), no impedance control, leaded HASL; economic assembly, top
+  side. 10 cards: both halves of the three keyboards, and 4 spare.
