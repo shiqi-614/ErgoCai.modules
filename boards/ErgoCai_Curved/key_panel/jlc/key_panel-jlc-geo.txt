@@ -1,0 +1,321 @@
+key_panel.kicad_pcb: 2 copper layers, 77.20 x 74.40 mm, against JLCPCB's PCB capabilities (jlcpcb.com/capabilities/pcb-capabilities, read on 2026-12-23; 1 oz copper, green mask).
+
+Vias (hole/diameter, mm x count): 0.305/0.610 x32
+
+Smallest measured (item: value | where | JLCPCB's minimum):
+  NPTH hole: 0.500 | MB129. | >= 0.50
+  NPTH hole to copper inner: 0.215 | NPTH pad of SW1_A / PTH pad 1 [Board_1-Net-(D1-A)] of SW1_A | >= 0.20
+  NPTH hole to copper outer: 0.356 | NPTH pad of SW1_A / Track [Board_1-ROW] on B.Cu, length 2.1213 mm | >= 0.20
+  PTH hole: 3.000 | SW1_H.1 | >= 0.15
+  PTH ring: 0.250 | SW1_H.1 F.Cu | >= 0.18
+  SMD pad, smaller side: 0.900 | D1_F.1 | >= 0.25
+  copper spacing outer Track-Via: 0.270 | Track [Board_1-Net-(D1-A)] on B.Cu, length 6.5000 mm / Via [Board_1-ROW] on F.Cu - B.Cu | >= 0.10
+  mask dam between pads of different nets, bottom: 0.216 | SW1_H. / SW1_H.1 | >= 0.10
+  mask dam between pads of different nets, top: 0.216 | SW1_H. / SW1_H.1 | >= 0.10
+  pad hole to any hole: 0.300 | MB130. / MB131. | >= 0.45  <- under the minimum
+  silk line width: 0.150 | SW1_H segment B.Silkscreen | >= 0.15
+  silk text height: 1.000 | SW1_H "SW1_H" B.Silkscreen | >= 1.00
+  silk text stroke: 0.170 | SW1_H "SW1_H" B.Silkscreen | >= 0.15
+  silk to a pad: 0.170 | SW1_H segment B.Silkscreen / SW1_H.2 | >= 0.15
+  track width B.Cu: 0.250 | Board_2-Net-(D1-A) (116.50, 99.00) | >= 0.10
+  track width F.Cu: 0.250 | Board_2-ROW (117.20, 102.50) | >= 0.10
+  via diameter: 0.610 | 0.305/0.610 x32 | >= 0.25
+  via hole: 0.305 | 0.305/0.610 x32 | >= 0.15
+  via hole to copper outer: 0.422 | Track [Board_1-Net-(D1-A)] on B.Cu, length 6.5000 mm / Via [Board_1-ROW] on F.Cu - B.Cu | >= 0.20
+  via hole to via hole: 1.095 | via Board_2-ROW (115.80, 102.50) / via Board_2-ROW (117.20, 102.50) | >= 0.20
+  via ring: 0.152 | 0.305/0.610 x32 | >= 0.05
+
+Copper spacing, hole to copper and copper to the board's edge above are the smallest that KiCad's DRC met with probe rules (under 0.3, 0.5 and 0.5 mm; what is not listed is wider). Its DRC names one neighbour per track, so the true smallest can be a little smaller and two runs can name different ones. Whether any is under JLCPCB's minimum is a second DRC, with those minimums as its rules (in the .json, drc_rules), which reports every track that breaks one; the plated holes against what JLCPCB recommends, a third.
+
+Under JLCPCB's minimum (288):
+  pad hole to any hole: 0.300 < 0.45 | MB129. / MB128.
+  pad hole to any hole: 0.300 < 0.45 | MB129. / MB130.
+  pad hole to any hole: 0.300 < 0.45 | MB6. / MB5.
+  pad hole to any hole: 0.300 < 0.45 | MB6. / MB7.
+  pad hole to any hole: 0.300 < 0.45 | MB126. / MB125.
+  pad hole to any hole: 0.300 < 0.45 | MB119. / MB118.
+  pad hole to any hole: 0.300 < 0.45 | MB43. / MB44.
+  pad hole to any hole: 0.300 < 0.45 | MB277. / MB278.
+  pad hole to any hole: 0.300 < 0.45 | MB277. / MB276.
+  pad hole to any hole: 0.300 < 0.45 | MB193. / MB194.
+  pad hole to any hole: 0.300 < 0.45 | MB193. / MB192.
+  pad hole to any hole: 0.300 < 0.45 | MB5. / MB4.
+  pad hole to any hole: 0.300 < 0.45 | MB40. / MB39.
+  pad hole to any hole: 0.300 < 0.45 | MB40. / MB41.
+  pad hole to any hole: 0.300 < 0.45 | MB99. / MB100.
+  pad hole to any hole: 0.300 < 0.45 | MB70. / MB69.
+  pad hole to any hole: 0.300 < 0.45 | MB54. / MB55.
+  pad hole to any hole: 0.300 < 0.45 | MB54. / MB53.
+  pad hole to any hole: 0.300 < 0.45 | MB113. / MB114.
+  pad hole to any hole: 0.300 < 0.45 | MB302. / MB303.
+  pad hole to any hole: 0.300 < 0.45 | MB44. / MB45.
+  pad hole to any hole: 0.300 < 0.45 | MB246. / MB247.
+  pad hole to any hole: 0.300 < 0.45 | MB51. / MB50.
+  pad hole to any hole: 0.300 < 0.45 | MB51. / MB52.
+  pad hole to any hole: 0.300 < 0.45 | MB290. / MB289.
+  pad hole to any hole: 0.300 < 0.45 | MB290. / MB291.
+  pad hole to any hole: 0.300 < 0.45 | MB303. / MB304.
+  pad hole to any hole: 0.300 < 0.45 | MB298. / MB299.
+  pad hole to any hole: 0.300 < 0.45 | MB298. / MB297.
+  pad hole to any hole: 0.300 < 0.45 | MB16. / MB17.
+  pad hole to any hole: 0.300 < 0.45 | MB16. / MB15.
+  pad hole to any hole: 0.300 < 0.45 | MB235. / MB236.
+  pad hole to any hole: 0.300 < 0.45 | MB235. / MB234.
+  pad hole to any hole: 0.300 < 0.45 | MB49. / MB48.
+  pad hole to any hole: 0.300 < 0.45 | MB145. / MB144.
+  pad hole to any hole: 0.300 < 0.45 | MB145. / MB146.
+  pad hole to any hole: 0.300 < 0.45 | MB248. / MB249.
+  pad hole to any hole: 0.300 < 0.45 | MB248. / MB247.
+  pad hole to any hole: 0.300 < 0.45 | MB236. / MB237.
+  pad hole to any hole: 0.300 < 0.45 | MB329. / MB328.
+  pad hole to any hole: 0.300 < 0.45 | MB226. / MB227.
+  pad hole to any hole: 0.300 < 0.45 | MB226. / MB225.
+  pad hole to any hole: 0.300 < 0.45 | MB93. / MB94.
+  pad hole to any hole: 0.300 < 0.45 | MB93. / MB92.
+  pad hole to any hole: 0.300 < 0.45 | MB284. / MB285.
+  pad hole to any hole: 0.300 < 0.45 | MB284. / MB283.
+  pad hole to any hole: 0.300 < 0.45 | MB96. / MB97.
+  pad hole to any hole: 0.300 < 0.45 | MB96. / MB95.
+  pad hole to any hole: 0.300 < 0.45 | MB163. / MB164.
+  pad hole to any hole: 0.300 < 0.45 | MB163. / MB162.
+  pad hole to any hole: 0.300 < 0.45 | MB116. / MB115.
+  pad hole to any hole: 0.300 < 0.45 | MB116. / MB117.
+  pad hole to any hole: 0.300 < 0.45 | MB63. / MB62.
+  pad hole to any hole: 0.300 < 0.45 | MB231. / MB230.
+  pad hole to any hole: 0.300 < 0.45 | MB133. / MB132.
+  pad hole to any hole: 0.300 < 0.45 | MB144. / MB143.
+  pad hole to any hole: 0.300 < 0.45 | MB31. / MB30.
+  pad hole to any hole: 0.300 < 0.45 | MB31. / MB32.
+  pad hole to any hole: 0.300 < 0.45 | MB273. / MB272.
+  pad hole to any hole: 0.300 < 0.45 | MB299. / MB300.
+  pad hole to any hole: 0.300 < 0.45 | MB165. / MB166.
+  pad hole to any hole: 0.300 < 0.45 | MB165. / MB164.
+  pad hole to any hole: 0.300 < 0.45 | MB12. / MB13.
+  pad hole to any hole: 0.300 < 0.45 | MB12. / MB11.
+  pad hole to any hole: 0.300 < 0.45 | MB14. / MB13.
+  pad hole to any hole: 0.300 < 0.45 | MB282. / MB281.
+  pad hole to any hole: 0.300 < 0.45 | MB282. / MB283.
+  pad hole to any hole: 0.300 < 0.45 | MB267. / MB268.
+  pad hole to any hole: 0.300 < 0.45 | MB253. / MB254.
+  pad hole to any hole: 0.300 < 0.45 | MB179. / MB180.
+  pad hole to any hole: 0.300 < 0.45 | MB179. / MB178.
+  pad hole to any hole: 0.300 < 0.45 | MB141. / MB142.
+  pad hole to any hole: 0.300 < 0.45 | MB146. / MB147.
+  pad hole to any hole: 0.300 < 0.45 | MB203. / MB202.
+  pad hole to any hole: 0.300 < 0.45 | MB219. / MB220.
+  pad hole to any hole: 0.300 < 0.45 | MB219. / MB218.
+  pad hole to any hole: 0.300 < 0.45 | MB326. / MB327.
+  pad hole to any hole: 0.300 < 0.45 | MB326. / MB325.
+  pad hole to any hole: 0.300 < 0.45 | MB289. / MB288.
+  pad hole to any hole: 0.300 < 0.45 | MB315. / MB314.
+  pad hole to any hole: 0.300 < 0.45 | MB177. / MB176.
+  pad hole to any hole: 0.300 < 0.45 | MB177. / MB178.
+  pad hole to any hole: 0.300 < 0.45 | MB323. / MB324.
+  pad hole to any hole: 0.300 < 0.45 | MB222. / MB223.
+  pad hole to any hole: 0.300 < 0.45 | MB222. / MB221.
+  pad hole to any hole: 0.300 < 0.45 | MB182. / MB181.
+  pad hole to any hole: 0.300 < 0.45 | MB268. / MB269.
+  pad hole to any hole: 0.300 < 0.45 | MB264. / MB263.
+  pad hole to any hole: 0.300 < 0.45 | MB264. / MB265.
+  pad hole to any hole: 0.300 < 0.45 | MB98. / MB97.
+  pad hole to any hole: 0.300 < 0.45 | MB266. / MB265.
+  pad hole to any hole: 0.300 < 0.45 | MB24. / MB23.
+  pad hole to any hole: 0.300 < 0.45 | MB24. / MB25.
+  pad hole to any hole: 0.300 < 0.45 | MB279. / MB278.
+  pad hole to any hole: 0.300 < 0.45 | MB279. / MB280.
+  pad hole to any hole: 0.300 < 0.45 | MB249. / MB250.
+  pad hole to any hole: 0.300 < 0.45 | MB207. / MB208.
+  pad hole to any hole: 0.300 < 0.45 | MB207. / MB206.
+  pad hole to any hole: 0.300 < 0.45 | MB21. / MB20.
+  pad hole to any hole: 0.300 < 0.45 | MB227. / MB228.
+  pad hole to any hole: 0.300 < 0.45 | MB209. / MB208.
+  pad hole to any hole: 0.300 < 0.45 | MB209. / MB210.
+  pad hole to any hole: 0.300 < 0.45 | MB195. / MB196.
+  pad hole to any hole: 0.300 < 0.45 | MB195. / MB194.
+  pad hole to any hole: 0.300 < 0.45 | MB27. / MB28.
+  pad hole to any hole: 0.300 < 0.45 | MB27. / MB26.
+  pad hole to any hole: 0.300 < 0.45 | MB310. / MB311.
+  pad hole to any hole: 0.300 < 0.45 | MB310. / MB309.
+  pad hole to any hole: 0.300 < 0.45 | MB121. / MB120.
+  pad hole to any hole: 0.300 < 0.45 | MB121. / MB122.
+  pad hole to any hole: 0.300 < 0.45 | MB321. / MB322.
+  pad hole to any hole: 0.300 < 0.45 | MB321. / MB320.
+  pad hole to any hole: 0.300 < 0.45 | MB271. / MB272.
+  pad hole to any hole: 0.300 < 0.45 | MB271. / MB270.
+  pad hole to any hole: 0.300 < 0.45 | MB94. / MB95.
+  pad hole to any hole: 0.300 < 0.45 | MB261. / MB262.
+  pad hole to any hole: 0.300 < 0.45 | MB261. / MB260.
+  pad hole to any hole: 0.300 < 0.45 | MB257. / MB258.
+  pad hole to any hole: 0.300 < 0.45 | MB257. / MB256.
+  pad hole to any hole: 0.300 < 0.45 | MB199. / MB198.
+  pad hole to any hole: 0.300 < 0.45 | MB199. / MB200.
+  pad hole to any hole: 0.300 < 0.45 | MB198. / MB197.
+  pad hole to any hole: 0.300 < 0.45 | MB216. / MB217.
+  pad hole to any hole: 0.300 < 0.45 | MB216. / MB215.
+  pad hole to any hole: 0.300 < 0.45 | MB65. / MB66.
+  pad hole to any hole: 0.300 < 0.45 | MB65. / MB64.
+  pad hole to any hole: 0.300 < 0.45 | MB87. / MB86.
+  pad hole to any hole: 0.300 < 0.45 | MB87. / MB88.
+  pad hole to any hole: 0.300 < 0.45 | MB137. / MB136.
+  pad hole to any hole: 0.300 < 0.45 | MB137. / MB138.
+  pad hole to any hole: 0.300 < 0.45 | MB245. / MB244.
+  pad hole to any hole: 0.300 < 0.45 | MB263. / MB262.
+  pad hole to any hole: 0.300 < 0.45 | MB250. / MB251.
+  pad hole to any hole: 0.300 < 0.45 | MB200. / MB201.
+  pad hole to any hole: 0.300 < 0.45 | MB152. / MB151.
+  pad hole to any hole: 0.300 < 0.45 | MB152. / MB153.
+  pad hole to any hole: 0.300 < 0.45 | MB123. / MB124.
+  pad hole to any hole: 0.300 < 0.45 | MB123. / MB122.
+  pad hole to any hole: 0.300 < 0.45 | MB157. / MB158.
+  pad hole to any hole: 0.300 < 0.45 | MB157. / MB156.
+  pad hole to any hole: 0.300 < 0.45 | MB223. / MB224.
+  pad hole to any hole: 0.300 < 0.45 | MB101. / MB102.
+  pad hole to any hole: 0.300 < 0.45 | MB101. / MB100.
+  pad hole to any hole: 0.300 < 0.45 | MB102. / MB103.
+  pad hole to any hole: 0.300 < 0.45 | MB124. / MB125.
+  pad hole to any hole: 0.300 < 0.45 | MB90. / MB89.
+  pad hole to any hole: 0.300 < 0.45 | MB90. / MB91.
+  pad hole to any hole: 0.300 < 0.45 | MB295. / MB296.
+  pad hole to any hole: 0.300 < 0.45 | MB241. / MB240.
+  pad hole to any hole: 0.300 < 0.45 | MB241. / MB242.
+  pad hole to any hole: 0.300 < 0.45 | MB109. / MB108.
+  pad hole to any hole: 0.300 < 0.45 | MB109. / MB110.
+  pad hole to any hole: 0.300 < 0.45 | MB201. / MB202.
+  pad hole to any hole: 0.300 < 0.45 | MB240. / MB239.
+  pad hole to any hole: 0.300 < 0.45 | MB255. / MB254.
+  pad hole to any hole: 0.300 < 0.45 | MB255. / MB256.
+  pad hole to any hole: 0.300 < 0.45 | MB86. / MB85.
+  pad hole to any hole: 0.300 < 0.45 | MB204. / MB205.
+  pad hole to any hole: 0.300 < 0.45 | MB308. / MB307.
+  pad hole to any hole: 0.300 < 0.45 | MB311. / MB312.
+  pad hole to any hole: 0.300 < 0.45 | MB293. / MB294.
+  pad hole to any hole: 0.300 < 0.45 | MB293. / MB292.
+  pad hole to any hole: 0.300 < 0.45 | MB161. / MB160.
+  pad hole to any hole: 0.300 < 0.45 | MB22. / MB23.
+  pad hole to any hole: 0.300 < 0.45 | MB166. / MB167.
+  pad hole to any hole: 0.300 < 0.45 | MB286. / MB285.
+  pad hole to any hole: 0.300 < 0.45 | MB286. / MB287.
+  pad hole to any hole: 0.300 < 0.45 | MB82. / MB81.
+  pad hole to any hole: 0.300 < 0.45 | MB82. / MB83.
+  pad hole to any hole: 0.300 < 0.45 | MB1. / MB2.
+  pad hole to any hole: 0.300 < 0.45 | MB320. / MB319.
+  pad hole to any hole: 0.300 < 0.45 | MB205. / MB206.
+  pad hole to any hole: 0.300 < 0.45 | MB81. / MB80.
+  pad hole to any hole: 0.300 < 0.45 | MB89. / MB88.
+  pad hole to any hole: 0.300 < 0.45 | MB297. / MB296.
+  pad hole to any hole: 0.300 < 0.45 | MB52. / MB53.
+  pad hole to any hole: 0.300 < 0.45 | MB106. / MB107.
+  pad hole to any hole: 0.300 < 0.45 | MB335. / MB336.
+  pad hole to any hole: 0.300 < 0.45 | MB335. / MB334.
+  pad hole to any hole: 0.300 < 0.45 | MB159. / MB158.
+  pad hole to any hole: 0.300 < 0.45 | MB159. / MB160.
+  pad hole to any hole: 0.300 < 0.45 | MB9. / MB8.
+  pad hole to any hole: 0.300 < 0.45 | MB9. / MB10.
+  pad hole to any hole: 0.300 < 0.45 | MB142. / MB143.
+  pad hole to any hole: 0.300 < 0.45 | MB258. / MB259.
+  pad hole to any hole: 0.300 < 0.45 | MB78. / MB79.
+  pad hole to any hole: 0.300 < 0.45 | MB191. / MB190.
+  pad hole to any hole: 0.300 < 0.45 | MB191. / MB192.
+  pad hole to any hole: 0.300 < 0.45 | MB34. / MB33.
+  pad hole to any hole: 0.300 < 0.45 | MB34. / MB35.
+  pad hole to any hole: 0.300 < 0.45 | MB134. / MB135.
+  pad hole to any hole: 0.300 < 0.45 | MB127. / MB128.
+  pad hole to any hole: 0.300 < 0.45 | MB270. / MB269.
+  pad hole to any hole: 0.300 < 0.45 | MB242. / MB243.
+  pad hole to any hole: 0.300 < 0.45 | MB168. / MB167.
+  pad hole to any hole: 0.300 < 0.45 | MB316. / MB317.
+  pad hole to any hole: 0.300 < 0.45 | MB62. / MB61.
+  pad hole to any hole: 0.300 < 0.45 | MB228. / MB229.
+  pad hole to any hole: 0.300 < 0.45 | MB183. / MB184.
+  pad hole to any hole: 0.300 < 0.45 | MB115. / MB114.
+  pad hole to any hole: 0.300 < 0.45 | MB244. / MB243.
+  pad hole to any hole: 0.300 < 0.45 | MB136. / MB135.
+  pad hole to any hole: 0.300 < 0.45 | MB66. / MB67.
+  pad hole to any hole: 0.300 < 0.45 | MB180. / MB181.
+  pad hole to any hole: 0.300 < 0.45 | MB20. / MB19.
+  pad hole to any hole: 0.300 < 0.45 | MB185. / MB186.
+  pad hole to any hole: 0.300 < 0.45 | MB185. / MB184.
+  pad hole to any hole: 0.300 < 0.45 | MB238. / MB237.
+  pad hole to any hole: 0.300 < 0.45 | MB331. / MB330.
+  pad hole to any hole: 0.300 < 0.45 | MB331. / MB332.
+  pad hole to any hole: 0.300 < 0.45 | MB33. / MB32.
+  pad hole to any hole: 0.300 < 0.45 | MB276. / MB275.
+  pad hole to any hole: 0.300 < 0.45 | MB138. / MB139.
+  pad hole to any hole: 0.300 < 0.45 | MB58. / MB59.
+  pad hole to any hole: 0.300 < 0.45 | MB58. / MB57.
+  pad hole to any hole: 0.300 < 0.45 | MB324. / MB325.
+  pad hole to any hole: 0.300 < 0.45 | MB301. / MB300.
+  pad hole to any hole: 0.300 < 0.45 | MB80. / MB79.
+  pad hole to any hole: 0.300 < 0.45 | MB154. / MB153.
+  pad hole to any hole: 0.300 < 0.45 | MB77. / MB76.
+  pad hole to any hole: 0.300 < 0.45 | MB304. / MB305.
+  pad hole to any hole: 0.300 < 0.45 | MB59. / MB60.
+  pad hole to any hole: 0.300 < 0.45 | MB229. / MB230.
+  pad hole to any hole: 0.300 < 0.45 | MB83. / MB84.
+  pad hole to any hole: 0.300 < 0.45 | MB314. / MB313.
+  pad hole to any hole: 0.300 < 0.45 | MB149. / MB150.
+  pad hole to any hole: 0.300 < 0.45 | MB149. / MB148.
+  pad hole to any hole: 0.300 < 0.45 | MB17. / MB18.
+  pad hole to any hole: 0.300 < 0.45 | MB72. / MB71.
+  pad hole to any hole: 0.300 < 0.45 | MB72. / MB73.
+  pad hole to any hole: 0.300 < 0.45 | MB220. / MB221.
+  pad hole to any hole: 0.300 < 0.45 | MB108. / MB107.
+  pad hole to any hole: 0.300 < 0.45 | MB291. / MB292.
+  pad hole to any hole: 0.300 < 0.45 | MB3. / MB4.
+  pad hole to any hole: 0.300 < 0.45 | MB3. / MB2.
+  pad hole to any hole: 0.300 < 0.45 | MB56. / MB55.
+  pad hole to any hole: 0.300 < 0.45 | MB212. / MB211.
+  pad hole to any hole: 0.300 < 0.45 | MB212. / MB213.
+  pad hole to any hole: 0.300 < 0.45 | MB251. / MB252.
+  pad hole to any hole: 0.300 < 0.45 | MB11. / MB10.
+  pad hole to any hole: 0.300 < 0.45 | MB46. / MB47.
+  pad hole to any hole: 0.300 < 0.45 | MB46. / MB45.
+  pad hole to any hole: 0.300 < 0.45 | MB214. / MB213.
+  pad hole to any hole: 0.300 < 0.45 | MB214. / MB215.
+  pad hole to any hole: 0.300 < 0.45 | MB274. / MB275.
+  pad hole to any hole: 0.300 < 0.45 | MB186. / MB187.
+  pad hole to any hole: 0.300 < 0.45 | MB318. / MB317.
+  pad hole to any hole: 0.300 < 0.45 | MB318. / MB319.
+  pad hole to any hole: 0.300 < 0.45 | MB155. / MB156.
+  pad hole to any hole: 0.300 < 0.45 | MB132. / MB131.
+  pad hole to any hole: 0.300 < 0.45 | MB150. / MB151.
+  pad hole to any hole: 0.300 < 0.45 | MB39. / MB38.
+  pad hole to any hole: 0.300 < 0.45 | MB174. / MB173.
+  pad hole to any hole: 0.300 < 0.45 | MB174. / MB175.
+  pad hole to any hole: 0.300 < 0.45 | MB173. / MB172.
+  pad hole to any hole: 0.300 < 0.45 | MB47. / MB48.
+  pad hole to any hole: 0.300 < 0.45 | MB118. / MB117.
+  pad hole to any hole: 0.300 < 0.45 | MB38. / MB37.
+  pad hole to any hole: 0.300 < 0.45 | MB171. / MB172.
+  pad hole to any hole: 0.300 < 0.45 | MB171. / MB170.
+  pad hole to any hole: 0.300 < 0.45 | MB74. / MB73.
+  pad hole to any hole: 0.300 < 0.45 | MB74. / MB75.
+  pad hole to any hole: 0.300 < 0.45 | MB333. / MB334.
+  pad hole to any hole: 0.300 < 0.45 | MB333. / MB332.
+  pad hole to any hole: 0.300 < 0.45 | MB169. / MB170.
+  pad hole to any hole: 0.300 < 0.45 | MB60. / MB61.
+  pad hole to any hole: 0.300 < 0.45 | MB111. / MB110.
+  pad hole to any hole: 0.300 < 0.45 | MB111. / MB112.
+  pad hole to any hole: 0.300 < 0.45 | MB26. / MB25.
+  pad hole to any hole: 0.300 < 0.45 | MB305. / MB306.
+  pad hole to any hole: 0.300 < 0.45 | MB328. / MB327.
+  pad hole to any hole: 0.300 < 0.45 | MB140. / MB139.
+  pad hole to any hole: 0.300 < 0.45 | MB37. / MB36.
+  pad hole to any hole: 0.300 < 0.45 | MB30. / MB29.
+  pad hole to any hole: 0.300 < 0.45 | MB67. / MB68.
+  pad hole to any hole: 0.300 < 0.45 | MB232. / MB233.
+  pad hole to any hole: 0.300 < 0.45 | MB187. / MB188.
+  pad hole to any hole: 0.300 < 0.45 | MB41. / MB42.
+  pad hole to any hole: 0.300 < 0.45 | MB188. / MB189.
+  pad hole to any hole: 0.300 < 0.45 | MB68. / MB69.
+  pad hole to any hole: 0.300 < 0.45 | MB19. / MB18.
+  pad hole to any hole: 0.300 < 0.45 | MB76. / MB75.
+  pad hole to any hole: 0.300 < 0.45 | MB234. / MB233.
+  pad hole to any hole: 0.300 < 0.45 | MB313. / MB312.
+  pad hole to any hole: 0.300 < 0.45 | MB104. / MB105.
+  pad hole to any hole: 0.300 < 0.45 | MB104. / MB103.
+  pad hole to any hole: 0.300 < 0.45 | MB306. / MB307.
+  pad hole to any hole: 0.300 < 0.45 | MB130. / MB131.
+
+At or over the minimum, under what JLCPCB recommends:
+  PTH to track, outer layers: 0.215 (recommended >= 0.350) | 16: NPTH pad of SW1_A / PTH pad 1 [Board_1-Net-(D1-A)] of SW1_A, NPTH pad of SW1_B / PTH pad 1 [Board_2-Net-(D1-A)] of SW1_B, NPTH pad of SW1_C / PTH pad 1 [Board_3-Net-(D1-A)] of SW1_C, NPTH pad of SW1_D / PTH pad 1 [Board_4-Net-(D1-A)] of SW1_D, NPTH pad of SW1_E / PTH pad 1 [Board_5-Net-(D1-A)] of SW1_E, NPTH pad of SW1_F / PTH pad 1 [Board_6-Net-(D1-A)] of SW1_F ...

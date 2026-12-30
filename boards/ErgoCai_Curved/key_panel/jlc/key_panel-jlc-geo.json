@@ -1,0 +1,1989 @@
+{
+ "below_recommended": [
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_A / PTH pad 1 [Board_1-Net-(D1-A)] of SW1_A"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_B / PTH pad 1 [Board_2-Net-(D1-A)] of SW1_B"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_C / PTH pad 1 [Board_3-Net-(D1-A)] of SW1_C"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_D / PTH pad 1 [Board_4-Net-(D1-A)] of SW1_D"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_E / PTH pad 1 [Board_5-Net-(D1-A)] of SW1_E"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_F / PTH pad 1 [Board_6-Net-(D1-A)] of SW1_F"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_G / PTH pad 1 [Board_7-Net-(D1-A)] of SW1_G"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_H / PTH pad 1 [Board_8-Net-(D1-A)] of SW1_H"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_I / PTH pad 1 [Board_9-Net-(D1-A)] of SW1_I"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_J / PTH pad 1 [Board_10-Net-(D1-A)] of SW1_J"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_K / PTH pad 1 [Board_11-Net-(D1-A)] of SW1_K"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_L / PTH pad 1 [Board_12-Net-(D1-A)] of SW1_L"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_M / PTH pad 1 [Board_13-Net-(D1-A)] of SW1_M"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_N / PTH pad 1 [Board_14-Net-(D1-A)] of SW1_N"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_O / PTH pad 1 [Board_15-Net-(D1-A)] of SW1_O"
+  },
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1_P / PTH pad 1 [Board_16-Net-(D1-A)] of SW1_P"
+  }
+ ],
+ "board": "key_panel.kicad_pcb",
+ "copper_layers": 2,
+ "drc_rules": {
+  "minimum": "(rule \"JLCPCB minimum: copper spacing\" (constraint clearance (min 0.100mm)))\n(rule \"JLCPCB minimum: pad to track\" (condition \"A.Type == 'Pad' && (B.Type == 'Track' || B.Type == 'Via')\") (constraint clearance (min 0.100mm)))\n(rule \"JLCPCB minimum: SMD pad to SMD pad\" (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'\") (constraint clearance (min 0.150mm)))\n(rule \"JLCPCB minimum: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.280mm)))\n(rule \"JLCPCB minimum: PTH hole to copper, inner layers\" (layer inner) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.300mm)))\n(rule \"JLCPCB minimum: NPTH hole to copper\" (condition \"A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'\") (constraint hole_clearance (min 0.200mm)))\n(rule \"JLCPCB minimum: via hole to copper\" (condition \"A.Type == 'Via'\") (constraint hole_clearance (min 0.200mm)))\n(rule \"JLCPCB minimum: copper to board edge\" (constraint edge_clearance (min 0.200mm)))",
+  "recommended": "(rule \"JLCPCB recommends: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.350mm)))"
+ },
+ "jlc": {
+  "bga_enig": [
+   0.2,
+   0.25
+  ],
+  "drill_min": 0.15,
+  "edge": 0.2,
+  "inner_pth_cu": 0.3,
+  "inner_via_cu": 0.2,
+  "mask_bridge": 0.1,
+  "npth_min": 0.5,
+  "npth_slot": 1.0,
+  "npth_track": 0.2,
+  "pad_h2h": 0.45,
+  "pad_track": 0.1,
+  "plated_slot": 0.5,
+  "pth_ring": 0.18,
+  "pth_ring_rec": 0.25,
+  "pth_track": 0.28,
+  "pth_track_rec": 0.35,
+  "silk_line": 0.15,
+  "silk_pad": 0.15,
+  "silk_ratio": 6,
+  "silk_stroke": 0.15,
+  "silk_text": 1.0,
+  "smd_pad": 0.25,
+  "smd_pad_pad": 0.15,
+  "space": 0.1,
+  "track": 0.1,
+  "via_dia": 0.25,
+  "via_h2h": 0.2,
+  "via_hole": 0.15,
+  "via_hole_pref": 0.2,
+  "via_hole_track": 0.2,
+  "via_ring": 0.05,
+  "via_ring_rec": 0.075
+ },
+ "mask_dams_missing": [],
+ "measured": {
+  "NPTH hole": {
+   "at": "MB129.",
+   "min": 0.5,
+   "n": 384
+  },
+  "NPTH hole to copper inner": {
+   "at": "NPTH pad of SW1_A / PTH pad 1 [Board_1-Net-(D1-A)] of SW1_A",
+   "min": 0.2148,
+   "n": 16
+  },
+  "NPTH hole to copper outer": {
+   "at": "NPTH pad of SW1_A / Track [Board_1-ROW] on B.Cu, length 2.1213 mm",
+   "min": 0.356,
+   "n": 64
+  },
+  "PTH hole": {
+   "at": "SW1_H.1",
+   "min": 3.0,
+   "n": 32
+  },
+  "PTH ring": {
+   "at": "SW1_H.1 F.Cu",
+   "min": 0.25,
+   "n": 64
+  },
+  "SMD pad, smaller side": {
+   "at": "D1_F.1",
+   "min": 0.9,
+   "n": 96
+  },
+  "copper spacing outer Track-Via": {
+   "at": "Track [Board_1-Net-(D1-A)] on B.Cu, length 6.5000 mm / Via [Board_1-ROW] on F.Cu - B.Cu",
+   "min": 0.27,
+   "n": 32
+  },
+  "mask dam between pads of different nets, bottom": {
+   "at": "SW1_H. / SW1_H.1",
+   "min": 0.2156,
+   "n": 32
+  },
+  "mask dam between pads of different nets, top": {
+   "at": "SW1_H. / SW1_H.1",
+   "min": 0.2156,
+   "n": 32
+  },
+  "pad hole to any hole": {
+   "at": "MB130. / MB131.",
+   "min": 0.3,
+   "n": 3192
+  },
+  "silk line width": {
+   "at": "SW1_H segment B.Silkscreen",
+   "min": 0.15,
+   "n": 272
+  },
+  "silk text height": {
+   "at": "SW1_H \"SW1_H\" B.Silkscreen",
+   "min": 1.0,
+   "n": 32
+  },
+  "silk text stroke": {
+   "at": "SW1_H \"SW1_H\" B.Silkscreen",
+   "min": 0.17,
+   "n": 32
+  },
+  "silk to a pad": {
+   "at": "SW1_H segment B.Silkscreen / SW1_H.2",
+   "min": 0.1699,
+   "n": 304
+  },
+  "track width B.Cu": {
+   "at": "Board_2-Net-(D1-A) (116.50, 99.00)",
+   "min": 0.25,
+   "n": 128
+  },
+  "track width F.Cu": {
+   "at": "Board_2-ROW (117.20, 102.50)",
+   "min": 0.25,
+   "n": 16
+  },
+  "via diameter": {
+   "at": "0.305/0.610 x32",
+   "min": 0.61,
+   "n": 1
+  },
+  "via hole": {
+   "at": "0.305/0.610 x32",
+   "min": 0.305,
+   "n": 1
+  },
+  "via hole to copper outer": {
+   "at": "Track [Board_1-Net-(D1-A)] on B.Cu, length 6.5000 mm / Via [Board_1-ROW] on F.Cu - B.Cu",
+   "min": 0.4225,
+   "n": 32
+  },
+  "via hole to via hole": {
+   "at": "via Board_2-ROW (115.80, 102.50) / via Board_2-ROW (117.20, 102.50)",
+   "min": 1.095,
+   "n": 16
+  },
+  "via ring": {
+   "at": "0.305/0.610 x32",
+   "min": 0.1525,
+   "n": 1
+  }
+ },
+ "needs": [],
+ "size_mm": [
+  77.2,
+  74.4
+ ],
+ "under": [
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB129. / MB128."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB129. / MB130."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB6. / MB5."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB6. / MB7."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB126. / MB125."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB119. / MB118."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB43. / MB44."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB277. / MB278."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB277. / MB276."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB193. / MB194."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB193. / MB192."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB5. / MB4."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB40. / MB39."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB40. / MB41."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB99. / MB100."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB70. / MB69."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB54. / MB55."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB54. / MB53."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB113. / MB114."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB302. / MB303."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB44. / MB45."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB246. / MB247."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB51. / MB50."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB51. / MB52."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB290. / MB289."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB290. / MB291."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB303. / MB304."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB298. / MB299."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB298. / MB297."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB16. / MB17."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB16. / MB15."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB235. / MB236."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB235. / MB234."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB49. / MB48."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB145. / MB144."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB145. / MB146."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB248. / MB249."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB248. / MB247."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB236. / MB237."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB329. / MB328."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB226. / MB227."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB226. / MB225."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB93. / MB94."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB93. / MB92."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB284. / MB285."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB284. / MB283."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB96. / MB97."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB96. / MB95."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB163. / MB164."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB163. / MB162."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB116. / MB115."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB116. / MB117."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB63. / MB62."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB231. / MB230."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB133. / MB132."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB144. / MB143."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB31. / MB30."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB31. / MB32."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB273. / MB272."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB299. / MB300."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB165. / MB166."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB165. / MB164."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB12. / MB13."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB12. / MB11."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB14. / MB13."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB282. / MB281."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB282. / MB283."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB267. / MB268."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB253. / MB254."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB179. / MB180."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB179. / MB178."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB141. / MB142."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB146. / MB147."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB203. / MB202."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB219. / MB220."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB219. / MB218."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB326. / MB327."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB326. / MB325."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB289. / MB288."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB315. / MB314."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB177. / MB176."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB177. / MB178."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB323. / MB324."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB222. / MB223."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB222. / MB221."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB182. / MB181."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB268. / MB269."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB264. / MB263."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB264. / MB265."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB98. / MB97."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB266. / MB265."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB24. / MB23."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB24. / MB25."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB279. / MB278."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB279. / MB280."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB249. / MB250."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB207. / MB208."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB207. / MB206."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB21. / MB20."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB227. / MB228."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB209. / MB208."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB209. / MB210."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB195. / MB196."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB195. / MB194."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB27. / MB28."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB27. / MB26."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB310. / MB311."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB310. / MB309."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB121. / MB120."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB121. / MB122."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB321. / MB322."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB321. / MB320."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB271. / MB272."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB271. / MB270."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB94. / MB95."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB261. / MB262."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB261. / MB260."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB257. / MB258."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB257. / MB256."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB199. / MB198."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB199. / MB200."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB198. / MB197."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB216. / MB217."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB216. / MB215."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB65. / MB66."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB65. / MB64."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB87. / MB86."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB87. / MB88."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB137. / MB136."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB137. / MB138."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB245. / MB244."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB263. / MB262."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB250. / MB251."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB200. / MB201."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB152. / MB151."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB152. / MB153."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB123. / MB124."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB123. / MB122."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB157. / MB158."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB157. / MB156."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB223. / MB224."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB101. / MB102."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB101. / MB100."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB102. / MB103."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB124. / MB125."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB90. / MB89."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB90. / MB91."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB295. / MB296."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB241. / MB240."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB241. / MB242."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB109. / MB108."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB109. / MB110."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB201. / MB202."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB240. / MB239."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB255. / MB254."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB255. / MB256."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB86. / MB85."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB204. / MB205."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB308. / MB307."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB311. / MB312."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB293. / MB294."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB293. / MB292."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB161. / MB160."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB22. / MB23."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB166. / MB167."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB286. / MB285."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB286. / MB287."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB82. / MB81."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB82. / MB83."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB1. / MB2."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB320. / MB319."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB205. / MB206."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB81. / MB80."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB89. / MB88."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB297. / MB296."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB52. / MB53."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB106. / MB107."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB335. / MB336."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB335. / MB334."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB159. / MB158."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB159. / MB160."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB9. / MB8."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB9. / MB10."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB142. / MB143."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB258. / MB259."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB78. / MB79."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB191. / MB190."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB191. / MB192."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB34. / MB33."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB34. / MB35."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB134. / MB135."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB127. / MB128."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB270. / MB269."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB242. / MB243."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB168. / MB167."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB316. / MB317."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB62. / MB61."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB228. / MB229."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB183. / MB184."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB115. / MB114."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB244. / MB243."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB136. / MB135."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB66. / MB67."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB180. / MB181."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB20. / MB19."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB185. / MB186."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB185. / MB184."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB238. / MB237."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB331. / MB330."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB331. / MB332."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB33. / MB32."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB276. / MB275."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB138. / MB139."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB58. / MB59."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB58. / MB57."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB324. / MB325."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB301. / MB300."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB80. / MB79."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB154. / MB153."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB77. / MB76."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB304. / MB305."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB59. / MB60."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB229. / MB230."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB83. / MB84."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB314. / MB313."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB149. / MB150."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB149. / MB148."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB17. / MB18."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB72. / MB71."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB72. / MB73."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB220. / MB221."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB108. / MB107."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB291. / MB292."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB3. / MB4."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB3. / MB2."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB56. / MB55."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB212. / MB211."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB212. / MB213."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB251. / MB252."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB11. / MB10."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB46. / MB47."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB46. / MB45."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB214. / MB213."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB214. / MB215."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB274. / MB275."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB186. / MB187."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB318. / MB317."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB318. / MB319."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB155. / MB156."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB132. / MB131."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB150. / MB151."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB39. / MB38."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB174. / MB173."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB174. / MB175."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB173. / MB172."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB47. / MB48."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB118. / MB117."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB38. / MB37."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB171. / MB172."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB171. / MB170."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB74. / MB73."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB74. / MB75."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB333. / MB334."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB333. / MB332."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB169. / MB170."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB60. / MB61."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB111. / MB110."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB111. / MB112."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB26. / MB25."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB305. / MB306."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB328. / MB327."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB140. / MB139."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB37. / MB36."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB30. / MB29."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB67. / MB68."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB232. / MB233."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB187. / MB188."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB41. / MB42."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB188. / MB189."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB68. / MB69."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB19. / MB18."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB76. / MB75."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB234. / MB233."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB313. / MB312."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB104. / MB105."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB104. / MB103."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB306. / MB307."
+  },
+  {
+   "item": "pad hole to any hole",
+   "limit": 0.45,
+   "value": 0.3,
+   "where": "MB130. / MB131."
+  }
+ ],
+ "vias": {
+  "0.305/0.610": 32
+ }
+}

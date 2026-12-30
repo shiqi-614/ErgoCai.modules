@@ -1,0 +1,32 @@
+D1_A   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_B   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_C   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_D   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_E   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_F   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_G   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_H   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_I   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_J   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_K   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_L   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_M   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_N   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_O   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+D1_P   C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+SW1_A  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_B  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_C  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_D  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_E  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_F  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_G  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_H  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_I  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_J  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_K  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_L  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_M  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_N  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_O  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)
+SW1_P  C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)

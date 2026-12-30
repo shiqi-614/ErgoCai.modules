@@ -1,0 +1,170 @@
+{
+ "below_recommended": [
+  {
+   "item": "PTH to track, outer layers",
+   "recommended": 0.35,
+   "value": 0.2148,
+   "where": "NPTH pad of SW1 / PTH pad 1 [Net-(D1-A)] of SW1"
+  }
+ ],
+ "board": "key.kicad_pcb",
+ "copper_layers": 2,
+ "drc_rules": {
+  "minimum": "(rule \"JLCPCB minimum: copper spacing\" (constraint clearance (min 0.100mm)))\n(rule \"JLCPCB minimum: pad to track\" (condition \"A.Type == 'Pad' && (B.Type == 'Track' || B.Type == 'Via')\") (constraint clearance (min 0.100mm)))\n(rule \"JLCPCB minimum: SMD pad to SMD pad\" (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'\") (constraint clearance (min 0.150mm)))\n(rule \"JLCPCB minimum: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.280mm)))\n(rule \"JLCPCB minimum: PTH hole to copper, inner layers\" (layer inner) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.300mm)))\n(rule \"JLCPCB minimum: NPTH hole to copper\" (condition \"A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'\") (constraint hole_clearance (min 0.200mm)))\n(rule \"JLCPCB minimum: via hole to copper\" (condition \"A.Type == 'Via'\") (constraint hole_clearance (min 0.200mm)))\n(rule \"JLCPCB minimum: copper to board edge\" (constraint edge_clearance (min 0.200mm)))",
+  "recommended": "(rule \"JLCPCB recommends: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.350mm)))"
+ },
+ "jlc": {
+  "bga_enig": [
+   0.2,
+   0.25
+  ],
+  "drill_min": 0.15,
+  "edge": 0.2,
+  "inner_pth_cu": 0.3,
+  "inner_via_cu": 0.2,
+  "mask_bridge": 0.1,
+  "npth_min": 0.5,
+  "npth_slot": 1.0,
+  "npth_track": 0.2,
+  "pad_h2h": 0.45,
+  "pad_track": 0.1,
+  "plated_slot": 0.5,
+  "pth_ring": 0.18,
+  "pth_ring_rec": 0.25,
+  "pth_track": 0.28,
+  "pth_track_rec": 0.35,
+  "silk_line": 0.15,
+  "silk_pad": 0.15,
+  "silk_ratio": 6,
+  "silk_stroke": 0.15,
+  "silk_text": 1.0,
+  "smd_pad": 0.25,
+  "smd_pad_pad": 0.15,
+  "space": 0.1,
+  "track": 0.1,
+  "via_dia": 0.25,
+  "via_h2h": 0.2,
+  "via_hole": 0.15,
+  "via_hole_pref": 0.2,
+  "via_hole_track": 0.2,
+  "via_ring": 0.05,
+  "via_ring_rec": 0.075
+ },
+ "mask_dams_missing": [],
+ "measured": {
+  "NPTH hole": {
+   "at": "SW1.",
+   "min": 1.75,
+   "n": 3
+  },
+  "NPTH hole to copper inner": {
+   "at": "NPTH pad of SW1 / PTH pad 1 [Net-(D1-A)] of SW1",
+   "min": 0.2148,
+   "n": 1
+  },
+  "NPTH hole to copper outer": {
+   "at": "NPTH pad of SW1 / Track [ROW] on B.Cu, length 2.1213 mm",
+   "min": 0.356,
+   "n": 4
+  },
+  "PTH hole": {
+   "at": "SW1.1",
+   "min": 3.0,
+   "n": 2
+  },
+  "PTH ring": {
+   "at": "SW1.1 F.Cu",
+   "min": 0.25,
+   "n": 4
+  },
+  "SMD pad, smaller side": {
+   "at": "D1.1",
+   "min": 0.9,
+   "n": 6
+  },
+  "copper spacing outer Track-Via": {
+   "at": "Track [Net-(D1-A)] on B.Cu, length 6.5000 mm / Via [ROW] on F.Cu - B.Cu",
+   "min": 0.27,
+   "n": 2
+  },
+  "mask dam between pads of different nets, bottom": {
+   "at": "SW1. / SW1.1",
+   "min": 0.2156,
+   "n": 2
+  },
+  "mask dam between pads of different nets, top": {
+   "at": "SW1. / SW1.1",
+   "min": 0.2156,
+   "n": 2
+  },
+  "pad hole to any hole": {
+   "at": "SW1. / SW1.1",
+   "min": 0.4648,
+   "n": 12
+  },
+  "silk line width": {
+   "at": "SW1 segment B.Silkscreen",
+   "min": 0.15,
+   "n": 17
+  },
+  "silk text height": {
+   "at": "SW1 \"SW1\" B.Silkscreen",
+   "min": 1.0,
+   "n": 2
+  },
+  "silk text stroke": {
+   "at": "SW1 \"SW1\" B.Silkscreen",
+   "min": 0.17,
+   "n": 2
+  },
+  "silk to a pad": {
+   "at": "SW1 segment B.Silkscreen / SW1.2",
+   "min": 0.1699,
+   "n": 18
+  },
+  "track width B.Cu": {
+   "at": "Net-(D1-A) (96.80, 105.50)",
+   "min": 0.25,
+   "n": 8
+  },
+  "track width F.Cu": {
+   "at": "ROW (97.50, 102.50)",
+   "min": 0.25,
+   "n": 1
+  },
+  "via diameter": {
+   "at": "0.305/0.610 x2",
+   "min": 0.61,
+   "n": 1
+  },
+  "via hole": {
+   "at": "0.305/0.610 x2",
+   "min": 0.305,
+   "n": 1
+  },
+  "via hole to copper outer": {
+   "at": "Track [Net-(D1-A)] on B.Cu, length 6.5000 mm / Via [ROW] on F.Cu - B.Cu",
+   "min": 0.4225,
+   "n": 2
+  },
+  "via hole to via hole": {
+   "at": "via ROW (97.50, 102.50) / via ROW (96.10, 102.50)",
+   "min": 1.095,
+   "n": 1
+  },
+  "via ring": {
+   "at": "0.305/0.610 x2",
+   "min": 0.1525,
+   "n": 1
+  }
+ },
+ "needs": [],
+ "size_mm": [
+  18.1,
+  17.4
+ ],
+ "under": [],
+ "vias": {
+  "0.305/0.610": 2
+ }
+}

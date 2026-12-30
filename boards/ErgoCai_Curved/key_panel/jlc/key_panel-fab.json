@@ -1,0 +1,2607 @@
+{
+ "board": "key_panel.kicad_pcb",
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers": [
+  "F.Cu",
+  "B.Cu",
+  "F.Paste",
+  "B.Paste",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "Edge.Cuts"
+ ],
+ "files": [
+  "key_panel-B_Cu.gbl",
+  "key_panel-B_Mask.gbs",
+  "key_panel-B_Paste.gbp",
+  "key_panel-B_Silkscreen.gbo",
+  "key_panel-Edge_Cuts.gm1",
+  "key_panel-F_Cu.gtl",
+  "key_panel-F_Mask.gts",
+  "key_panel-F_Paste.gtp",
+  "key_panel-F_Silkscreen.gto",
+  "key_panel-NPTH.drl",
+  "key_panel-PTH.drl",
+  "key_panel-job.gbrjob"
+ ],
+ "parts": 32,
+ "sides": [
+  "Bottom"
+ ],
+ "bom": [
+  {
+   "Comment": "D",
+   "Designator": "D1_A,D1_B,D1_C,D1_D,D1_E,D1_F,D1_G,D1_H,D1_I,D1_J,D1_K,D1_L,D1_M,D1_N,D1_O,D1_P",
+   "Footprint": "D_SOD-123",
+   "JLCPCB Part #": "C81598"
+  },
+  {
+   "Comment": "SW_Push_45deg",
+   "Designator": "SW1_A,SW1_B,SW1_C,SW1_D,SW1_E,SW1_F,SW1_G,SW1_H,SW1_I,SW1_J,SW1_K,SW1_L,SW1_M,SW1_N,SW1_O,SW1_P",
+   "Footprint": "SW_MX_HS_CPG151101S11_1u",
+   "JLCPCB Part #": "C41430893"
+  }
+ ],
+ "cpl": [
+  {
+   "Designator": "D1_A",
+   "Mid X": "100.0000mm",
+   "Mid Y": "-107.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_B",
+   "Mid X": "119.7000mm",
+   "Mid Y": "-107.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_C",
+   "Mid X": "139.4000mm",
+   "Mid Y": "-107.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_D",
+   "Mid X": "159.1000mm",
+   "Mid Y": "-107.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_E",
+   "Mid X": "100.0000mm",
+   "Mid Y": "-126.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_F",
+   "Mid X": "119.7000mm",
+   "Mid Y": "-126.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_G",
+   "Mid X": "139.4000mm",
+   "Mid Y": "-126.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_H",
+   "Mid X": "159.1000mm",
+   "Mid Y": "-126.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_I",
+   "Mid X": "100.0000mm",
+   "Mid Y": "-145.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_J",
+   "Mid X": "119.7000mm",
+   "Mid Y": "-145.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_K",
+   "Mid X": "139.4000mm",
+   "Mid Y": "-145.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_L",
+   "Mid X": "159.1000mm",
+   "Mid Y": "-145.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_M",
+   "Mid X": "100.0000mm",
+   "Mid Y": "-164.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_N",
+   "Mid X": "119.7000mm",
+   "Mid Y": "-164.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_O",
+   "Mid X": "139.4000mm",
+   "Mid Y": "-164.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D1_P",
+   "Mid X": "159.1000mm",
+   "Mid Y": "-164.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "SW1_A",
+   "Mid X": "99.3650mm",
+   "Mid Y": "-96.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_B",
+   "Mid X": "119.0650mm",
+   "Mid Y": "-96.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_C",
+   "Mid X": "138.7650mm",
+   "Mid Y": "-96.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_D",
+   "Mid X": "158.4650mm",
+   "Mid Y": "-96.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_E",
+   "Mid X": "99.3650mm",
+   "Mid Y": "-115.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_F",
+   "Mid X": "119.0650mm",
+   "Mid Y": "-115.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_G",
+   "Mid X": "138.7650mm",
+   "Mid Y": "-115.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_H",
+   "Mid X": "158.4650mm",
+   "Mid Y": "-115.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_I",
+   "Mid X": "99.3650mm",
+   "Mid Y": "-134.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_J",
+   "Mid X": "119.0650mm",
+   "Mid Y": "-134.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_K",
+   "Mid X": "138.7650mm",
+   "Mid Y": "-134.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_L",
+   "Mid X": "158.4650mm",
+   "Mid Y": "-134.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_M",
+   "Mid X": "99.3650mm",
+   "Mid Y": "-153.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_N",
+   "Mid X": "119.0650mm",
+   "Mid Y": "-153.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_O",
+   "Mid X": "138.7650mm",
+   "Mid Y": "-153.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "SW1_P",
+   "Mid X": "158.4650mm",
+   "Mid Y": "-153.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  }
+ ],
+ "left_out": [
+  {
+   "ref": "IDC1_A",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_B",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_C",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_D",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_E",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_F",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_G",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_H",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_I",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_J",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_K",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_L",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_M",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_N",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_O",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC1_P",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_A",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_B",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_C",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_D",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_E",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_F",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_G",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_H",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_I",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_J",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_K",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_L",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_M",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_N",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_O",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2_P",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "MB1",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB2",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB3",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB4",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB5",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB6",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB7",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB8",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB9",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB10",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB11",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB12",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB13",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB14",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB15",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB16",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB17",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB18",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB19",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB20",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB21",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB22",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB23",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB24",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB25",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB26",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB27",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB28",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB29",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB30",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB31",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB32",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB33",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB34",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB35",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB36",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB37",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB38",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB39",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB40",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB41",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB42",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB43",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB44",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB45",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB46",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB47",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB48",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB49",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB50",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB51",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB52",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB53",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB54",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB55",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB56",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB57",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB58",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB59",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB60",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB61",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB62",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB63",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB64",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB65",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB66",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB67",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB68",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB69",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB70",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB71",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB72",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB73",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB74",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB75",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB76",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB77",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB78",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB79",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB80",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB81",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB82",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB83",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB84",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB85",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB86",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB87",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB88",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB89",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB90",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB91",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB92",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB93",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB94",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB95",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB96",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB97",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB98",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB99",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB100",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB101",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB102",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB103",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB104",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB105",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB106",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB107",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB108",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB109",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB110",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB111",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB112",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB113",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB114",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB115",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB116",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB117",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB118",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB119",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB120",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB121",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB122",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB123",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB124",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB125",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB126",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB127",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB128",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB129",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB130",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB131",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB132",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB133",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB134",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB135",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB136",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB137",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB138",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB139",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB140",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB141",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB142",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB143",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB144",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB145",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB146",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB147",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB148",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB149",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB150",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB151",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB152",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB153",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB154",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB155",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB156",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB157",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB158",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB159",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB160",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB161",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB162",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB163",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB164",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB165",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB166",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB167",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB168",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB169",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB170",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB171",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB172",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB173",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB174",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB175",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB176",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB177",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB178",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB179",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB180",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB181",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB182",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB183",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB184",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB185",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB186",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB187",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB188",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB189",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB190",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB191",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB192",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB193",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB194",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB195",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB196",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB197",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB198",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB199",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB200",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB201",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB202",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB203",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB204",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB205",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB206",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB207",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB208",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB209",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB210",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB211",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB212",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB213",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB214",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB215",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB216",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB217",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB218",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB219",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB220",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB221",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB222",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB223",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB224",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB225",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB226",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB227",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB228",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB229",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB230",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB231",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB232",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB233",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB234",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB235",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB236",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB237",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB238",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB239",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB240",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB241",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB242",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB243",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB244",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB245",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB246",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB247",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB248",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB249",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB250",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB251",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB252",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB253",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB254",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB255",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB256",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB257",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB258",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB259",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB260",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB261",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB262",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB263",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB264",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB265",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB266",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB267",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB268",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB269",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB270",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB271",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB272",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB273",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB274",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB275",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB276",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB277",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB278",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB279",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB280",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB281",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB282",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB283",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB284",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB285",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB286",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB287",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB288",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB289",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB290",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB291",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB292",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB293",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB294",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB295",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB296",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB297",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB298",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB299",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB300",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB301",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB302",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB303",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB304",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB305",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB306",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB307",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB308",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB309",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB310",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB311",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB312",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB313",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB314",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB315",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB316",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB317",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB318",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB319",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB320",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB321",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB322",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB323",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB324",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB325",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB326",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB327",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB328",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB329",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB330",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB331",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB332",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB333",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB334",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB335",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MB336",
+   "value": "MouseBite_0.5mm",
+   "footprint": "",
+   "why": "excluded from the BOM"
+  }
+ ],
+ "corrections": [
+  {
+   "ref": "SW1_H",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_N",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_B",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_P",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_D",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_A",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_I",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_G",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_L",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_F",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_K",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_J",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_O",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_C",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_E",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  },
+  {
+   "ref": "SW1_M",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  }
+ ],
+ "zones": [],
+ "drc": {
+  "rules": "key_panel.kicad_dru",
+  "violations": {},
+  "unconnected": 0,
+  "parity": null
+ }
+}

@@ -74,7 +74,7 @@
  "corrections": [],
  "zones": [],
  "drc": {
-  "rules": "jlc_2layer.kicad_dru",
+  "rules": "battery.kicad_dru",
   "violations": {},
   "unconnected": 0,
   "parity": null

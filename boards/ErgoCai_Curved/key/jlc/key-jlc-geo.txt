@@ -1,0 +1,33 @@
+key.kicad_pcb: 2 copper layers, 18.10 x 17.40 mm, against JLCPCB's PCB capabilities (jlcpcb.com/capabilities/pcb-capabilities, read on 2026-12-23; 1 oz copper, green mask).
+
+Vias (hole/diameter, mm x count): 0.305/0.610 x2
+
+Smallest measured (item: value | where | JLCPCB's minimum):
+  NPTH hole: 1.750 | SW1. | >= 0.50
+  NPTH hole to copper inner: 0.215 | NPTH pad of SW1 / PTH pad 1 [Net-(D1-A)] of SW1 | >= 0.20
+  NPTH hole to copper outer: 0.356 | NPTH pad of SW1 / Track [ROW] on B.Cu, length 2.1213 mm | >= 0.20
+  PTH hole: 3.000 | SW1.1 | >= 0.15
+  PTH ring: 0.250 | SW1.1 F.Cu | >= 0.18
+  SMD pad, smaller side: 0.900 | D1.1 | >= 0.25
+  copper spacing outer Track-Via: 0.270 | Track [Net-(D1-A)] on B.Cu, length 6.5000 mm / Via [ROW] on F.Cu - B.Cu | >= 0.10
+  mask dam between pads of different nets, bottom: 0.216 | SW1. / SW1.1 | >= 0.10
+  mask dam between pads of different nets, top: 0.216 | SW1. / SW1.1 | >= 0.10
+  pad hole to any hole: 0.465 | SW1. / SW1.1 | >= 0.45
+  silk line width: 0.150 | SW1 segment B.Silkscreen | >= 0.15
+  silk text height: 1.000 | SW1 "SW1" B.Silkscreen | >= 1.00
+  silk text stroke: 0.170 | SW1 "SW1" B.Silkscreen | >= 0.15
+  silk to a pad: 0.170 | SW1 segment B.Silkscreen / SW1.2 | >= 0.15
+  track width B.Cu: 0.250 | Net-(D1-A) (96.80, 105.50) | >= 0.10
+  track width F.Cu: 0.250 | ROW (97.50, 102.50) | >= 0.10
+  via diameter: 0.610 | 0.305/0.610 x2 | >= 0.25
+  via hole: 0.305 | 0.305/0.610 x2 | >= 0.15
+  via hole to copper outer: 0.422 | Track [Net-(D1-A)] on B.Cu, length 6.5000 mm / Via [ROW] on F.Cu - B.Cu | >= 0.20
+  via hole to via hole: 1.095 | via ROW (97.50, 102.50) / via ROW (96.10, 102.50) | >= 0.20
+  via ring: 0.152 | 0.305/0.610 x2 | >= 0.05
+
+Copper spacing, hole to copper and copper to the board's edge above are the smallest that KiCad's DRC met with probe rules (under 0.3, 0.5 and 0.5 mm; what is not listed is wider). Its DRC names one neighbour per track, so the true smallest can be a little smaller and two runs can name different ones. Whether any is under JLCPCB's minimum is a second DRC, with those minimums as its rules (in the .json, drc_rules), which reports every track that breaks one; the plated holes against what JLCPCB recommends, a third.
+
+Under JLCPCB's minimum: none.
+
+At or over the minimum, under what JLCPCB recommends:
+  PTH to track, outer layers: 0.215 (recommended >= 0.350) | 1: NPTH pad of SW1 / PTH pad 1 [Net-(D1-A)] of SW1

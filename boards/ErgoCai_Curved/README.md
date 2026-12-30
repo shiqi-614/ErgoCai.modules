@@ -1,49 +1,62 @@
 # boards/ErgoCai_Curved
 
-ErgoCai Curved's five 2-layer boards, routed, with the files JLCPCB makes and assembles them from. The keyboard is
-ergogen-gui's `ErgoCaiCurved` example: ergogen and KicadGen made its two halves from it, with this repository's
-modules and ErgoCaiLib's footprints, and each half was cut into its boards.
+ErgoCai Curved's five 2-layer boards, routed, with the files JLCPCB makes and assembles them from, and a panel of 16
+key boards for JLCPCB's economic assembly. The keyboard is ergogen-gui's `ErgoCaiCurved` example: ergogen and
+KicadGen made its two halves from it, with this repository's modules and ErgoCaiLib's footprints, and each half was
+cut into its boards.
 
 | folder | board | how many | size (mm, edge centre line) | vias | assembly |
 |---|---|---|---|---|---|
 | `key/` | a key's board: its switch, diode and two IDC contacts | 70 (34 right, 36 left) | 17.7 × 17.0 | 2 | JLCPCB, bottom side: D1, SW1 |
+| `key_panel/` | 16 key boards, 4 × 4, joined by mouse bites | 5 panels (80 boards) | 76.8 × 74.0 | 32 | JLCPCB, economic, bottom side: D1_A-D1_P, SW1_A-SW1_P |
 | `carrier_right/` | the right half's carrier: the card's 2×25 header, the PA sockets to the matrix, screen, battery and stick, SWD | 1 | 99.18 × 33.07 | 90 | by hand |
 | `carrier_left/` | the left half's carrier | 1 | 99.18 × 33.07 | 81 | by hand |
 | `battery/` | the cell's board: its JST PH socket, the power switch, a PA socket to each side | 2 (one each half) | 29.6 × 17.1 | 1 | by hand |
 | `pogo_seat/` | the stick's seat: its PA socket and the pogo pins' pads | 1 | 30.2 × 27.2 | 0 | by hand |
 
 The key board's edge is a 17 × 17 square with a 3.5 mm stretch on its left 0.7 mm further out, round the hot-swap
-socket's pin-1 pad. The 70 key boards cut out of the two halves are one design.
+socket's pin-1 pad. The 70 key boards cut out of the two halves are one design. Order the key boards either as
+`key/` (single boards) or as `key_panel/` (panels), not both.
 
 ## In each folder
 
 - `<board>.kicad_pcb`, `<board>.kicad_pro`: the board and its project (KicadGen's template: hole to copper 0.2,
-  hole to hole 0.45, legend text 1.0 × 0.15).
+  hole to hole 0.45, legend text 1.0 high with a 0.17 stroke, 1:6 as JLCPCB prefers; 0.15 the minimum stroke).
 - `<board>.kicad_dru`: the custom rules KiCad's DRC reads with the project: JLCPCB's plated-hole limits (PTH to track
   0.28, via hole and NPTH hole to a PTH pad's copper 0.2, ring 0.18 for 2 layers, pad hole to hole 0.45) and its
-  legend's 0.15 from pads.
+  legend's 0.15 from pads. `key_panel.kicad_dru` has one rule more, for the mouse bites (below).
 - `fp-lib-table`: ErgoCaiLib's footprints by `${ERGOCAI_LIB}`, as the 3D models are. Set `ERGOCAI_LIB` to an
   ErgoCaiLib checkout (KiCad: Preferences, Configure Paths) before opening the board; the DRC then also checks each
   footprint against the library.
-- `jlc/`:
-  - `gerbers/`: the Gerbers and the drill files (RS-274X, Protel extensions, X2; plated and non-plated holes in
-    separate Excellon files, mm), as JLCPCB's KiCad 9 guide asks. Zip the folder's files to upload them (this
-    repository ignores `.zip` and `.gbrjob` files, so the zip and the job file are not here);
+- `jlc/`, as this repository's other `jlc/` folders have them:
+  - `<board>-gerbers.zip`: the Gerbers and the drill files (RS-274X, Protel extensions, X2; plated and non-plated
+    holes in separate Excellon files, mm) and the job file, as JLCPCB's KiCad 9 guide asks: upload it on the PCB
+    order page;
   - `<board>-drc.json`, `<board>-drc.rpt`: KiCad 9.0.2's DRC of the board with its `.kicad_dru`, all severities;
-  - `<board>-jlc-geometry.json`: the board's smallest features measured against JLCPCB's capabilities (2 layers,
-    1 oz); nothing below them;
+  - `<board>-jlc-geo.txt`, `.json`: `tools/jlc_geo.py`'s report, the board's smallest features against JLCPCB's
+    capabilities (2 layers, 1 oz);
   - `<board>-fab.json`: the export's report (layers, files, the BOM's and CPL's rows, the parts left out and why);
-  - `<board>-track-angles.json`: the tracks' lengths by angle; all are at multiples of 45 degrees;
-  - `<board>.png`: a picture of the copper;
-  - `key/jlc/` also: `key-bom.csv` and `key-cpl.csv` (JLCPCB's BOM and CPL), and `key-cpl-check.txt`.
+  - `<board>-track-angles.json` (not on the panel): the tracks' lengths by angle; all are at multiples of 45 degrees;
+  - `<board>.png`: a picture of the copper; the panel's is KiCad's plot of its copper, back legend and outline, with
+    the holes, seen from the front;
+  - `key/jlc/` and `key_panel/jlc/` also: `-bom.csv` and `-cpl.csv` (JLCPCB's BOM and CPL), and `-cpl-check.txt`.
 
-DRC, every board: 0 violations at any severity, 0 unconnected.
+DRC, every board and the panel: 0 violations at any severity, 0 unconnected.
+
+`tools/jlc_geo.py`: nothing under JLCPCB's minimum on the five boards. Under what JLCPCB recommends: the rings
+(below) and, on the key board, the 0.215 from the switch's 1.75 mm peg hole to the socket's pin-1 pad (JLCPCB's
+NPTH to track is 0.2; the report reads it against PTH to track's 0.35). On the panel it also lists the 288 pairs of
+neighbouring mouse bites, 0.3 mm apart, as under JLCPCB's 0.45 between pad holes: it counts every hole a footprint
+has as a pad's. JLCPCB asks 0.2-0.3 mm between mouse bites (below), and the panel's DRC holds them to that.
 
 ## Ordering
 
 2 layers, 1.6 mm, 1 oz. The pogo seat ENIG: `JOYSTICK_P1`'s pads are the pogo pins' gold contacts (its
-footprint's description); the others any finish. The rings: 0.185 on the carriers' 2×25 header (1.27 mm pitch), 0.225 on the
-PA and PH sockets, 0.25 on the switch pins; JLCPCB's 2-layer minimum is 0.18, 0.25 recommended.
+footprint's description). The key panel, with economic assembly: surface finish and mask colour as economic assembly
+offers them at 2 layers and 1.6 mm (JLCPCB's order page, 2026-12-30): HASL, with lead or lead-free, in green, black,
+blue or purple; HASL with lead in red or white. The others any finish. The rings: 0.185 on the carriers' 2×25
+header (1.27 mm pitch), 0.225 on the PA and PH sockets, 0.25 on the switch pins; JLCPCB's 2-layer minimum is 0.18,
+0.25 recommended.
 
 The key board's assembly, bottom side, economic:
 
@@ -59,9 +72,32 @@ The key board's assembly, bottom side, economic:
   (at most 0.081 mm past them); the diode 0.085 mm off, pin 1 its cathode.
 - The two IDC contacts (AVX 9176-400, C597805) are soldered by hand: JLCPCB has no footprint for them to check a
   placement against. 140 for 70 boards.
-- A panel of 4 × 4 key boards: V-cut along the rows (their top and bottom edges are straight), 2 mm milled with
-  mouse bites between the columns (the left edge's outset stops a V-cut); 76.8 × 78 mm with two 5 mm rails.
-  5 panels, 80 boards.
+
+### The key panel
+
+`key_panel/key_panel.kicad_pcb` is `key/key.kicad_pcb` 16 times, for JLCPCB's economic assembly, which takes a
+panel joined by mouse bites and not one with V-cuts (JLCPCB's PCB Panelization page: V-cut is not supported in
+economic assembly; its PCBA FAQ: panelize for economic assembly with mouse bites, and JLCPCB adds the fiducials).
+
+- 4 × 4 boards, 2 mm apart (from a board's right edge to the next one's outset; 2.7 mm to the rest of its left
+  edge), with nothing round them: 76.8 × 74.0 mm, 77.2 × 74.4 over the 0.4 mm edge lines. JLCPCB's capability page suggests 5 mm rails with 2 mm tooling holes and 1 mm
+  fiducials for its SMT assembly; with them the panel would be 76.8 × 84 mm.
+- The boards are joined along their top and bottom edges only, where their copper is 1.09 mm and more from the
+  edge: two tabs between a board and the one under it, at x 91.5-97.1 and 103.1-108.5 in the key board's frame
+  (5.6 and 5.4 mm wide; JLCPCB's tab with mouse bites is 5 mm at least). In the gap between two rows a bridge joins
+  a board's right tab to the next column's left tab, which holds the columns together. The left and right edges are
+  milled all along: the socket's pads come to 0.55 mm of the right edge and into the left one's outset.
+- Each tab has a row of 0.5 mm non-plated holes on each of its two boards, 0.25 mm inside the board's edge, 0.8 mm
+  apart (0.3 mm between them), 7 to a row, 336 in all: JLCPCB's mouse bites are 0.5-0.8 mm and 0.2-0.3 mm apart.
+  The holes are the footprints `MB1`-`MB336`, in neither the BOM nor the CPL, and `key_panel.kicad_dru`'s last rule
+  holds two of them 0.2 mm apart where the board's 0.45 holds every other pair of holes. A broken edge stays
+  serrated, as JLCPCB says; the holes are inside the board's outline, and so are the serrations.
+- Board n (1 to 16 along the rows from the top left) has its nets as `Board_<n>-<net>`, so the DRC checks each
+  board on its own, and its references with a letter, `D1_A` and `SW1_A` on board 1 to `D1_P` and `SW1_P` on 16: the
+  BOM has 2 rows with 16 designators each, the CPL 32 parts. `key_panel-cpl-check.txt` places JLCPCB's own
+  footprints on all 16 boards: the same numbers as on one.
+- On JLCPCB's order page: delivery format "Panel by Customer", different design 1, panel format 4 columns by 4
+  rows, 5 panels for 80 boards (70 needed). Assembly: economic, bottom side, `key_panel-bom.csv` and `key_panel-cpl.csv`.
 
 By hand (not in a BOM):
 
@@ -77,5 +113,15 @@ By hand (not in a BOM):
 
 The halves from ergogen-gui's `ErgoCaiCurved` by ergogen and KicadGen; each half cut into its boards along its
 Edge.Cuts; the key boards compared in their switch's frame and one kept; the pogo seat turned square. Each board
-was then routed by an A* router on a 0.1 mm grid, two layers, at multiples of 45 degrees, from a plan per board,
-and the order files written from the result. The router and the flow's scripts are not in this repository.
+was then routed by an A* router on a 0.1 mm grid, two layers, at multiples of 45 degrees, from a plan per board, and
+the key board copied 16 times into the panel. The router, the panel's script and the flow's other scripts are not in
+this repository.
+
+The order files were written by a copy of `tools/jlc_fab.py` with `--drc` and the board's `.kicad_dru`, and the
+geometry reports by `tools/jlc_geo.py` as it is. The copy reads two things that this repository's `jlc_fab.py` does
+not yet: a footprint's `FT Layer Override` (without it the socket's CPL row says top), and the board's
+`fp-lib-table`, which it gives the DRC for its library checks.
+
+The boards here were generated again after the legends' strokes went to 0.17: the same tracks, vias, footprints
+and edges as before, and the Gerbers the same but for the legend, so the files keep their earlier identifiers and
+only the strokes changed in them.
