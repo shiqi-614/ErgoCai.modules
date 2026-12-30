@@ -19,3 +19,6 @@
 (rule "JLCPCB: pad hole to hole 0.45"
   (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
   (constraint hole_to_hole (min 0.45mm)))
+(rule "JLCPCB: pad to silkscreen 0.15"
+  (condition "A.Type == 'Pad' || B.Type == 'Pad'")
+  (constraint silk_clearance (min 0.15mm)))

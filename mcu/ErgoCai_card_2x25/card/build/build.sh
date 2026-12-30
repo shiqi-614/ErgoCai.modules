@@ -7,8 +7,10 @@
 #  3. post16.py's GND stubs and vias for every GND pad, fixstubs.py keeps them and drops the signals
 #  4. route22.py again: the signals and the GND stubs that had no room
 #  5. post_a17.py twice (trims, silk), post16.py: GND stitching and the zones' fill
-#  6. tools/part_fields.py: each part's LCSC number from lcsc.json (fields only, the copper as it is), the 3D
-#     models' paths made project-relative; DRC with the card's rules (--severity-all)
+#  6. tools/silk_min.py: the silkscreen up to JLCPCB's minimums (lines 0.15, text 1.0, 0.15 from pads: the
+#     footprints' 0.12 lines 0.15, a line too near a pad cut back); tools/part_fields.py: each part's LCSC number
+#     from lcsc.json (fields only, the copper as it is), the 3D models' paths made project-relative; DRC with the
+#     card's rules (--severity-all)
 # The intermediate files go into the run directory (default $TMPDIR/ergocai-card). Docker (kicad/kicad:9.0.2,
 # linux/amd64), python3 and a C compiler that builds for it (cc on Linux x86-64) are needed.
 # The same inputs give the same card byte for byte: kseed.py seeds KiCad's UUIDs from each script's name and its first
@@ -69,10 +71,12 @@ $K python3 /w/work/post_a17.py /w/run/x.kicad_pcb /w/run/xa0.kicad_pcb 2>&1 | q 
 $K python3 /w/work/post_a17.py /w/run/xa0.kicad_pcb /w/run/xa.kicad_pcb 2>&1 | q | tail -1
 for f in xa xp; do cp card_p5.kicad_dru "$R/$f.kicad_dru"; cp rules18.kicad_pro "$R/$f.kicad_pro"; done
 $K python3 /w/work/post16.py /w/run/xa.kicad_pcb /w/run/card17.json /w/run/xp.kicad_pcb 4.5 2>&1 | q
-# 6. the LCSC numbers and the models' paths; the card's files beside this folder
+# 6. the silkscreen, the LCSC numbers and the models' paths; the card's files beside this folder
 N=ErgoCai_nRF52840_Card_2x25
 sed 's#"/w/run/models/#"${KIPRJMOD}/models/#' "$R/xp.kicad_pcb" > "$R/xm.kicad_pcb"
-python3 -I "$T/part_fields.py" lcsc.json "$R/xm.kicad_pcb" "$C/$N.kicad_pcb"
+docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$T":/w/tools:ro -v "$R":/w/run -w /w \
+  kicad/kicad:9.0.2 python3 /w/tools/silk_min.py /w/run/xm.kicad_pcb /w/run/xs.kicad_pcb 2>&1 | q | tail -1
+python3 -I "$T/part_fields.py" lcsc.json "$R/xs.kicad_pcb" "$C/$N.kicad_pcb"
 sed "s#\"filename\": \"xp.kicad_pro\"#\"filename\": \"$N.kicad_pro\"#" "$R/xp.kicad_pro" > "$C/$N.kicad_pro"
 cp card_p5.kicad_dru "$C/$N.kicad_dru"
 rm -rf "$C/models"; cp -r "$R/models" "$C/models"
