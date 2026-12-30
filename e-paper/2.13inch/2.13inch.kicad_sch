@@ -2987,6 +2987,15 @@
 				(hide yes)
 			)
 		)
+		(property "FT Rotation Offset" "180"
+			(at 50.8 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "215fb530-7b62-5d73-b969-6c5343b9c5c2")
 		)
@@ -3741,6 +3750,15 @@
 			)
 		)
 		(property "LCSC Part" "C469327"
+			(at 60.96 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "FT Rotation Offset" "180"
 			(at 60.96 68.58 0)
 			(effects
 				(font
@@ -6064,6 +6082,24 @@
 				(hide yes)
 			)
 		)
+		(property "FT Position Offset" "0,0.674"
+			(at 162.56 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 162.56 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a38d9292-5b40-52b2-b3ad-ded1e96dcf1b")
 		)
@@ -7234,6 +7270,15 @@
 			)
 		)
 		(property "LCSC Part" "C495729"
+			(at 251.46 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "FT Position Offset" "9,-2.225"
 			(at 251.46 48.26 0)
 			(effects
 				(font

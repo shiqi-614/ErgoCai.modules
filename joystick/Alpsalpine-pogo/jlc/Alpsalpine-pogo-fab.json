@@ -1,0 +1,129 @@
+{
+ "board": "Alpsalpine-pogo.kicad_pcb",
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers": [
+  "F.Cu",
+  "B.Cu",
+  "F.Paste",
+  "B.Paste",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "Edge.Cuts"
+ ],
+ "files": [
+  "Alpsalpine-pogo-B_Cu.gbl",
+  "Alpsalpine-pogo-B_Mask.gbs",
+  "Alpsalpine-pogo-B_Paste.gbp",
+  "Alpsalpine-pogo-B_Silkscreen.gbo",
+  "Alpsalpine-pogo-Edge_Cuts.gm1",
+  "Alpsalpine-pogo-F_Cu.gtl",
+  "Alpsalpine-pogo-F_Mask.gts",
+  "Alpsalpine-pogo-F_Paste.gtp",
+  "Alpsalpine-pogo-F_Silkscreen.gto",
+  "Alpsalpine-pogo-NPTH.drl",
+  "Alpsalpine-pogo-PTH.drl",
+  "Alpsalpine-pogo-job.gbrjob"
+ ],
+ "parts": 0,
+ "sides": [],
+ "bom": [],
+ "cpl": [],
+ "left_out": [
+  {
+   "ref": "H1",
+   "value": "MountingHole",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "H2",
+   "value": "MountingHole",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "H3",
+   "value": "MountingHole",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "H4",
+   "value": "MountingHole",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "JT_J1",
+   "value": "Alpsalpine_RKJXV",
+   "footprint": "Alpsalpine_RKJXV122400R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "JT_P1",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "JT_P2",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "JT_P3",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "JT_P4",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "JT_P5",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "JT_P6",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  }
+ ],
+ "corrections": [],
+ "zones": [
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "F.Cu",
+   "saved_mm2": 429.2342,
+   "refilled_mm2": 429.2342
+  },
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "B.Cu",
+   "saved_mm2": 505.2292,
+   "refilled_mm2": 505.2292
+  }
+ ],
+ "drc": {
+  "rules": "Alpsalpine-pogo.kicad_dru",
+  "violations": {
+   "lib_footprint_issues (warning)": 11
+  },
+  "unconnected": 0,
+  "parity": 0
+ }
+}

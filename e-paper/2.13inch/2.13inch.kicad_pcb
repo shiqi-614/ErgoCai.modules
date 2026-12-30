@@ -512,8 +512,8 @@
 			(uuid "244cf7d6-9aa2-45ab-ad5b-eee19642451e")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 			)
 		)
@@ -574,7 +574,7 @@
 			(start 2.65 1.3)
 			(end 2.65 -1.99)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -584,7 +584,7 @@
 			(start 2.65 1.3)
 			(end 1.99 1.99)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type default)
 			)
 			(layer "F.SilkS")
@@ -594,7 +594,7 @@
 			(start -2.65 1.99)
 			(end 1.99 1.99)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -604,7 +604,7 @@
 			(start -2.65 -1.99)
 			(end 2.65 -1.99)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -614,7 +614,7 @@
 			(start -2.65 -1.99)
 			(end -2.65 1.99)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type default)
 			)
 			(layer "F.SilkS")
@@ -728,8 +728,8 @@
 			(uuid "39bec4c4-d400-4242-b901-adec30ed2b1c")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 			)
 		)
@@ -801,8 +801,8 @@
 			(uuid "a627c848-0873-4c29-bee1-c609afa5d627")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -868,7 +868,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -878,7 +878,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1017,8 +1017,8 @@
 			(uuid "8a406a04-0e71-41e6-b977-00d6349117c6")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -1084,7 +1084,7 @@
 			(start -2.36 1)
 			(end 1.65 1)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1094,7 +1094,7 @@
 			(start -2.36 1)
 			(end -2.36 -1)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1104,7 +1104,7 @@
 			(start -2.36 -1)
 			(end 1.65 -1)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1313,8 +1313,8 @@
 			(uuid "b744aeb4-1c17-42a0-93e8-9eabd7c100c6")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -1378,7 +1378,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1388,7 +1388,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1527,8 +1527,8 @@
 			(uuid "bd8091ed-1310-45df-b07a-49538c5b6a15")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -1592,7 +1592,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1602,7 +1602,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1741,8 +1741,8 @@
 			(uuid "53d31bf0-2043-4a8d-b178-2ad6ff5b4ad3")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -1806,7 +1806,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1816,7 +1816,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -1955,8 +1955,8 @@
 			(uuid "fc3d208b-9ed7-462e-88ff-4693fdcf46e7")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -2013,6 +2013,32 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Position Offset" "0,0.674"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2323b98c-caaa-5f03-9064-64580e119f32")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2843886f-b21d-58af-b680-fa8f3dd5e6e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/eec109d0-7484-5536-8e8b-a02f1cd45ed8")
 		(sheetfile "2.13inch.kicad_sch")
 		(attr smd)
@@ -2020,7 +2046,7 @@
 			(start -7.86 -2.96)
 			(end -7.86 -2.15)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2030,7 +2056,7 @@
 			(start -7.86 -2.96)
 			(end 7.86 -2.96)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2040,7 +2066,7 @@
 			(start -7.86 0.35)
 			(end -7.86 2.16)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2050,7 +2076,7 @@
 			(start -7.86 2.16)
 			(end -6.25 2.16)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2060,7 +2086,7 @@
 			(start 7.86 -2.96)
 			(end 7.86 -2.15)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2070,7 +2096,7 @@
 			(start 7.86 0.35)
 			(end 7.86 2.16)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2080,7 +2106,7 @@
 			(start 7.86 2.16)
 			(end 6.25 2.16)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2091,7 +2117,7 @@
 				(xy -6.35 3.1) (xy -6.7 3.45) (xy -6 3.45)
 			)
 			(stroke
-				(width 0.1)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -2377,13 +2403,13 @@
 		(descr "Inductor 47uH, Isat >= 0.4A (FNR3015S470MT)")
 		(tags "Inductor wirewound power shielded")
 		(property "Reference" "L1"
-			(at 2.445 0 0)
+			(at 2.395 0 0)
 			(layer "B.SilkS")
 			(uuid "be9070fc-d035-4197-8ffb-a88c093f41a1")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -2440,6 +2466,19 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "061d071f-2e38-5864-8a8f-b0079e3cbd62")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/22281e95-6379-52f7-9a4e-d37eda86b550")
 		(sheetfile "2.13inch.kicad_sch")
 		(attr smd)
@@ -2447,7 +2486,7 @@
 			(start 1.76 -1.76)
 			(end 1.76 -1.61)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2457,7 +2496,7 @@
 			(start -1.76 -1.76)
 			(end 1.76 -1.76)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2467,7 +2506,7 @@
 			(start -1.76 -1.76)
 			(end -1.76 -1.61)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2477,7 +2516,7 @@
 			(start 1.76 1.76)
 			(end 1.76 1.61)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2487,7 +2526,7 @@
 			(start -1.76 1.76)
 			(end -1.76 1.61)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2497,7 +2536,7 @@
 			(start -1.76 1.76)
 			(end 1.76 1.76)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2631,13 +2670,13 @@
 		(descr "30V Vds, 1.4A Id, N-Channel MOSFET, SC-70")
 		(tags "SOT-323 SC-70")
 		(property "Reference" "Q1"
-			(at -2.345 0 0)
+			(at -2.115 0 0)
 			(layer "B.SilkS")
 			(uuid "d5799770-c550-40d7-aa60-856c79c9f91f")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -2696,6 +2735,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d7e9a63c-4dcc-5aeb-be39-5ad9b05eeefb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1ff6b0a8-bf6a-53dc-a410-ffd71984aa08")
 		(sheetfile "2.13inch.kicad_sch")
 		(attr smd)
@@ -2703,7 +2756,7 @@
 			(start -0.68 1.16)
 			(end 0.73 1.16)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2713,7 +2766,7 @@
 			(start 0.73 1.16)
 			(end 0.73 0.5)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2723,7 +2776,7 @@
 			(start 0.73 -0.5)
 			(end 0.73 -1.16)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2733,7 +2786,7 @@
 			(start -0.68 -1.16)
 			(end 0.73 -1.16)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -2744,7 +2797,7 @@
 				(xy -1.05 1.14) (xy -1.29 1.47) (xy -0.81 1.47) (xy -1.05 1.14)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -2955,9 +3008,9 @@
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
-			(end 0 -0.7)
+			(end 0 -0.73)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -3009,7 +3062,7 @@
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -3059,7 +3112,7 @@
 			(start 1.38 -1.27)
 			(end 1.38 -21.7)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3069,7 +3122,7 @@
 			(start -1.38 1.38)
 			(end 0 1.38)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3079,7 +3132,7 @@
 			(start -1.38 0)
 			(end -1.38 1.38)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3089,7 +3142,7 @@
 			(start -1.38 -1.27)
 			(end 1.38 -1.27)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3099,7 +3152,7 @@
 			(start -1.38 -1.27)
 			(end -1.38 -21.7)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3109,7 +3162,7 @@
 			(start -1.38 -21.7)
 			(end 1.38 -21.7)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3324,8 +3377,8 @@
 			(uuid "4fb653fd-0a06-4169-ba98-a18ff54d64ff")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -3389,7 +3442,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3399,7 +3452,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3538,8 +3591,8 @@
 			(uuid "0bed1155-53a1-4b34-aa2c-efe941645887")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -3605,7 +3658,7 @@
 			(start -2.36 1)
 			(end 1.65 1)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3615,7 +3668,7 @@
 			(start -2.36 1)
 			(end -2.36 -1)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3625,7 +3678,7 @@
 			(start -2.36 -1)
 			(end 1.65 -1)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -3887,9 +3940,9 @@
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
-			(end 0 -0.7)
+			(end 0 -0.73)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -3993,9 +4046,9 @@
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
-			(end 0 -0.7)
+			(end 0 -0.73)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -4046,8 +4099,8 @@
 			(uuid "06b91831-d9c2-4a46-8333-117897136b47")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -4113,7 +4166,7 @@
 			(start -2.36 -1)
 			(end 1.65 -1)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -4123,7 +4176,7 @@
 			(start -2.36 1)
 			(end -2.36 -1)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -4133,7 +4186,7 @@
 			(start -2.36 1)
 			(end 1.65 1)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -4342,8 +4395,8 @@
 			(uuid "285f9e7f-4267-4e81-9d90-f2a1bcc4a355")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -4407,7 +4460,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -4417,7 +4470,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -4556,8 +4609,8 @@
 			(uuid "253eba12-2a68-4f15-b76b-6b5b3361263c")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -4621,7 +4674,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -4631,7 +4684,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -4770,8 +4823,8 @@
 			(uuid "8319158c-306d-4bb1-a3b7-bb8b8d2a9a7f")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -4835,7 +4888,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -4845,7 +4898,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -4984,8 +5037,8 @@
 			(uuid "5c4f7680-30c4-4ada-a335-da2251abbab6")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -5051,7 +5104,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5061,7 +5114,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5201,7 +5254,7 @@
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -5257,14 +5310,27 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Position Offset" "9,-2.225"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "acd5f155-5884-57b5-b67f-1d263df2605a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3d2b86fe-00ea-5179-9e1d-f51308cbb2e4")
 		(sheetfile "2.13inch.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 21.11 -9.26)
-			(end 21.11 -6.55)
+			(end 21.11 -6.564)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5274,7 +5340,7 @@
 			(start 0.5 2.25)
 			(end 0 1.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5284,7 +5350,7 @@
 			(start 0 1.75)
 			(end -0.5 2.25)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5294,7 +5360,7 @@
 			(start -0.5 2.25)
 			(end 0.5 2.25)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5304,7 +5370,7 @@
 			(start -3.11 -9.26)
 			(end 21.11 -9.26)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5312,9 +5378,9 @@
 		)
 		(fp_line
 			(start -3.11 -9.26)
-			(end -3.11 -6.55)
+			(end -3.11 -6.564)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5553,8 +5619,8 @@
 			(uuid "328ca291-5606-4b20-a0e9-54ad54614fa0")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -5618,7 +5684,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5628,7 +5694,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5820,9 +5886,9 @@
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
-			(end 0 -0.7)
+			(end 0 -0.73)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -5873,8 +5939,8 @@
 			(uuid "0b966d04-b2ae-486a-9a3d-3bd786d3e310")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -5938,7 +6004,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -5948,7 +6014,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -6087,8 +6153,8 @@
 			(uuid "c385e70b-3456-48ea-9ad6-8cd6ecea30b1")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 0.8)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -6152,7 +6218,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -6162,7 +6228,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -6293,7 +6359,7 @@
 		(start -6.05 -29.6)
 		(end -6.05 -30.7)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
@@ -6304,7 +6370,7 @@
 			(xy 14 -29) (xy 14 -27.6) (xy 12.6 -29)
 		)
 		(stroke
-			(width 0.1)
+			(width 0.15)
 			(type default)
 		)
 		(fill yes)
@@ -6315,7 +6381,7 @@
 		(start -14.6 -29.6)
 		(end 14.6 29.6)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type default)
 		)
 		(fill no)
@@ -6326,7 +6392,7 @@
 		(start 6.45 -29.6)
 		(end 6.45 -30.7)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
@@ -6336,7 +6402,7 @@
 		(start -6.05 -30.6)
 		(end -6.05 -26.3)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type default)
 		)
 		(layer "B.SilkS")
@@ -6346,7 +6412,7 @@
 		(start 6.45 -30.6)
 		(end 6.45 -26.3)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type default)
 		)
 		(layer "B.SilkS")
@@ -6571,7 +6637,7 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 		)
 	)
@@ -6581,8 +6647,8 @@
 		(uuid "2c565d19-27b9-460c-b828-c27ed7314f55")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.8)
+				(thickness 0.17)
 			)
 		)
 	)
@@ -6592,8 +6658,8 @@
 		(uuid "bd6f8f6e-dc34-48f0-9415-dd8615583c0a")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.8)
+				(thickness 0.17)
 			)
 		)
 	)
@@ -6603,8 +6669,8 @@
 		(uuid "d780bb1d-b285-4970-81e4-86c5b70ad490")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.8)
+				(thickness 0.17)
 			)
 		)
 	)
@@ -6614,8 +6680,8 @@
 		(uuid "36f4362f-a8d9-478a-a55a-fca5ddb82970")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.8)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6626,8 +6692,8 @@
 		(uuid "38ef81d2-7df9-467e-b271-549964e544f0")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.8)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6638,8 +6704,8 @@
 		(uuid "6b7f16c6-6034-43ea-8e94-466e9cf09747")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.8)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6650,8 +6716,8 @@
 		(uuid "7b80fd71-a7cf-4657-bca4-5a2f36a7ce2a")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.8)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6662,8 +6728,8 @@
 		(uuid "aa461916-2e0d-4141-89e8-6e33102b0199")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.8)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6675,7 +6741,7 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6686,8 +6752,8 @@
 		(uuid "fe998b18-efce-4f16-8bec-a3a9fbe6a435")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.8)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)

@@ -10,3 +10,5 @@ gerber
 *.kicad_prl
 *.gbrjob
 *.kicad_prl
+# the order files beside a board (tools/jlc_fab.py), its Gerber zip among them
+!**/jlc/*-gerbers.zip

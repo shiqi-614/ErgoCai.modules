@@ -1,0 +1,43 @@
+** Drc report for Alpsalpine-pogo.kicad_pcb **
+** Created on 2026-12-30T08:19:16+0000 **
+
+** Found 11 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'.
+    Local override; warning
+    @(12.3500 mm, -10.8500 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'.
+    Local override; warning
+    @(-12.3500 mm, -10.8500 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'.
+    Local override; warning
+    @(12.3500 mm, 10.8500 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(0.0000 mm, 0.0000 mm): Footprint JT_J1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'.
+    Local override; warning
+    @(-12.3500 mm, 10.8500 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, 3.8100 mm): Footprint JT_P5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, -3.8100 mm): Footprint JT_P2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, 1.2700 mm): Footprint JT_P4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, -6.3500 mm): Footprint JT_P1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, 6.3500 mm): Footprint JT_P6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, -1.2700 mm): Footprint JT_P3
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

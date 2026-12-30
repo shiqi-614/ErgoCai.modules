@@ -1,0 +1,12 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+TB_C1,-9.4000mm,6.9000mm,Bottom,180
+TB_C2,7.7000mm,-6.4000mm,Bottom,180
+TB_C3,-11.9000mm,3.6000mm,Bottom,90
+TB_C4,-10.7000mm,-1.2700mm,Bottom,0
+TB_C5,-7.7000mm,-1.2700mm,Bottom,0
+TB_C6,7.7000mm,5.0000mm,Bottom,180
+TB_C7,-9.0500mm,-9.4000mm,Bottom,90
+TB_C8,-7.3000mm,-9.6000mm,Bottom,90
+TB_C9,-7.3000mm,-3.9400mm,Bottom,90
+TB_R1,7.7000mm,-8.1000mm,Bottom,0
+TB_U2,-9.4000mm,3.6000mm,Bottom,0

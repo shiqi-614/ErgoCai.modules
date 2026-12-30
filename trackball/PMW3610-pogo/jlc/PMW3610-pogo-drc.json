@@ -1,0 +1,356 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-30T08:19:07+0000",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "PMW3610-pogo.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 12.35,
+                        "y": -10.85
+                    },
+                    "uuid": "03bc865e-2105-4db6-815c-6e5c80547bf4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": -12.35,
+                        "y": -10.85
+                    },
+                    "uuid": "044a3e4b-44b9-40a9-9d51-b6d223535154"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": -12.35,
+                        "y": 10.85
+                    },
+                    "uuid": "718e8ea4-3ed5-4536-98fe-1e030016850f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_CUP1",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "uuid": "8184a652-8d3b-4b44-aaa3-b538142fd7c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 12.35,
+                        "y": 10.85
+                    },
+                    "uuid": "faec837b-134c-4bb8-a064-b5ec1cb0dc74"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_P5",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 3.81
+                    },
+                    "uuid": "2279d5d5-f71d-4f2c-aa79-9d3dd9147c92"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_P4",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 1.27
+                    },
+                    "uuid": "22b284ff-c2cd-40dd-ac43-5d4e8fe982d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_P3",
+                    "pos": {
+                        "x": 11.0,
+                        "y": -1.27
+                    },
+                    "uuid": "47260bdc-c1a4-42a7-8f9b-da48777daa1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_C3",
+                    "pos": {
+                        "x": -11.9,
+                        "y": -3.6
+                    },
+                    "uuid": "4ac7f235-c278-4a55-9747-59d4a86c6eca"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_C8",
+                    "pos": {
+                        "x": -7.3,
+                        "y": 9.6
+                    },
+                    "uuid": "51f7c89b-131d-4d00-abca-a1fe9a1e6cb3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_C5",
+                    "pos": {
+                        "x": -7.7,
+                        "y": 1.27
+                    },
+                    "uuid": "5f8f7145-ec38-4cc7-814a-7439a08bef56"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_P2",
+                    "pos": {
+                        "x": 11.0,
+                        "y": -3.81
+                    },
+                    "uuid": "75e7605c-6964-4666-be3d-aa073ee2c01d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_C7",
+                    "pos": {
+                        "x": -9.05,
+                        "y": 9.4
+                    },
+                    "uuid": "786202ad-c347-4608-8ac5-880f31b678f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_C4",
+                    "pos": {
+                        "x": -10.7,
+                        "y": 1.27
+                    },
+                    "uuid": "826bfcce-8bcb-4e11-8496-f761e4d91f48"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_P6",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 6.35
+                    },
+                    "uuid": "8a0348ab-2cf3-43fc-97b5-b8998b690867"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_U2",
+                    "pos": {
+                        "x": -9.4,
+                        "y": -3.6
+                    },
+                    "uuid": "8a8b0e61-a322-411c-bdc5-abb00adf13fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_R1",
+                    "pos": {
+                        "x": 7.7,
+                        "y": 8.1
+                    },
+                    "uuid": "9806a252-8df3-426e-a434-73d922a259ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_C6",
+                    "pos": {
+                        "x": 7.7,
+                        "y": -5.0
+                    },
+                    "uuid": "deea447d-1a1c-412d-8dc0-816bdc614cf8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_P1",
+                    "pos": {
+                        "x": 11.0,
+                        "y": -6.35
+                    },
+                    "uuid": "df0bb564-a9c9-432c-8fdd-970c31b64117"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_C9",
+                    "pos": {
+                        "x": -7.3,
+                        "y": 3.94
+                    },
+                    "uuid": "e5868d95-1d8b-4709-a5da-abfce7423c98"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_C1",
+                    "pos": {
+                        "x": -9.4,
+                        "y": -6.9
+                    },
+                    "uuid": "e9e03d1f-778c-4c28-ba52-0c9e1b4652e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_C2",
+                    "pos": {
+                        "x": 7.7,
+                        "y": 6.4
+                    },
+                    "uuid": "f77adb34-1fb3-4454-bc5f-7202ef76ac7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint TB_U1",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "uuid": "fec55749-3d55-49f4-803f-cad8cc8543b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

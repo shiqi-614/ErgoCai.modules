@@ -1,0 +1,265 @@
+{
+ "board": "PMW3610-pogo.kicad_pcb",
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers": [
+  "F.Cu",
+  "B.Cu",
+  "F.Paste",
+  "B.Paste",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "Edge.Cuts"
+ ],
+ "files": [
+  "PMW3610-pogo-B_Cu.gbl",
+  "PMW3610-pogo-B_Mask.gbs",
+  "PMW3610-pogo-B_Paste.gbp",
+  "PMW3610-pogo-B_Silkscreen.gbo",
+  "PMW3610-pogo-Edge_Cuts.gm1",
+  "PMW3610-pogo-F_Cu.gtl",
+  "PMW3610-pogo-F_Mask.gts",
+  "PMW3610-pogo-F_Paste.gtp",
+  "PMW3610-pogo-F_Silkscreen.gto",
+  "PMW3610-pogo-NPTH.drl",
+  "PMW3610-pogo-PTH.drl",
+  "PMW3610-pogo-job.gbrjob"
+ ],
+ "parts": 11,
+ "sides": [
+  "Bottom"
+ ],
+ "bom": [
+  {
+   "Comment": "1uF",
+   "Designator": "TB_C1,TB_C3",
+   "Footprint": "C_0603_1608Metric",
+   "JLCPCB Part #": "C15849"
+  },
+  {
+   "Comment": "100nF",
+   "Designator": "TB_C2,TB_C5,TB_C9",
+   "Footprint": "C_0603_1608Metric",
+   "JLCPCB Part #": "C14663"
+  },
+  {
+   "Comment": "4.7uF",
+   "Designator": "TB_C4",
+   "Footprint": "C_0603_1608Metric",
+   "JLCPCB Part #": "C19666"
+  },
+  {
+   "Comment": "10nF",
+   "Designator": "TB_C6,TB_C8",
+   "Footprint": "C_0603_1608Metric",
+   "JLCPCB Part #": "C57112"
+  },
+  {
+   "Comment": "10uF",
+   "Designator": "TB_C7",
+   "Footprint": "C_0805_2012Metric",
+   "JLCPCB Part #": "C15850"
+  },
+  {
+   "Comment": "10k",
+   "Designator": "TB_R1",
+   "Footprint": "R_0603_1608Metric",
+   "JLCPCB Part #": "C25804"
+  },
+  {
+   "Comment": "TPS7A0218PDBVR",
+   "Designator": "TB_U2",
+   "Footprint": "SOT-23-5",
+   "JLCPCB Part #": "C3748843"
+  }
+ ],
+ "cpl": [
+  {
+   "Designator": "TB_C1",
+   "Mid X": "-9.4000mm",
+   "Mid Y": "6.9000mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "TB_C2",
+   "Mid X": "7.7000mm",
+   "Mid Y": "-6.4000mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "TB_C3",
+   "Mid X": "-11.9000mm",
+   "Mid Y": "3.6000mm",
+   "Layer": "Bottom",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "TB_C4",
+   "Mid X": "-10.7000mm",
+   "Mid Y": "-1.2700mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "TB_C5",
+   "Mid X": "-7.7000mm",
+   "Mid Y": "-1.2700mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "TB_C6",
+   "Mid X": "7.7000mm",
+   "Mid Y": "5.0000mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "TB_C7",
+   "Mid X": "-9.0500mm",
+   "Mid Y": "-9.4000mm",
+   "Layer": "Bottom",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "TB_C8",
+   "Mid X": "-7.3000mm",
+   "Mid Y": "-9.6000mm",
+   "Layer": "Bottom",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "TB_C9",
+   "Mid X": "-7.3000mm",
+   "Mid Y": "-3.9400mm",
+   "Layer": "Bottom",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "TB_R1",
+   "Mid X": "7.7000mm",
+   "Mid Y": "-8.1000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "TB_U2",
+   "Mid X": "-9.4000mm",
+   "Mid Y": "3.6000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  }
+ ],
+ "left_out": [
+  {
+   "ref": "H1",
+   "value": "MountingHole",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "H2",
+   "value": "MountingHole",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "H3",
+   "value": "MountingHole",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "H4",
+   "value": "MountingHole",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "TB_CUP1",
+   "value": "TrackballCup_PMW3610-pogo",
+   "footprint": "TrackballCup_PMW3610-pogo",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "TB_P1",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "TB_P2",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "TB_P3",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "TB_P4",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "TB_P5",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "TB_P6",
+   "value": "KTT50003UT01-R",
+   "footprint": "Pogo_KTT50003UT01-R",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "TB_U1",
+   "value": "PMW3610DM-SUDU",
+   "footprint": "PMW3610DM-SUDU",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  }
+ ],
+ "corrections": [
+  {
+   "ref": "TB_U2",
+   "footprint": "SOT-23-5",
+   "lcsc": "C3748843",
+   "FT Rotation Offset": "270"
+  }
+ ],
+ "zones": [
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "F.Cu",
+   "saved_mm2": 377.0969,
+   "refilled_mm2": 377.0969
+  },
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "B.Cu",
+   "saved_mm2": 332.2365,
+   "refilled_mm2": 332.2365
+  }
+ ],
+ "drc": {
+  "rules": "PMW3610-pogo.kicad_dru",
+  "violations": {
+   "lib_footprint_issues (warning)": 23
+  },
+  "unconnected": 0,
+  "parity": 0
+ }
+}

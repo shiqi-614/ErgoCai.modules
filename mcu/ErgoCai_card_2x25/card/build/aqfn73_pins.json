@@ -1,0 +1,294 @@
+{
+ "A8": {
+  "name": "P0.31 AIN7",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "A10": {
+  "name": "P0.29 AIN5",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "A12": {
+  "name": "P0.02 AIN0",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "A14": {
+  "name": "P1.15",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "A16": {
+  "name": "P1.13",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "A18": {
+  "name": "DEC2",
+  "usage": ""
+ },
+ "A20": {
+  "name": "P1.10",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "A22": {
+  "name": "VDD",
+  "usage": ""
+ },
+ "A23": {
+  "name": "XC2",
+  "usage": ""
+ },
+ "B1": {
+  "name": "VDD",
+  "usage": ""
+ },
+ "B3": {
+  "name": "DCC",
+  "usage": ""
+ },
+ "B5": {
+  "name": "DEC4",
+  "usage": "Must be connected to DEC6 (pin E24)"
+ },
+ "B7": {
+  "name": "VSS",
+  "usage": ""
+ },
+ "B9": {
+  "name": "P0.30 AIN6",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "B11": {
+  "name": "P0.28 AIN4",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "B13": {
+  "name": "P0.03 AIN1",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "B15": {
+  "name": "P1.14",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "B17": {
+  "name": "P1.12",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "B19": {
+  "name": "P1.11",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "B24": {
+  "name": "XC1",
+  "usage": ""
+ },
+ "C1": {
+  "name": "DEC1",
+  "usage": ""
+ },
+ "D2": {
+  "name": "P0.00 XL1",
+  "usage": ""
+ },
+ "D23": {
+  "name": "DEC3",
+  "usage": ""
+ },
+ "E24": {
+  "name": "DEC6",
+  "usage": "Must be connected to DEC4 (pin B5)"
+ },
+ "F2": {
+  "name": "P0.01 XL2",
+  "usage": ""
+ },
+ "F23": {
+  "name": "VSS_PA",
+  "usage": ""
+ },
+ "G1": {
+  "name": "P0.26",
+  "usage": ""
+ },
+ "H2": {
+  "name": "P0.27",
+  "usage": ""
+ },
+ "H23": {
+  "name": "ANT",
+  "usage": "See Reference circuitry for guidelines on how to ensure good RF performance"
+ },
+ "J1": {
+  "name": "P0.04 AIN2",
+  "usage": ""
+ },
+ "J24": {
+  "name": "P0.10 NFC2",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "K2": {
+  "name": "P0.05 AIN3",
+  "usage": ""
+ },
+ "L1": {
+  "name": "P0.06",
+  "usage": ""
+ },
+ "L24": {
+  "name": "P0.09 NFC1",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "M2": {
+  "name": "P0.07 TRACECLK",
+  "usage": ""
+ },
+ "N1": {
+  "name": "P0.08",
+  "usage": ""
+ },
+ "N24": {
+  "name": "DEC5 Not connected",
+  "usage": ""
+ },
+ "P2": {
+  "name": "P1.08",
+  "usage": ""
+ },
+ "P23": {
+  "name": "P1.07",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "R1": {
+  "name": "P1.09 TRACEDATA3",
+  "usage": ""
+ },
+ "R24": {
+  "name": "P1.06",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "T2": {
+  "name": "P0.11 TRACEDATA2",
+  "usage": ""
+ },
+ "T23": {
+  "name": "P1.05",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "U1": {
+  "name": "P0.12 TRACEDATA1",
+  "usage": ""
+ },
+ "U24": {
+  "name": "P1.04",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "V23": {
+  "name": "P1.03",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "W1": {
+  "name": "VDD",
+  "usage": ""
+ },
+ "W24": {
+  "name": "P1.02",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "Y2": {
+  "name": "VDDH",
+  "usage": ""
+ },
+ "Y23": {
+  "name": "P1.01",
+  "usage": "Standard drive, low frequency I/O only"
+ },
+ "AA24": {
+  "name": "SWDCLK",
+  "usage": ""
+ },
+ "AB2": {
+  "name": "DCCH",
+  "usage": ""
+ },
+ "AC5": {
+  "name": "DECUSB",
+  "usage": ""
+ },
+ "AC9": {
+  "name": "P0.14",
+  "usage": ""
+ },
+ "AC11": {
+  "name": "P0.16",
+  "usage": ""
+ },
+ "AC13": {
+  "name": "P0.18 nRESET",
+  "usage": "QSPI/CSN"
+ },
+ "AC15": {
+  "name": "P0.19",
+  "usage": "QSPI/SCK"
+ },
+ "AC17": {
+  "name": "P0.21",
+  "usage": "QSPI"
+ },
+ "AC19": {
+  "name": "P0.23",
+  "usage": "QSPI"
+ },
+ "AC21": {
+  "name": "P0.25",
+  "usage": ""
+ },
+ "AC24": {
+  "name": "SWDIO",
+  "usage": ""
+ },
+ "AD2": {
+  "name": "VBUS",
+  "usage": ""
+ },
+ "AD4": {
+  "name": "D-",
+  "usage": ""
+ },
+ "AD6": {
+  "name": "D+",
+  "usage": ""
+ },
+ "AD8": {
+  "name": "P0.13",
+  "usage": ""
+ },
+ "AD10": {
+  "name": "P0.15",
+  "usage": ""
+ },
+ "AD12": {
+  "name": "P0.17",
+  "usage": ""
+ },
+ "AD14": {
+  "name": "VDD",
+  "usage": ""
+ },
+ "AD16": {
+  "name": "P0.20",
+  "usage": ""
+ },
+ "AD18": {
+  "name": "P0.22",
+  "usage": "QSPI"
+ },
+ "AD20": {
+  "name": "P0.24",
+  "usage": ""
+ },
+ "AD22": {
+  "name": "P1.00 TRACEDATA0",
+  "usage": "QSPI"
+ },
+ "AD23": {
+  "name": "VDD",
+  "usage": ""
+ }
+}
