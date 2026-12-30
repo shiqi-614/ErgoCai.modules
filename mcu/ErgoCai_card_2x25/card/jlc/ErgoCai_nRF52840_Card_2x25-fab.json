@@ -1,0 +1,604 @@
+{
+ "board": "ErgoCai_nRF52840_Card_2x25.kicad_pcb",
+ "copper_layers": [
+  "F.Cu",
+  "In1.Cu",
+  "In2.Cu",
+  "B.Cu"
+ ],
+ "layers": [
+  "F.Cu",
+  "In1.Cu",
+  "In2.Cu",
+  "B.Cu",
+  "F.Paste",
+  "B.Paste",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "Edge.Cuts"
+ ],
+ "files": [
+  "ErgoCai_nRF52840_Card_2x25-B_Cu.gbl",
+  "ErgoCai_nRF52840_Card_2x25-B_Mask.gbs",
+  "ErgoCai_nRF52840_Card_2x25-B_Paste.gbp",
+  "ErgoCai_nRF52840_Card_2x25-B_Silkscreen.gbo",
+  "ErgoCai_nRF52840_Card_2x25-Edge_Cuts.gm1",
+  "ErgoCai_nRF52840_Card_2x25-F_Cu.gtl",
+  "ErgoCai_nRF52840_Card_2x25-F_Mask.gts",
+  "ErgoCai_nRF52840_Card_2x25-F_Paste.gtp",
+  "ErgoCai_nRF52840_Card_2x25-F_Silkscreen.gto",
+  "ErgoCai_nRF52840_Card_2x25-In1_Cu.g1",
+  "ErgoCai_nRF52840_Card_2x25-In2_Cu.g2",
+  "ErgoCai_nRF52840_Card_2x25-NPTH.drl",
+  "ErgoCai_nRF52840_Card_2x25-PTH.drl",
+  "ErgoCai_nRF52840_Card_2x25-job.gbrjob"
+ ],
+ "parts": 44,
+ "sides": [
+  "Top"
+ ],
+ "bom": [
+  {
+   "Comment": "2450AT18A100",
+   "Designator": "AE1",
+   "Footprint": "Johanson_2450AT18x100",
+   "JLCPCB Part #": "C17430588"
+  },
+  {
+   "Comment": "12pF",
+   "Designator": "C1,C2,C17,C18",
+   "Footprint": "C_0402_1005Metric_L",
+   "JLCPCB Part #": "C1547"
+  },
+  {
+   "Comment": "1.0pF",
+   "Designator": "C3",
+   "Footprint": "C_0402_1005Metric_L",
+   "JLCPCB Part #": "C1550"
+  },
+  {
+   "Comment": "1.2pF",
+   "Designator": "C4",
+   "Footprint": "C_0402_1005Metric_L",
+   "JLCPCB Part #": "C72135"
+  },
+  {
+   "Comment": "100nF",
+   "Designator": "C5,C7,C8,C12",
+   "Footprint": "C_0402_1005Metric_L",
+   "JLCPCB Part #": "C1525"
+  },
+  {
+   "Comment": "4.7uF",
+   "Designator": "C6,C20",
+   "Footprint": "C_0402_1005Metric_L",
+   "JLCPCB Part #": "C23733"
+  },
+  {
+   "Comment": "100pF",
+   "Designator": "C11",
+   "Footprint": "C_0402_1005Metric_L",
+   "JLCPCB Part #": "C1546"
+  },
+  {
+   "Comment": "1.0uF",
+   "Designator": "C14,C15",
+   "Footprint": "C_0402_1005Metric_L",
+   "JLCPCB Part #": "C52923"
+  },
+  {
+   "Comment": "47nF",
+   "Designator": "C16",
+   "Footprint": "C_0402_1005Metric_L",
+   "JLCPCB Part #": "C82219"
+  },
+  {
+   "Comment": "4.7uF",
+   "Designator": "C19,C21,C31,C33",
+   "Footprint": "C_0603_1608Metric_L",
+   "JLCPCB Part #": "C19666"
+  },
+  {
+   "Comment": "1uF",
+   "Designator": "C32",
+   "Footprint": "C_0603_1608Metric_L",
+   "JLCPCB Part #": "C15849"
+  },
+  {
+   "Comment": "100nF",
+   "Designator": "C34",
+   "Footprint": "C_0603_1608Metric_L",
+   "JLCPCB Part #": "C14663"
+  },
+  {
+   "Comment": "RED",
+   "Designator": "D1",
+   "Footprint": "LED_0603_1608Metric_L",
+   "JLCPCB Part #": "C2286"
+  },
+  {
+   "Comment": "PESD5V0X2UMYL",
+   "Designator": "D2",
+   "Footprint": "SOT-883_L",
+   "JLCPCB Part #": "C552596"
+  },
+  {
+   "Comment": "TYPE-C-31-M-12",
+   "Designator": "J1",
+   "Footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "JLCPCB Part #": "C165948"
+  },
+  {
+   "Comment": "4.7nH",
+   "Designator": "L1",
+   "Footprint": "L_0402_1005Metric_L",
+   "JLCPCB Part #": "C162543"
+  },
+  {
+   "Comment": "10uH",
+   "Designator": "L2,L4",
+   "Footprint": "L_0603_1608Metric_L",
+   "JLCPCB Part #": "C76798"
+  },
+  {
+   "Comment": "15nH",
+   "Designator": "L3",
+   "Footprint": "L_0402_1005Metric_L",
+   "JLCPCB Part #": "C27143"
+  },
+  {
+   "Comment": "2.2nH",
+   "Designator": "L5",
+   "Footprint": "L_0402_1005Metric_L",
+   "JLCPCB Part #": "C162540"
+  },
+  {
+   "Comment": "5.1k",
+   "Designator": "R1,R2",
+   "Footprint": "R_0402_1005Metric_L",
+   "JLCPCB Part #": "C25905"
+  },
+  {
+   "Comment": "10K",
+   "Designator": "R31",
+   "Footprint": "R_0603_1608Metric_L",
+   "JLCPCB Part #": "C25804"
+  },
+  {
+   "Comment": "1K",
+   "Designator": "R32,R33",
+   "Footprint": "R_0603_1608Metric_L",
+   "JLCPCB Part #": "C21190"
+  },
+  {
+   "Comment": "1.5K",
+   "Designator": "R34",
+   "Footprint": "R_0603_1608Metric_L",
+   "JLCPCB Part #": "C22843"
+  },
+  {
+   "Comment": "1M",
+   "Designator": "R35,R36",
+   "Footprint": "R_0603_1608Metric_L",
+   "JLCPCB Part #": "C22935"
+  },
+  {
+   "Comment": "0R",
+   "Designator": "R41",
+   "Footprint": "R_0402_1005Metric_L",
+   "JLCPCB Part #": "C17168"
+  },
+  {
+   "Comment": "nRF52840-QIAA",
+   "Designator": "U1",
+   "Footprint": "nRF52840_aQFN73_ErgoCai",
+   "JLCPCB Part #": "C190794"
+  },
+  {
+   "Comment": "BQ24072RGT",
+   "Designator": "U2",
+   "Footprint": "QFN-16_L3.0-W3.0-P0.50-TL-EP_L",
+   "JLCPCB Part #": "C140288"
+  },
+  {
+   "Comment": "32MHz",
+   "Designator": "X1",
+   "Footprint": "Crystal_SMD_2016-4Pin_2.0x1.6mm_L",
+   "JLCPCB Part #": "C5441424"
+  },
+  {
+   "Comment": "32.768kHz",
+   "Designator": "X2",
+   "Footprint": "Crystal_SMD_2012-2Pin_2.0x1.2mm_L",
+   "JLCPCB Part #": "C96341"
+  }
+ ],
+ "cpl": [
+  {
+   "Designator": "AE1",
+   "Mid X": "113.7400mm",
+   "Mid Y": "-77.8000mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C1",
+   "Mid X": "113.8500mm",
+   "Mid Y": "-84.2300mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "C2",
+   "Mid X": "110.4500mm",
+   "Mid Y": "-84.5200mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C3",
+   "Mid X": "113.6500mm",
+   "Mid Y": "-89.1700mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C4",
+   "Mid X": "113.6500mm",
+   "Mid Y": "-87.3200mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C5",
+   "Mid X": "106.0000mm",
+   "Mid Y": "-84.3500mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C6",
+   "Mid X": "105.2500mm",
+   "Mid Y": "-98.9300mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "C7",
+   "Mid X": "108.9000mm",
+   "Mid Y": "-95.5600mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "C8",
+   "Mid X": "114.0800mm",
+   "Mid Y": "-93.0500mm",
+   "Layer": "Top",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "C11",
+   "Mid X": "112.8000mm",
+   "Mid Y": "-86.2900mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C12",
+   "Mid X": "111.3000mm",
+   "Mid Y": "-86.2400mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C14",
+   "Mid X": "105.8500mm",
+   "Mid Y": "-86.2400mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C15",
+   "Mid X": "108.2500mm",
+   "Mid Y": "-85.9200mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C16",
+   "Mid X": "108.2500mm",
+   "Mid Y": "-83.9200mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C17",
+   "Mid X": "105.8500mm",
+   "Mid Y": "-80.1200mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C18",
+   "Mid X": "107.2500mm",
+   "Mid Y": "-80.1200mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C19",
+   "Mid X": "104.7500mm",
+   "Mid Y": "-94.0500mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "C20",
+   "Mid X": "106.4500mm",
+   "Mid Y": "-96.4500mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "C21",
+   "Mid X": "108.6200mm",
+   "Mid Y": "-103.3250mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "C31",
+   "Mid X": "113.3000mm",
+   "Mid Y": "-116.2750mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "C32",
+   "Mid X": "112.0250mm",
+   "Mid Y": "-112.9000mm",
+   "Layer": "Top",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "C33",
+   "Mid X": "107.6000mm",
+   "Mid Y": "-116.2750mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "C34",
+   "Mid X": "107.6000mm",
+   "Mid Y": "-119.1250mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "D1",
+   "Mid X": "112.6125mm",
+   "Mid Y": "-120.3000mm",
+   "Layer": "Top",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "D2",
+   "Mid X": "108.3000mm",
+   "Mid Y": "-100.3000mm",
+   "Layer": "Top",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "J1",
+   "Mid X": "113.2060mm",
+   "Mid Y": "-100.0000mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "L1",
+   "Mid X": "114.5500mm",
+   "Mid Y": "-89.1650mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "L2",
+   "Mid X": "107.0000mm",
+   "Mid Y": "-85.8025mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "L3",
+   "Mid X": "107.2500mm",
+   "Mid Y": "-83.5650mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "L4",
+   "Mid X": "105.2500mm",
+   "Mid Y": "-96.7000mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "L5",
+   "Mid X": "114.5500mm",
+   "Mid Y": "-87.3150mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "R1",
+   "Mid X": "108.2100mm",
+   "Mid Y": "-101.4500mm",
+   "Layer": "Top",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "R2",
+   "Mid X": "108.2100mm",
+   "Mid Y": "-98.2500mm",
+   "Layer": "Top",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "R31",
+   "Mid X": "107.6000mm",
+   "Mid Y": "-113.5750mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "R32",
+   "Mid X": "109.7500mm",
+   "Mid Y": "-112.1750mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "R33",
+   "Mid X": "111.4250mm",
+   "Mid Y": "-118.9000mm",
+   "Layer": "Top",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "R34",
+   "Mid X": "114.4000mm",
+   "Mid Y": "-113.4750mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "R35",
+   "Mid X": "106.2000mm",
+   "Mid Y": "-117.5250mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "R36",
+   "Mid X": "106.2000mm",
+   "Mid Y": "-120.2250mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "R41",
+   "Mid X": "114.5500mm",
+   "Mid Y": "-82.2900mm",
+   "Layer": "Top",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "U1",
+   "Mid X": "109.2000mm",
+   "Mid Y": "-90.9000mm",
+   "Layer": "Top",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "U2",
+   "Mid X": "110.5000mm",
+   "Mid Y": "-115.5000mm",
+   "Layer": "Top",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "X1",
+   "Mid X": "112.1500mm",
+   "Mid Y": "-84.3000mm",
+   "Layer": "Top",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "X2",
+   "Mid X": "106.5500mm",
+   "Mid Y": "-81.7000mm",
+   "Layer": "Top",
+   "Rotation": "0"
+  }
+ ],
+ "left_out": [
+  {
+   "ref": "C41",
+   "value": "DNP",
+   "footprint": "C_0402_1005Metric_L",
+   "why": "DNP"
+  },
+  {
+   "ref": "C42",
+   "value": "DNP",
+   "footprint": "C_0402_1005Metric_L",
+   "why": "DNP"
+  },
+  {
+   "ref": "J3",
+   "value": "XKB X1321WV-2x25J-C30D23",
+   "footprint": "PinHeader_2x25_P1.27_Card",
+   "why": "excluded from the BOM"
+  }
+ ],
+ "corrections": [
+  {
+   "ref": "D2",
+   "footprint": "SOT-883_L",
+   "lcsc": "C552596",
+   "FT Rotation Offset": "180"
+  },
+  {
+   "ref": "J1",
+   "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "lcsc": "C165948",
+   "FT Position Offset": "0,1.394"
+  },
+  {
+   "ref": "U1",
+   "footprint": "nRF52840_aQFN73_ErgoCai",
+   "lcsc": "C190794",
+   "FT Rotation Offset": "270"
+  }
+ ],
+ "zones": [
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "F.Cu",
+   "saved_mm2": 296.7081,
+   "refilled_mm2": 296.7081
+  },
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "B.Cu",
+   "saved_mm2": 303.5984,
+   "refilled_mm2": 303.5984
+  },
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "In1.Cu",
+   "saved_mm2": 509.2645,
+   "refilled_mm2": 509.2645
+  },
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "In2.Cu",
+   "saved_mm2": 322.7533,
+   "refilled_mm2": 322.7533
+  }
+ ],
+ "drc": {
+  "rules": "ErgoCai_nRF52840_Card_2x25.kicad_dru",
+  "violations": {},
+  "unconnected": 0,
+  "parity": null
+ }
+}

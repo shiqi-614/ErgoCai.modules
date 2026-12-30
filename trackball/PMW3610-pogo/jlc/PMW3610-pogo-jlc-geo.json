@@ -1,0 +1,350 @@
+{
+ "below_recommended": [
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.3 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.3 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.4 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.4 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.5 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.5 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.6 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.6 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.7 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.7 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.8 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.8 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.9 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.9 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.10 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.10 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.11 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.11 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.12 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.12 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.13 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.13 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.14 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.14 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.15 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.15 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.16 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.2,
+   "where": "TB_U1.16 on B.Cu"
+  }
+ ],
+ "board": "PMW3610-pogo.kicad_pcb",
+ "copper_layers": 2,
+ "drc_rules": {
+  "minimum": "(rule \"JLCPCB minimum: copper spacing\" (constraint clearance (min 0.100mm)))\n(rule \"JLCPCB minimum: pad to track\" (condition \"A.Type == 'Pad' && (B.Type == 'Track' || B.Type == 'Via')\") (constraint clearance (min 0.100mm)))\n(rule \"JLCPCB minimum: SMD pad to SMD pad\" (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'\") (constraint clearance (min 0.150mm)))\n(rule \"JLCPCB minimum: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.280mm)))\n(rule \"JLCPCB minimum: PTH hole to copper, inner layers\" (layer inner) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.300mm)))\n(rule \"JLCPCB minimum: NPTH hole to copper\" (condition \"A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'\") (constraint hole_clearance (min 0.200mm)))\n(rule \"JLCPCB minimum: via hole to copper\" (condition \"A.Type == 'Via'\") (constraint hole_clearance (min 0.200mm)))\n(rule \"JLCPCB minimum: copper to board edge\" (constraint edge_clearance (min 0.200mm)))",
+  "recommended": "(rule \"JLCPCB recommends: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.350mm)))"
+ },
+ "jlc": {
+  "drill_min": 0.15,
+  "edge": 0.2,
+  "inner_pth_cu": 0.3,
+  "inner_via_cu": 0.2,
+  "mask_bridge": 0.1,
+  "npth_min": 0.5,
+  "npth_slot": 1.0,
+  "npth_track": 0.2,
+  "pad_h2h": 0.45,
+  "pad_track": 0.1,
+  "plated_slot": 0.5,
+  "pth_ring": 0.18,
+  "pth_ring_rec": 0.25,
+  "pth_track": 0.28,
+  "pth_track_rec": 0.35,
+  "silk_line": 0.15,
+  "silk_pad": 0.15,
+  "silk_stroke": 0.15,
+  "silk_text": 1.0,
+  "smd_pad": 0.25,
+  "smd_pad_pad": 0.15,
+  "space": 0.1,
+  "track": 0.1,
+  "via_dia": 0.25,
+  "via_h2h": 0.2,
+  "via_hole": 0.15,
+  "via_hole_pref": 0.2,
+  "via_hole_track": 0.2,
+  "via_ring": 0.05,
+  "via_ring_rec": 0.075
+ },
+ "mask_dams_missing": [],
+ "measured": {
+  "NPTH hole": {
+   "at": "H2.",
+   "min": 2.2,
+   "n": 4
+  },
+  "NPTH hole to copper outer": {
+   "at": "NPTH pad of H1 / Zone [GND] on B.Cu",
+   "min": 0.3005,
+   "n": 8
+  },
+  "PTH hole": {
+   "at": "TB_U1.1",
+   "min": 0.7,
+   "n": 22
+  },
+  "PTH hole to copper outer": {
+   "at": "PTH pad 12 [CP] of TB_U1 / Via [GND] on F.Cu - B.Cu",
+   "min": 0.3578,
+   "n": 6
+  },
+  "PTH ring": {
+   "at": "TB_U1.1 F.Cu",
+   "min": 0.2,
+   "n": 44
+  },
+  "SMD pad, smaller side": {
+   "at": "TB_U2.1",
+   "min": 0.6,
+   "n": 25
+  },
+  "copper spacing outer PTH pad-Via": {
+   "at": "PTH pad 12 [CP] of TB_U1 / Via [GND] on F.Cu - B.Cu",
+   "min": 0.2053,
+   "n": 3
+  },
+  "copper spacing outer Pad-Track": {
+   "at": "Pad 2 [GND] of TB_C5 on B.Cu / Track [+1V8] on B.Cu, length 1.7139 mm",
+   "min": 0.2186,
+   "n": 8
+  },
+  "copper spacing outer Track-Via": {
+   "at": "Track [VCSEL_P] on F.Cu, length 15.1900 mm / Via [GND] on F.Cu - B.Cu",
+   "min": 0.2096,
+   "n": 3
+  },
+  "pad hole to any hole": {
+   "at": "via GND (-5.94, 5.71) / TB_U1.12",
+   "min": 0.5578,
+   "n": 159
+  },
+  "silk line width": {
+   "at": "TB_C3 segment B.Silkscreen",
+   "min": 0.15,
+   "n": 26
+  },
+  "silk text height": {
+   "at": "board \"MOT\" B.Silkscreen",
+   "min": 1.0,
+   "n": 13
+  },
+  "silk text stroke": {
+   "at": "board \"MOT\" B.Silkscreen",
+   "min": 0.15,
+   "n": 13
+  },
+  "silk to a pad": {
+   "at": "TB_C3 segment B.Silkscreen / TB_C3.1",
+   "min": 0.1855,
+   "n": 36
+  },
+  "track width B.Cu": {
+   "at": "+1V8 (-7.78, -4.07)",
+   "min": 0.2,
+   "n": 51
+  },
+  "track width F.Cu": {
+   "at": "MOTION (5.35, 9.28)",
+   "min": 0.2,
+   "n": 11
+  },
+  "via diameter": {
+   "at": "0.305/0.610 x20",
+   "min": 0.61,
+   "n": 1
+  },
+  "via hole": {
+   "at": "0.305/0.610 x20",
+   "min": 0.305,
+   "n": 1
+  },
+  "via hole to copper outer": {
+   "at": "Track [VCSEL_P] on F.Cu, length 15.1900 mm / Via [GND] on F.Cu - B.Cu",
+   "min": 0.3621,
+   "n": 4
+  },
+  "via hole to via hole": {
+   "at": "via GND (-11.53, -7.03) / via GND (-11.90, -5.38)",
+   "min": 1.3871,
+   "n": 36
+  },
+  "via ring": {
+   "at": "0.305/0.610 x20",
+   "min": 0.1525,
+   "n": 1
+  }
+ },
+ "size_mm": [
+  29.05,
+  26.05
+ ],
+ "under": [],
+ "vias": {
+  "0.305/0.610": 20
+ }
+}

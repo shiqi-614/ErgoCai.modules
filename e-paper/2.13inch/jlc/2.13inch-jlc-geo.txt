@@ -1,0 +1,31 @@
+2.13inch.kicad_pcb: 2 copper layers, 30.05 x 68.85 mm, against JLCPCB's PCB capabilities (jlcpcb.com/capabilities/pcb-capabilities, read on 2026-12-23; 1 oz copper, green mask).
+
+Vias (hole/diameter, mm x count): 0.305/0.610 x67
+
+Smallest measured (item: value | where | JLCPCB's minimum):
+  NPTH hole: 2.200 | H2. | >= 0.50
+  NPTH hole to copper outer: 0.300 | NPTH pad of H1 / Zone [GND] on B.Cu | >= 0.20
+  PTH hole: 1.000 | EP_HDR1.1 | >= 0.15
+  PTH ring: 0.350 | EP_HDR1.1 F.Cu | >= 0.18
+  SMD pad, smaller side: 0.300 | EP_FPC1.1 | >= 0.25
+  copper spacing outer Pad-Track: 0.225 | Pad 16 [EP_BUSY] of EP_FPC1 on B.Cu / Track [GND] on B.Cu, length 1.3000 mm | >= 0.10
+  copper spacing outer SMD pad-SMD pad: 0.200 | Pad 1 [/VCOM] of EP_FPC1 on B.Cu / Pad 2 [/PREVGL] of EP_FPC1 on B.Cu | >= 0.15
+  copper spacing outer Track-Track: 0.250 | Track [3.3V] on B.Cu, length 0.3536 mm / Track [GND] on B.Cu, length 10.2100 mm | >= 0.10
+  copper spacing outer Track-Via: 0.205 | Track [/VDD] on B.Cu, length 5.0750 mm / Via [GND] on F.Cu - B.Cu | >= 0.10
+  mask dam between pads of different nets, bottom: 0.200 | EP_FPC1.19 / EP_FPC1.20 | >= 0.10
+  pad hole to any hole: 1.383 | via GND (13.50, -5.40) / EP_HDR1.2 | >= 0.45
+  silk line width: 0.150 | board segment F.Silkscreen | >= 0.15
+  silk text height: 1.000 | board "GDEY0213B74  2.1" F.Silkscreen | >= 1.00
+  silk text stroke: 0.150 | board "GDEY0213B74  2.1" F.Silkscreen | >= 0.15
+  silk to a pad: 0.152 | EP_J1 segment B.Silkscreen / EP_J1.11 | >= 0.15
+  track width B.Cu: 0.200 | /GDR (5.45, -19.80) | >= 0.10
+  track width F.Cu: 0.200 | /GDR (-13.25, -22.40) | >= 0.10
+  via diameter: 0.610 | 0.305/0.610 x67 | >= 0.25
+  via hole: 0.305 | 0.305/0.610 x67 | >= 0.15
+  via hole to copper outer: 0.357 | Track [/VDD] on B.Cu, length 5.0750 mm / Via [GND] on F.Cu - B.Cu | >= 0.20
+  via hole to via hole: 0.826 | via EP_DC (7.60, 12.30) / via EP_RST (8.40, 13.10) | >= 0.20
+  via ring: 0.152 | 0.305/0.610 x67 | >= 0.05
+
+Copper spacing, hole to copper and copper to the board's edge above are the smallest that KiCad's DRC met with probe rules (under 0.3, 0.5 and 0.5 mm; what is not listed is wider). Its DRC names one neighbour per track, so the true smallest can be a little smaller and two runs can name different ones. Whether any is under JLCPCB's minimum is a second DRC, with those minimums as its rules (in the .json, drc_rules), which reports every track that breaks one; the plated holes against what JLCPCB recommends, a third.
+
+Under JLCPCB's minimum: none.

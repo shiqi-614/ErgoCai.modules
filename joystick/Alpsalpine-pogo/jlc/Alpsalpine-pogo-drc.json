@@ -1,0 +1,176 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-30T08:01:02+0000",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "Alpsalpine-pogo.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'.",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 12.35,
+                        "y": -10.85
+                    },
+                    "uuid": "1bb15086-c83d-4560-9ff0-f429b753479c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'.",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": -12.35,
+                        "y": -10.85
+                    },
+                    "uuid": "4bedea8c-0ba6-4888-bd0a-f47bcb5635fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'.",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 12.35,
+                        "y": 10.85
+                    },
+                    "uuid": "a33f568f-2b21-4141-858b-3aeef36509f0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint JT_J1",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "uuid": "d2e600f4-3401-4810-a88c-92d3e3b9cbed"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'.",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": -12.35,
+                        "y": 10.85
+                    },
+                    "uuid": "da3d8cc2-7499-4f0b-acf2-67878d0e9b03"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint JT_P5",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 3.81
+                    },
+                    "uuid": "1a22186f-f813-4542-a538-8944e8fef3df"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint JT_P2",
+                    "pos": {
+                        "x": 11.0,
+                        "y": -3.81
+                    },
+                    "uuid": "2705c577-ab2b-48db-849a-882e25a903fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint JT_P4",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 1.27
+                    },
+                    "uuid": "419206ca-023d-4c0f-8183-ba88b8e4cbb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint JT_P1",
+                    "pos": {
+                        "x": 11.0,
+                        "y": -6.35
+                    },
+                    "uuid": "745bb58a-af51-4725-af00-9b61df9b9c42"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint JT_P6",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 6.35
+                    },
+                    "uuid": "866e4598-89c7-47df-9e8e-a26332d46b98"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'ErgoCai.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint JT_P3",
+                    "pos": {
+                        "x": 11.0,
+                        "y": -1.27
+                    },
+                    "uuid": "eaa1f408-6ac5-4f34-9dac-b5c06d629ca0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

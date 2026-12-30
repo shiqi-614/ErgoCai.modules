@@ -1,0 +1,79 @@
+** Drc report for PMW3610-pogo.kicad_pcb **
+** Created on 2026-12-30T08:00:53+0000 **
+
+** Found 23 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(12.3500 mm, -10.8500 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-12.3500 mm, -10.8500 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-12.3500 mm, 10.8500 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(0.0000 mm, 0.0000 mm): Footprint TB_CUP1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(12.3500 mm, 10.8500 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, 3.8100 mm): Footprint TB_P5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, 1.2700 mm): Footprint TB_P4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, -1.2700 mm): Footprint TB_P3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-11.9000 mm, -3.6000 mm): Footprint TB_C3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-7.3000 mm, 9.6000 mm): Footprint TB_C8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-7.7000 mm, 1.2700 mm): Footprint TB_C5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, -3.8100 mm): Footprint TB_P2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-9.0500 mm, 9.4000 mm): Footprint TB_C7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-10.7000 mm, 1.2700 mm): Footprint TB_C4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, 6.3500 mm): Footprint TB_P6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-9.4000 mm, -3.6000 mm): Footprint TB_U2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(7.7000 mm, 8.1000 mm): Footprint TB_R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(7.7000 mm, -5.0000 mm): Footprint TB_C6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(11.0000 mm, -6.3500 mm): Footprint TB_P1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-7.3000 mm, 3.9400 mm): Footprint TB_C9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(-9.4000 mm, -6.9000 mm): Footprint TB_C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(7.7000 mm, 6.4000 mm): Footprint TB_C2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.
+    Local override; warning
+    @(0.0000 mm, 0.0000 mm): Footprint TB_U1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

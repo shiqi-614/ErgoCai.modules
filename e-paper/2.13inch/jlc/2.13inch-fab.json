@@ -1,0 +1,348 @@
+{
+ "board": "2.13inch.kicad_pcb",
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers": [
+  "F.Cu",
+  "B.Cu",
+  "F.Paste",
+  "B.Paste",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "Edge.Cuts"
+ ],
+ "files": [
+  "2.13inch-B_Cu.gbl",
+  "2.13inch-B_Mask.gbs",
+  "2.13inch-B_Paste.gbp",
+  "2.13inch-B_Silkscreen.gbo",
+  "2.13inch-Edge_Cuts.gm1",
+  "2.13inch-F_Cu.gtl",
+  "2.13inch-F_Mask.gts",
+  "2.13inch-F_Paste.gtp",
+  "2.13inch-F_Silkscreen.gto",
+  "2.13inch-NPTH.drl",
+  "2.13inch-PTH.drl",
+  "2.13inch-job.gbrjob"
+ ],
+ "parts": 20,
+ "sides": [
+  "Bottom",
+  "Top"
+ ],
+ "bom": [
+  {
+   "Comment": "1uF/50V",
+   "Designator": "C1,C2,C3,C4,C5,C6,C7,C10",
+   "Footprint": "C_0603_1608Metric",
+   "JLCPCB Part #": "C15849"
+  },
+  {
+   "Comment": "4.7uF/25V",
+   "Designator": "C8,C9",
+   "Footprint": "C_0603_1608Metric",
+   "JLCPCB Part #": "C69335"
+  },
+  {
+   "Comment": "MBR0530",
+   "Designator": "D1,D2,D3",
+   "Footprint": "D_SOD-123",
+   "JLCPCB Part #": "C82046"
+  },
+  {
+   "Comment": "AFC24-S24FIA-00",
+   "Designator": "EP_FPC1",
+   "Footprint": "FPC-SMD_AFC24-S24FIA-00",
+   "JLCPCB Part #": "C262683"
+  },
+  {
+   "Comment": "SM10B-PASS-TBT",
+   "Designator": "EP_J1",
+   "Footprint": "JST_PA_SM10B-PASS-TBT_1x10-1MP_P2.00mm_Horizontal",
+   "JLCPCB Part #": "C495729"
+  },
+  {
+   "Comment": "WS2812B-Mini-V6",
+   "Designator": "EP_RGB1",
+   "Footprint": "LED_WS2812B-Mini_PLCC4_3.5x3.5mm",
+   "JLCPCB Part #": "C52941386"
+  },
+  {
+   "Comment": "47uH",
+   "Designator": "L1",
+   "Footprint": "L_Changjiang_FNR3015S",
+   "JLCPCB Part #": "C167766"
+  },
+  {
+   "Comment": "Si1308EDL",
+   "Designator": "Q1",
+   "Footprint": "SOT-323_SC-70",
+   "JLCPCB Part #": "C469327"
+  },
+  {
+   "Comment": "1M",
+   "Designator": "R1",
+   "Footprint": "R_0603_1608Metric",
+   "JLCPCB Part #": "C22935"
+  },
+  {
+   "Comment": "2.2R 1%",
+   "Designator": "R2",
+   "Footprint": "R_0603_1608Metric",
+   "JLCPCB Part #": "C22939"
+  }
+ ],
+ "cpl": [
+  {
+   "Designator": "C1",
+   "Mid X": "0.2000mm",
+   "Mid Y": "10.6000mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "C2",
+   "Mid X": "-8.4000mm",
+   "Mid Y": "11.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "C3",
+   "Mid X": "-8.4000mm",
+   "Mid Y": "12.9000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "C4",
+   "Mid X": "6.8000mm",
+   "Mid Y": "18.1000mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "C5",
+   "Mid X": "-8.4000mm",
+   "Mid Y": "16.1000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "C6",
+   "Mid X": "-8.4000mm",
+   "Mid Y": "17.7000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "C7",
+   "Mid X": "-8.4000mm",
+   "Mid Y": "19.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "C8",
+   "Mid X": "-12.8000mm",
+   "Mid Y": "0.6000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "C9",
+   "Mid X": "-9.9500mm",
+   "Mid Y": "2.5000mm",
+   "Layer": "Bottom",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "C10",
+   "Mid X": "-6.6500mm",
+   "Mid Y": "7.9000mm",
+   "Layer": "Bottom",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "D1",
+   "Mid X": "-6.3000mm",
+   "Mid Y": "2.6000mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "D2",
+   "Mid X": "-6.8000mm",
+   "Mid Y": "0.0000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "D3",
+   "Mid X": "-8.3000mm",
+   "Mid Y": "5.2500mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "EP_FPC1",
+   "Mid X": "0.2000mm",
+   "Mid Y": "22.4760mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "EP_J1",
+   "Mid X": "0.0000mm",
+   "Mid Y": "-18.8250mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "EP_RGB1",
+   "Mid X": "0.0000mm",
+   "Mid Y": "-32.0000mm",
+   "Layer": "Top",
+   "Rotation": "180"
+  },
+  {
+   "Designator": "L1",
+   "Mid X": "-12.6000mm",
+   "Mid Y": "4.1000mm",
+   "Layer": "Bottom",
+   "Rotation": "270"
+  },
+  {
+   "Designator": "Q1",
+   "Mid X": "-12.6000mm",
+   "Mid Y": "8.6000mm",
+   "Layer": "Bottom",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "R1",
+   "Mid X": "-13.2500mm",
+   "Mid Y": "12.8000mm",
+   "Layer": "Bottom",
+   "Rotation": "90"
+  },
+  {
+   "Designator": "R2",
+   "Mid X": "-9.7000mm",
+   "Mid Y": "9.6000mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  }
+ ],
+ "left_out": [
+  {
+   "ref": "EP_HDR1",
+   "value": "Conn_01x09",
+   "footprint": "PinHeader_1x09_P2.54mm_Vertical",
+   "why": "DNP"
+  },
+  {
+   "ref": "H1",
+   "value": "M2",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "H2",
+   "value": "M2",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "H3",
+   "value": "M2",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "H4",
+   "value": "M2",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "TP1",
+   "value": "PREVGH",
+   "footprint": "TestPoint_Pad_D1.0mm",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "TP2",
+   "value": "PREVGL",
+   "footprint": "TestPoint_Pad_D1.0mm",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "TP3",
+   "value": "VCOM",
+   "footprint": "TestPoint_Pad_D1.0mm",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "TP4",
+   "value": "GND",
+   "footprint": "TestPoint_Pad_D1.0mm",
+   "why": "excluded from the BOM"
+  }
+ ],
+ "corrections": [
+  {
+   "ref": "EP_FPC1",
+   "footprint": "FPC-SMD_AFC24-S24FIA-00",
+   "lcsc": "C262683",
+   "FT Rotation Offset": "180",
+   "FT Position Offset": "0,0.674"
+  },
+  {
+   "ref": "L1",
+   "footprint": "L_Changjiang_FNR3015S",
+   "lcsc": "C167766",
+   "FT Rotation Offset": "180"
+  },
+  {
+   "ref": "Q1",
+   "footprint": "SOT-323_SC-70",
+   "lcsc": "C469327",
+   "FT Rotation Offset": "180"
+  },
+  {
+   "ref": "EP_J1",
+   "footprint": "JST_PA_SM10B-PASS-TBT_1x10-1MP_P2.00mm_Horizontal",
+   "lcsc": "C495729",
+   "FT Position Offset": "9,-2.225"
+  }
+ ],
+ "zones": [
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "F.Cu",
+   "saved_mm2": 1561.1745,
+   "refilled_mm2": 1561.1745
+  },
+  {
+   "name": "",
+   "net": "GND",
+   "layer": "B.Cu",
+   "saved_mm2": 1412.7811,
+   "refilled_mm2": 1412.7811
+  }
+ ],
+ "drc": {
+  "rules": "2.13inch.kicad_dru",
+  "violations": {
+   "lib_footprint_issues (warning)": 29
+  },
+  "unconnected": 0,
+  "parity": 0
+ }
+}

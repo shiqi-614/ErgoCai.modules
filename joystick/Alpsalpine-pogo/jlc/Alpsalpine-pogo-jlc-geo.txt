@@ -1,0 +1,21 @@
+Alpsalpine-pogo.kicad_pcb: 2 copper layers, 29.05 x 26.05 mm, against JLCPCB's PCB capabilities (jlcpcb.com/capabilities/pcb-capabilities, read on 2026-12-23; 1 oz copper, green mask).
+
+Vias (hole/diameter, mm x count): none
+
+Smallest measured (item: value | where | JLCPCB's minimum):
+  NPTH hole: 1.600 | JT_J1. | >= 0.50
+  NPTH hole to copper outer: 0.300 | NPTH pad of H1 / Zone [GND] on F.Cu and B.Cu | >= 0.20
+  PTH hole: 0.900 | JT_P5.1 | >= 0.15
+  PTH ring: 0.350 | JT_J1. F.Cu | >= 0.18
+  copper spacing outer PTH pad-Track: 0.202 | PTH pad [<no net>] of JT_J1 / Track [VCC] on F.Cu, length 4.4572 mm | >= 0.10
+  pad hole to any hole: 1.500 | JT_J1.1 / JT_J1.2 | >= 0.45
+  silk line width: 0.160 | JT_J1 segment F.Silkscreen | >= 0.15
+  silk text height: 1.000 | board "SW" B.Silkscreen | >= 1.00
+  silk text stroke: 0.150 | board "SW" B.Silkscreen | >= 0.15
+  silk to a pad: 0.322 | JT_J1 segment F.Silkscreen / JT_J1. | >= 0.15
+  track width B.Cu: 0.200 | ADC0 (9.21, -1.35) | >= 0.10
+  track width F.Cu: 0.200 | VCC (2.50, 8.73) | >= 0.10
+
+Copper spacing, hole to copper and copper to the board's edge above are the smallest that KiCad's DRC met with probe rules (under 0.3, 0.5 and 0.5 mm; what is not listed is wider). Its DRC names one neighbour per track, so the true smallest can be a little smaller and two runs can name different ones. Whether any is under JLCPCB's minimum is a second DRC, with those minimums as its rules (in the .json, drc_rules), which reports every track that breaks one; the plated holes against what JLCPCB recommends, a third.
+
+Under JLCPCB's minimum: none.

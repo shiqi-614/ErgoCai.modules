@@ -1,0 +1,33 @@
+PMW3610-pogo.kicad_pcb: 2 copper layers, 29.05 x 26.05 mm, against JLCPCB's PCB capabilities (jlcpcb.com/capabilities/pcb-capabilities, read on 2026-12-23; 1 oz copper, green mask).
+
+Vias (hole/diameter, mm x count): 0.305/0.610 x20
+
+Smallest measured (item: value | where | JLCPCB's minimum):
+  NPTH hole: 2.200 | H2. | >= 0.50
+  NPTH hole to copper outer: 0.300 | NPTH pad of H1 / Zone [GND] on B.Cu | >= 0.20
+  PTH hole: 0.700 | TB_U1.1 | >= 0.15
+  PTH hole to copper outer: 0.358 | PTH pad 12 [CP] of TB_U1 / Via [GND] on F.Cu - B.Cu | >= 0.28
+  PTH ring: 0.200 | TB_U1.1 F.Cu | >= 0.18
+  SMD pad, smaller side: 0.600 | TB_U2.1 | >= 0.25
+  copper spacing outer PTH pad-Via: 0.205 | PTH pad 12 [CP] of TB_U1 / Via [GND] on F.Cu - B.Cu | >= 0.10
+  copper spacing outer Pad-Track: 0.219 | Pad 2 [GND] of TB_C5 on B.Cu / Track [+1V8] on B.Cu, length 1.7139 mm | >= 0.10
+  copper spacing outer Track-Via: 0.210 | Track [VCSEL_P] on F.Cu, length 15.1900 mm / Via [GND] on F.Cu - B.Cu | >= 0.10
+  pad hole to any hole: 0.558 | via GND (-5.94, 5.71) / TB_U1.12 | >= 0.45
+  silk line width: 0.150 | TB_C3 segment B.Silkscreen | >= 0.15
+  silk text height: 1.000 | board "MOT" B.Silkscreen | >= 1.00
+  silk text stroke: 0.150 | board "MOT" B.Silkscreen | >= 0.15
+  silk to a pad: 0.185 | TB_C3 segment B.Silkscreen / TB_C3.1 | >= 0.15
+  track width B.Cu: 0.200 | +1V8 (-7.78, -4.07) | >= 0.10
+  track width F.Cu: 0.200 | MOTION (5.35, 9.28) | >= 0.10
+  via diameter: 0.610 | 0.305/0.610 x20 | >= 0.25
+  via hole: 0.305 | 0.305/0.610 x20 | >= 0.15
+  via hole to copper outer: 0.362 | Track [VCSEL_P] on F.Cu, length 15.1900 mm / Via [GND] on F.Cu - B.Cu | >= 0.20
+  via hole to via hole: 1.387 | via GND (-11.53, -7.03) / via GND (-11.90, -5.38) | >= 0.20
+  via ring: 0.152 | 0.305/0.610 x20 | >= 0.05
+
+Copper spacing, hole to copper and copper to the board's edge above are the smallest that KiCad's DRC met with probe rules (under 0.3, 0.5 and 0.5 mm; what is not listed is wider). Its DRC names one neighbour per track, so the true smallest can be a little smaller and two runs can name different ones. Whether any is under JLCPCB's minimum is a second DRC, with those minimums as its rules (in the .json, drc_rules), which reports every track that breaks one; the plated holes against what JLCPCB recommends, a third.
+
+Under JLCPCB's minimum: none.
+
+At or over the minimum, under what JLCPCB recommends:
+  PTH ring: 0.200 (recommended >= 0.25) | 32: TB_U1.1 on F.Cu, TB_U1.1 on B.Cu, TB_U1.2 on F.Cu, TB_U1.2 on B.Cu, TB_U1.3 on F.Cu, TB_U1.3 on B.Cu ...
