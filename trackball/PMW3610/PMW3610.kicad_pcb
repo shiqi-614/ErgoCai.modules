@@ -2895,14 +2895,6 @@
 		(uuid "0883e962-67e0-4b6d-a2de-6d658d36dbce")
 	)
 	(via
-		(at -5.935359 7.168304)
-		(size 0.61)
-		(drill 0.305)
-		(layers "F.Cu" "B.Cu")
-		(net 4)
-		(uuid "0d90dbc0-f95e-4f9b-b722-19acc7465380")
-	)
-	(via
 		(at 6.475 -2.525)
 		(size 0.61)
 		(drill 0.305)
