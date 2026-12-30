@@ -3,8 +3,9 @@
 # pcb-capabilities as read on 2026-12-23; 1 oz copper, green mask): track widths, copper spacing (KiCad's DRC with
 # probe rules, so the zones count), hole to copper, copper to the board's edge, vias, plated and non-plated holes and
 # slots, rings, hole to hole, SMD pad sizes, solder mask dams between pads, and the silkscreen (line widths, text
-# heights and strokes, and its gap to the pads' mask openings), and whether the board needs ENIG (round SMD pads of
-# 0.20-0.25 mm, which JLCPCB counts as BGA pads).
+# heights and strokes, and its gap to the pads' mask openings), the gap to the copper of other nets from each BGA pad
+# (KiCad's BGA fabrication property) and from each mask opening larger than its pad, and whether the board needs ENIG
+# (round SMD pads of 0.20-0.25 mm, which JLCPCB counts as BGA pads).
 # Writes <out>.txt (the report: each smallest value against JLCPCB's minimum, what is under it, and what meets the
 # minimum but not what JLCPCB recommends) and <out>.json (the same as data); the same board gives the same files.
 # Exits 0 either way.
@@ -37,6 +38,12 @@ def jlc(multi):
         edge=0.20, mask_bridge=0.10, smd_pad=0.25, silk_line=0.15, silk_text=1.0, silk_stroke=0.15, silk_pad=0.15,
         silk_ratio=6, bga_enig=(0.20, 0.25),
     )
+
+
+# JLCPCB's soldermask expansion row: "Keep at least 0.09 mm clearance between soldermask openings and neighboring
+# traces". Kept out of jlc(), whose numbers every report lists, so that the reports of boards with no opening larger
+# than its pad stay as they were
+MASK_TO_COPPER = 0.09
 
 
 def sd(px, py, ax, ay, bx, by):
@@ -92,7 +99,7 @@ def measure(board_path):
     b = pcbnew.LoadBoard(board_path)
     n_cu = b.GetCopperLayerCount()
     J = jlc(n_cu > 2)
-    res, under, below_rec, bga = {}, [], [], {}
+    res, under, below_rec, bga, near = {}, [], [], {}, []
 
     def note(key, val, what):
         if key not in res or val < res[key]['min']:
@@ -174,6 +181,43 @@ def measure(board_path):
                         if p.GetShape(L) == pcbnew.PAD_SHAPE_CIRCLE and lo - 1e-6 <= sx <= hi + 1e-6:
                             key = (fp.GetReference(), round(sx, 3))
                             bga[key] = bga.get(key, 0) + 1
+                        if p.GetProperty() == pcbnew.PAD_PROP_BGA:
+                            note('BGA pad, smaller side', min(sx, sy), nm)
+            is_bga = attr == pcbnew.PAD_ATTRIB_SMD and p.GetProperty() == pcbnew.PAD_PROP_BGA
+            for L, M in ((pcbnew.F_Cu, pcbnew.F_Mask), (pcbnew.B_Cu, pcbnew.B_Mask)):
+                ex = mm(p.GetSolderMaskExpansion(M)) if p.IsOnLayer(M) else 0
+                if p.IsOnLayer(L) and (is_bga or ex > 1e-6):
+                    near.append((nm, p, L, is_bga, ex))
+
+    # pads to the copper of other nets on their layer (tracks, vias, pads, zones' fills), to 1 um:
+    # - BGA pads: JLCPCB's "BGA pad to trace clearance >= 0.1 mm", its pad to track minimum (the 0.09 it allows on
+    #   multilayer boards is not used);
+    # - pads whose mask opening is larger than their copper: MASK_TO_COPPER. An opening grown by e is e nearer than the
+    #   pad: KiCad plots it with its corners rounded by e, as the mask dams below take it
+    for nm, p, L, is_bga, ex in near:
+        bb = p.GetBoundingBox()
+        bb.Inflate(pcbnew.FromMM(1.0))
+        cu = [(t.GetEffectiveShape(L), t.GetBoundingBox(), '%s [%s]' % ('Via' if t.Type() == pcbnew.PCB_VIA_T else
+                                                                          'Track', t.GetNetname()))
+              for t in b.GetTracks() if t.IsOnLayer(L) and t.GetNetCode() != p.GetNetCode()]
+        cu += [(q.GetEffectiveShape(L), q.GetBoundingBox(), 'Pad %s.%s [%s]' % (f.GetReference(), q.GetNumber(),
+                                                                             q.GetNetname()))
+               for f in b.GetFootprints() for q in f.Pads() if q.IsOnLayer(L) and q.GetNetCode() != p.GetNetCode()]
+        cu += [(z.GetFilledPolysList(L), z.GetBoundingBox(), 'Zone [%s]' % z.GetNetname()) for z in b.Zones()
+               if not z.GetIsRuleArea() and z.IsOnLayer(L) and z.GetNetCode() != p.GetNetCode()]
+        g, name = shape_gap(p.GetEffectiveShape(L), [o for o in cu if bb.Intersects(o[1])])
+        if g is None:
+            continue
+        what = '%s [%s] / %s on %s' % (nm, p.GetNetname(), name, b.GetLayerName(L))
+        if is_bga:
+            note('BGA pad to copper of another net', g, what)
+            if g < J['pad_track'] - 0.0005:
+                under.append(('BGA pad to copper of another net', g, J['pad_track'], what))
+        if ex > 1e-6:
+            what = '%s, the opening %.3f mm over the pad' % (what, ex)
+            note('mask opening to copper of another net', g - ex, what)
+            if g - ex < MASK_TO_COPPER - 0.0005:
+                under.append(('mask opening to copper of another net', g - ex, MASK_TO_COPPER, what))
 
     # hole to hole, edge to edge
     for i in range(len(holes)):
@@ -382,6 +426,10 @@ def text(out):
                      'with a diameter under 0.45).' % k)
     for n in out['needs']:
         L.append('Surface finish: %s, for %s (%s).' % (n['what'], n['why'], n['rule']))
+    bga = out['measured'].get('BGA pad, smaller side')
+    if bga and not out['needs']:
+        L.append('Surface finish: no ENIG for the BGA pads: %d, the smallest %.3f mm (%s), where JLCPCB asks for ENIG '
+                 'for BGA pads of %.2f-%.2f mm.' % ((bga['n'], bga['min'], bga['at']) + tuple(J['bga_enig'])))
     L += ['', 'Smallest measured (item: value | where | JLCPCB\'s minimum):']
     lim_of = {
         'track width': J['track'], 'via hole': J['via_hole'], 'via diameter': J['via_dia'], 'via ring': J['via_ring'],
@@ -392,6 +440,8 @@ def text(out):
         'copper to board edge': J['edge'], 'PTH hole to copper outer': J['pth_track'],
         'PTH hole to copper inner': J['inner_pth_cu'], 'via hole to copper outer': J['via_hole_track'],
         'via hole to copper inner': J['inner_via_cu'], 'NPTH hole to copper': J['npth_track'], 'copper spacing': J['space'],
+        'BGA pad, smaller side': J['bga_enig'][0], 'BGA pad to copper of another net': J['pad_track'],
+        'mask opening to copper of another net': MASK_TO_COPPER,
     }
     res = out['measured']
     for k in sorted(res):
