@@ -137,7 +137,7 @@
 		(path "/588debc6-9dd3-431d-95bc-ec8cdc3d17a5")
 		(sheetname "/")
 		(sheetfile "joystick-mount-pogo.kicad_sch")
-		(attr smd exclude_from_pos_files exclude_from_bom)
+		(attr smd exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
 		(fp_rect
 			(start -1.25 -7.6)
 			(end 1.25 7.6)
@@ -160,17 +160,6 @@
 			(fill yes)
 			(layer "F.SilkS")
 			(uuid "9ca9d717-e8c3-4270-86b6-eb0397a07447")
-		)
-		(fp_rect
-			(start -1.5 -7.85)
-			(end 1.5 7.85)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "f8b0b466-9241-4957-8cf2-9ac88f45ac3a")
 		)
 		(fp_rect
 			(start -1.2 -7.55)
