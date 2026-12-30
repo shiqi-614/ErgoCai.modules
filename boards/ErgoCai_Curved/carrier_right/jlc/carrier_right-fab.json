@@ -35,6 +35,18 @@
  "cpl": [],
  "left_out": [
   {
+   "ref": "BAT_JST_PH1",
+   "value": "BATT",
+   "footprint": "JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "BAT_SW1",
+   "value": "SK12D07VG5",
+   "footprint": "SW-TH_SK12D07VG5-1",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
    "ref": "MCU_CARD1",
    "value": "ErgoCai's nRF52840 card",
    "footprint": "ErgoCai_nRF52840_Card_2x25",
@@ -65,6 +77,18 @@
    "why": "excluded from the BOM"
   },
   {
+   "ref": "mounts4",
+   "value": "MountingHole_2.2mm_M2_DIN965",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "mounts5",
+   "value": "MountingHole_2.2mm_M2_DIN965",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
    "ref": "pa_cols",
    "value": "JST_PA_S07B-PASK-2_1x07_P2.00mm_Horizontal",
    "footprint": "JST_PA_S07B-PASK-2_1x07_P2.00mm_Horizontal",
@@ -74,12 +98,6 @@
    "ref": "pa_epaper",
    "value": "JST_PA_S10B-PASK-2_1x10_P2.00mm_Horizontal",
    "footprint": "JST_PA_S10B-PASK-2_1x10_P2.00mm_Horizontal",
-   "why": "through-hole (hand soldered; --tht adds it)"
-  },
-  {
-   "ref": "pa_power",
-   "value": "JST_PA_S04B-PASK-2_1x04_P2.00mm_Horizontal",
-   "footprint": "JST_PA_S04B-PASK-2_1x04_P2.00mm_Horizontal",
    "why": "through-hole (hand soldered; --tht adds it)"
   },
   {

@@ -1,6 +1,6 @@
 # boards/ErgoCai_Curved
 
-ErgoCai Curved's five 2-layer boards, routed, with the files JLCPCB makes and assembles them from, and a panel of 16
+ErgoCai Curved's four 2-layer boards, routed, with the files JLCPCB makes and assembles them from, and a panel of 16
 key boards for JLCPCB's economic assembly. The keyboard is ergogen-gui's `ErgoCaiCurved` example: ergogen and
 KicadGen made its two halves from it, with this repository's modules and ErgoCaiLib's footprints, and each half was
 cut into its boards.
@@ -9,9 +9,8 @@ cut into its boards.
 |---|---|---|---|---|---|
 | `key/` | a key's board: its switch, diode and two IDC contacts | 70 (34 right, 36 left) | 17.7 × 17.0 | 2 | JLCPCB, bottom side: D1, SW1 |
 | `key_panel/` | 16 key boards, 4 × 4, joined by mouse bites | 5 panels (80 boards) | 76.8 × 74.0 | 32 | JLCPCB, economic, bottom side: D1_A-D1_P, SW1_A-SW1_P |
-| `carrier_right/` | the right half's carrier: the card's 2×25 header, the PA sockets to the matrix, screen, battery and stick, SWD | 1 | 99.18 × 33.07 | 90 | by hand |
-| `carrier_left/` | the left half's carrier | 1 | 99.18 × 33.07 | 81 | by hand |
-| `battery/` | the cell's board: its JST PH socket, the power switch, a PA socket to each side | 2 (one each half) | 29.6 × 17.1 | 1 | by hand |
+| `carrier_right/` | the right half's carrier: the card's 2×25 header, the PA sockets to the matrix, screen and stick, SWD; past its outer end, on a 4.42 × 10 bridge, its battery end: the cell's JST PH socket and the power switch | 1 | 132.2 × 40.17 | 78 | by hand |
+| `carrier_left/` | the left half's carrier, the same battery end | 1 | 132.2 × 40.17 | 75 | by hand |
 | `pogo_seat/` | the stick's seat: its PA socket and the pogo pins' pads | 1 | 30.2 × 27.2 | 0 | by hand |
 
 The key board's edge is a 17 × 17 square with a 3.5 mm stretch on its left 0.7 mm further out, round the hot-swap
@@ -43,7 +42,7 @@ socket's pin-1 pad. The 70 key boards cut out of the two halves are one design. 
 
 DRC, every board and the panel: 0 violations at any severity, 0 unconnected.
 
-`tools/jlc_geo.py`: nothing under JLCPCB's minimum on the five boards. Under what JLCPCB recommends: the rings
+`tools/jlc_geo.py`: nothing under JLCPCB's minimum on the four boards. Under what JLCPCB recommends: the rings
 (below) and, on the key board, the 0.215 from the switch's 1.75 mm peg hole to the socket's pin-1 pad (JLCPCB's
 NPTH to track is 0.2; the report reads it against PTH to track's 0.35). On the panel it also lists the 288 pairs of
 neighbouring mouse bites, 0.3 mm apart, as under JLCPCB's 0.45 between pad holes: it counts every hole a footprint
@@ -103,9 +102,8 @@ By hand (not in a BOM):
 
 | board | parts |
 |---|---|
-| carrier_right | the card's 2×25 1.27 mm header (MCU_U1, C2881807); JST PA side-entry sockets S07B-PASK-2 (columns), S06B-PASK-2 (rows), S10B-PASK-2 (screen), S04B-PASK-2 (battery), S06B-PASK-2 (stick); SWD, 6 holes 2.54 |
-| carrier_left | the 2×25 header; S07B, S06B, S10B, S04B; SWD |
-| battery (× 2) | JST PH side-entry S2B-PH-K (the cell), the slide switch SK12D07VG5 (C431548), one S04B-PASK-2: the one nearer the half's carrier (`pa_battery_l` on the right half, `pa_battery_r` on the left) |
+| carrier_right | the card's 2×25 1.27 mm header (MCU_U1, C2881807); JST PA side-entry sockets S07B-PASK-2 (columns), S06B-PASK-2 (rows), S10B-PASK-2 (screen), S06B-PASK-2 (stick); SWD, 6 holes 2.54; on the battery end JST PH side-entry S2B-PH-K (the cell) and the slide switch SK12D07VG5 (C431548) |
+| carrier_left | the 2×25 header; S07B, S06B, S10B; SWD; S2B-PH-K, SK12D07VG5 |
 | pogo_seat | S06B-PASK-2; `JOYSTICK_P1` is six bare pads for the stick's pogo pins |
 | key (× 70) | two IDC contacts C597805 |
 
@@ -125,3 +123,8 @@ not yet: a footprint's `FT Layer Override` (without it the socket's CPL row says
 The boards here were generated again after the legends' strokes went to 0.17: the same tracks, vias, footprints
 and edges as before, and the Gerbers the same but for the legend, so the files keep their earlier identifiers and
 only the strokes changed in them.
+
+The carriers were then made again when each half's battery board became part of its carrier, as its battery end:
+the cell's socket, the switch and the five M2 holes where they were, and no PA sockets and no lead between the two.
+Generated, cut and routed anew, from the router's plan for each half, their tracks and files are new; the battery,
+switch and ground nets in 0.4 mm tracks. The other boards are as they were.

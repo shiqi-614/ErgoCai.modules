@@ -1,4 +1,0 @@
-(fp_lib_table
-  (version 7)
-  (lib (name "ErgoCai.pretty")(type "KiCad")(uri "${ERGOCAI_LIB}/footprints/ErgoCai.pretty")(options "")(descr "ErgoCaiLib"))
-)

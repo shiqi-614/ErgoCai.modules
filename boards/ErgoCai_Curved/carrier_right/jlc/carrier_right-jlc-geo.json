@@ -4,6 +4,294 @@
    "item": "PTH ring",
    "recommended": 0.25,
    "value": 0.225,
+   "where": "pa_stick.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.3 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.3 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.4 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.4 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.5 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.5 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.6 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_stick.6 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "BAT_JST_PH1.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "BAT_JST_PH1.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "BAT_JST_PH1.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "BAT_JST_PH1.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.3 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.3 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.4 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.4 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.5 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.5 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.6 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.6 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.7 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.7 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.8 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.8 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.9 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.9 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.10 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_epaper.10 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.3 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.3 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.4 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.4 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.5 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.5 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.6 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
+   "where": "pa_rows.6 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "recommended": 0.25,
+   "value": 0.225,
    "where": "pa_cols.1 on F.Cu"
   },
   {
@@ -83,78 +371,6 @@
    "recommended": 0.25,
    "value": 0.225,
    "where": "pa_cols.7 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.1 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.1 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.2 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.2 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.3 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.3 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.4 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.4 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.5 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.5 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.6 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_stick.6 on B.Cu"
   },
   {
    "item": "PTH ring",
@@ -755,246 +971,6 @@
    "recommended": 0.25,
    "value": 0.185,
    "where": "MCU_U1.50 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_power.1 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_power.1 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_power.2 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_power.2 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_power.3 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_power.3 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_power.4 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_power.4 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.1 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.1 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.2 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.2 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.3 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.3 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.4 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.4 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.5 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.5 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.6 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_rows.6 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.1 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.1 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.2 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.2 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.3 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.3 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.4 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.4 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.5 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.5 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.6 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.6 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.7 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.7 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.8 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.8 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.9 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.9 on B.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.10 on F.Cu"
-  },
-  {
-   "item": "PTH ring",
-   "recommended": 0.25,
-   "value": 0.225,
-   "where": "pa_epaper.10 on B.Cu"
   }
  ],
  "board": "carrier_right.kicad_pcb",
@@ -1043,29 +1019,29 @@
  "mask_dams_missing": [],
  "measured": {
   "NPTH hole": {
-   "at": "pa_cols.",
+   "at": "pa_stick.",
    "min": 1.15,
    "n": 13
   },
   "NPTH hole to copper outer": {
-   "at": "NPTH pad of pa_rows / Track [SCR_LED] on F.Cu, length 0.1000 mm",
+   "at": "NPTH pad of pa_stick / Track [row4] on F.Cu, length 1.1000 mm",
    "min": 0.3308,
-   "n": 30
+   "n": 23
   },
   "PTH hole": {
    "at": "MCU_U1.1",
    "min": 0.7,
-   "n": 89
+   "n": 92
   },
   "PTH hole to copper outer": {
-   "at": "PTH pad 16 [SCR_DIN] of MCU_U1 / Track [SCR_CLK] on F.Cu, length 5.2326 mm",
-   "min": 0.4195,
-   "n": 32
+   "at": "PTH pad 2 [VBAT] of MCU_U1 / Track [GPIO_JT_B1] on B.Cu, length 3.2527 mm",
+   "min": 0.4266,
+   "n": 34
   },
   "PTH ring": {
    "at": "MCU_U1.1 F.Cu",
    "min": 0.185,
-   "n": 178
+   "n": 184
   },
   "copper spacing inner PTH pad-PTH pad": {
    "at": "PTH pad 1 [GND] of MCU_U1 / PTH pad 2 [VBAT] of MCU_U1",
@@ -1073,29 +1049,29 @@
    "n": 72
   },
   "copper spacing outer PTH pad-Track": {
-   "at": "PTH pad 16 [SCR_DIN] of MCU_U1 / Track [SCR_CLK] on F.Cu, length 5.2326 mm",
-   "min": 0.2345,
-   "n": 62
+   "at": "PTH pad 2 [VBAT] of MCU_U1 / Track [GPIO_JT_B1] on B.Cu, length 3.2527 mm",
+   "min": 0.2416,
+   "n": 60
   },
   "copper spacing outer PTH pad-Via": {
-   "at": "PTH pad 3 [row3] of pa_rows / Via [SCR_LED] on F.Cu - B.Cu",
-   "min": 0.242,
-   "n": 4
+   "at": "PTH pad 4 [row2] of pa_rows / Via [row5] on F.Cu - B.Cu",
+   "min": 0.2398,
+   "n": 3
   },
   "copper spacing outer Track-Track": {
-   "at": "Track [GND] on F.Cu, length 0.1414 mm / Track [SCR_LED] on F.Cu, length 4.1012 mm",
+   "at": "Track [GND] on F.Cu, length 1.9799 mm / Track [SCR_DC] on F.Cu, length 0.8485 mm",
    "min": 0.2407,
-   "n": 64
+   "n": 57
   },
   "copper spacing outer Track-Via": {
-   "at": "Track [GPIO_JT_VCC] on F.Cu, length 1.0000 mm / Via [row0] on F.Cu - B.Cu",
+   "at": "Track [row2] on B.Cu, length 0.1000 mm / Via [row3] on F.Cu - B.Cu",
    "min": 0.2408,
-   "n": 129
+   "n": 131
   },
   "copper spacing outer Via-Via": {
-   "at": "Via [GPIO_JT_CS] on F.Cu - B.Cu / Via [GPIO_JT_VCC] on F.Cu - B.Cu",
-   "min": 0.2444,
-   "n": 4
+   "at": "Via [SCR_CS] on F.Cu - B.Cu / Via [SCR_DC] on F.Cu - B.Cu",
+   "min": 0.2385,
+   "n": 6
   },
   "mask dam between pads of different nets, bottom": {
    "at": "MCU_U1.1 / MCU_U1.3",
@@ -1108,73 +1084,78 @@
    "n": 120
   },
   "pad hole to any hole": {
-   "at": "via row0 (-35.10, 97.60) / pa_stick.",
-   "min": 0.4983,
-   "n": 1603
+   "at": "via GND (-68.30, 99.00) / pa_cols.",
+   "min": 0.4901,
+   "n": 1450
+  },
+  "plated slot width": {
+   "at": "BAT_SW1.4",
+   "min": 1.0,
+   "n": 2
   },
   "silk line width": {
-   "at": "pa_cols segment F.Silkscreen",
+   "at": "pa_stick segment F.Silkscreen",
    "min": 0.15,
-   "n": 22
+   "n": 48
   },
   "silk text height": {
-   "at": "pa_cols \"pa_cols\" F.Silkscreen",
+   "at": "pa_stick \"pa_stick\" F.Silkscreen",
    "min": 1.0,
    "n": 5
   },
   "silk text stroke": {
-   "at": "pa_cols \"pa_cols\" F.Silkscreen",
+   "at": "pa_stick \"pa_stick\" F.Silkscreen",
    "min": 0.17,
    "n": 5
   },
   "silk to a pad": {
-   "at": "pa_epaper segment F.Silkscreen / pa_epaper.",
+   "at": "pa_cols segment F.Silkscreen / pa_cols.",
    "min": 0.1719,
-   "n": 13
+   "n": 26
   },
   "track width B.Cu": {
-   "at": "ADC_JT1 (-16.40, 92.70)",
+   "at": "ADC_JT1 (-40.60, 85.60)",
    "min": 0.25,
-   "n": 209
+   "n": 183
   },
   "track width F.Cu": {
-   "at": "ADC_JT1 (-5.80, 81.90)",
+   "at": "ADC_JT1 (-24.20, 91.70)",
    "min": 0.25,
-   "n": 199
+   "n": 179
   },
   "via diameter": {
-   "at": "0.305/0.610 x90",
+   "at": "0.305/0.610 x78",
    "min": 0.61,
    "n": 1
   },
   "via hole": {
-   "at": "0.305/0.610 x90",
+   "at": "0.305/0.610 x78",
    "min": 0.305,
    "n": 1
   },
   "via hole to copper outer": {
-   "at": "Track [GPIO_JT_VCC] on F.Cu, length 1.0000 mm / Via [row0] on F.Cu - B.Cu",
-   "min": 0.3933,
-   "n": 138
+   "at": "Via [SCR_CS] on F.Cu - B.Cu / Via [SCR_DC] on F.Cu - B.Cu",
+   "min": 0.391,
+   "n": 144
   },
   "via hole to via hole": {
-   "at": "via GPIO_JT_CS (-35.70, 93.50) / via GPIO_JT_VCC (-34.90, 93.20)",
-   "min": 0.5494,
-   "n": 501
+   "at": "via SCR_CS (-33.90, 87.50) / via SCR_DC (-33.30, 86.90)",
+   "min": 0.5435,
+   "n": 355
   },
   "via ring": {
-   "at": "0.305/0.610 x90",
+   "at": "0.305/0.610 x78",
    "min": 0.1525,
    "n": 1
   }
  },
  "needs": [],
  "size_mm": [
-  99.58,
-  33.47
+  132.6,
+  40.57
  ],
  "under": [],
  "vias": {
-  "0.305/0.610": 90
+  "0.305/0.610": 78
  }
 }
