@@ -1001,6 +1001,19 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC Part" "C15849"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dde2a102-034f-56cd-b337-ea20e9134400")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/4858c180-eb88-53c3-ae36-f7dc82d6e5f6")
 		(attr smd)
 		(fp_line
@@ -1201,6 +1214,19 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC Part" "C57112"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "045e0afe-6db3-5bf8-b5af-7c47c4b7274c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/90d2e2de-3c02-5a28-816d-c1ea505d21c5")
 		(attr smd)
 		(fp_line
@@ -1393,6 +1419,19 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "0746b82e-19b2-4306-bec7-e01488a8c8f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part" "C14663"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "706d731d-f8b2-56fd-8897-6c0cd50e9dc2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1729,6 +1768,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC Part" "C15850"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "93f20434-c77e-5539-9159-196a5f8f21f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3322998b-0da9-5c74-8477-1b0e9dfa9a4f")
 		(attr smd)
 		(fp_line
@@ -1921,6 +1974,19 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4289171b-4dfa-49b6-a89a-fb2e7b77d048")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part" "C19666"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f77204ae-9aab-5d8e-8196-f9baca62a981")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2257,6 +2323,34 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a4c27d29-91a2-5984-9afa-8068bfcfa8a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part" "C3748843"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "21b60dd0-8cee-5dcb-bab8-62e657458692")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/48359b53-dd4c-534d-9b04-620e81563a67")
 		(attr smd)
 		(fp_line
@@ -2524,6 +2618,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC Part" "C25804"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fd68d2a8-e718-5ef7-8788-c321dddb3389")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/423afa55-4db4-5881-a23e-4f50177e37e3")
 		(attr smd)
 		(fp_line
@@ -2715,6 +2823,19 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e87e1281-22f8-402c-b332-e2678538e5ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part" "C57112"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "45ebf546-5517-5632-9590-126ef83e8592")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3048,6 +3169,19 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC Part" "C14663"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "71986591-e52c-55d6-8e16-bfa51c0caf0b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/b8ab870c-d29e-5701-8464-a77b0cb4b21e")
 		(attr smd)
 		(fp_line
@@ -3239,6 +3373,19 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "bc85944a-59ff-4ea9-a3d4-50c9d947f65e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part" "C15849"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "91eca023-e9ab-5446-97e3-f7c491dada01")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3447,6 +3594,19 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC Part" "C14663"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "85913ca0-de6b-5ee7-a87e-fc48ba83e6bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/329d54ae-4874-51ce-8e36-1fc43294eb47")
 		(attr smd)
 		(fp_line
@@ -3638,6 +3798,19 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "aa5ccbcb-e1cb-4e41-801a-c693f2a167a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part" "C42442560"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "acadb411-9f87-5d50-ac13-80618ab6f464")
 			(effects
 				(font
 					(size 1 1)

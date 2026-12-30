@@ -2011,6 +2011,15 @@
 				(hide yes)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 114.3 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1e288482-aede-5215-88fd-0e335d2a373f")
 		)
@@ -2759,7 +2768,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C106858"
+		(property "LCSC Part" "C15849"
 			(at 99.06 76.2 0)
 			(effects
 				(font
@@ -2881,7 +2890,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C106858"
+		(property "LCSC Part" "C15849"
 			(at 129.54 76.2 0)
 			(effects
 				(font
@@ -3491,7 +3500,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C326595"
+		(property "LCSC Part" "C15850"
 			(at 240.03 81.28 0)
 			(effects
 				(font

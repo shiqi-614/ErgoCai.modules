@@ -2013,6 +2013,32 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Position Offset" "0,0.674"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2323b98c-caaa-5f03-9064-64580e119f32")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2843886f-b21d-58af-b680-fa8f3dd5e6e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/eec109d0-7484-5536-8e8b-a02f1cd45ed8")
 		(sheetfile "2.13inch.kicad_sch")
 		(attr smd)
@@ -2440,6 +2466,19 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "061d071f-2e38-5864-8a8f-b0079e3cbd62")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/22281e95-6379-52f7-9a4e-d37eda86b550")
 		(sheetfile "2.13inch.kicad_sch")
 		(attr smd)
@@ -2688,6 +2727,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "72cfa064-3c35-4f97-98d1-8b8a55b5b837")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d7e9a63c-4dcc-5aeb-be39-5ad9b05eeefb")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5252,6 +5305,19 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Position Offset" "9,-2.225"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "acd5f155-5884-57b5-b67f-1d263df2605a")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify mirror)
