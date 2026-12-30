@@ -513,7 +513,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 			)
 		)
@@ -729,7 +729,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 			)
 		)
@@ -802,7 +802,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -1018,7 +1018,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -1314,7 +1314,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -1528,7 +1528,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -1742,7 +1742,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -1956,7 +1956,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -2403,13 +2403,13 @@
 		(descr "Inductor 47uH, Isat >= 0.4A (FNR3015S470MT)")
 		(tags "Inductor wirewound power shielded")
 		(property "Reference" "L1"
-			(at 2.445 0 0)
+			(at 2.395 0 0)
 			(layer "B.SilkS")
 			(uuid "be9070fc-d035-4197-8ffb-a88c093f41a1")
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -2676,7 +2676,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -3062,7 +3062,7 @@
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -3378,7 +3378,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -3592,7 +3592,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -4100,7 +4100,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -4396,7 +4396,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -4610,7 +4610,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -4824,7 +4824,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -5038,7 +5038,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -5254,7 +5254,7 @@
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -5620,7 +5620,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -5940,7 +5940,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -6154,7 +6154,7 @@
 			(effects
 				(font
 					(size 1 0.8)
-					(thickness 0.15)
+					(thickness 0.17)
 				)
 				(justify mirror)
 			)
@@ -6637,7 +6637,7 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 		)
 	)
@@ -6648,7 +6648,7 @@
 		(effects
 			(font
 				(size 1 0.8)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 		)
 	)
@@ -6659,7 +6659,7 @@
 		(effects
 			(font
 				(size 1 0.8)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 		)
 	)
@@ -6670,7 +6670,7 @@
 		(effects
 			(font
 				(size 1 0.8)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 		)
 	)
@@ -6681,7 +6681,7 @@
 		(effects
 			(font
 				(size 1 0.8)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6693,7 +6693,7 @@
 		(effects
 			(font
 				(size 1 0.8)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6705,7 +6705,7 @@
 		(effects
 			(font
 				(size 1 0.8)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6717,7 +6717,7 @@
 		(effects
 			(font
 				(size 1 0.8)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6729,7 +6729,7 @@
 		(effects
 			(font
 				(size 1 0.8)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6741,7 +6741,7 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
@@ -6753,7 +6753,7 @@
 		(effects
 			(font
 				(size 1 0.8)
-				(thickness 0.15)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)

@@ -19,8 +19,14 @@ PCB:
   from F.Cu to In1: the RF line's 0.33 mm is 50 ohm on it).
 - Min via hole size / diameter: 0.15mm/(0.25/0.3mm), at extra cost: the card has 147 vias of 0.15/0.35 and 35 of
   0.20/0.45.
-- Via covering: tented (the masks cover every via). Surface finish: HASL with lead. Outer copper 1 oz.
-- Any mask colour: the narrowest mask dam between pads is 0.175 mm (JLCPCB keeps 0.10 on green, 0.13 on the others).
+- Via covering: tented (the masks cover every via). Outer copper 1 oz.
+- Surface finish: HASL with lead. At 4 layers and 1.0 mm, economic assembly offers HASL only, and green only
+  (JLCPCB's order page, 2026-12-30). JLCPCB's capability page, though, says BGA pads of 0.20-0.25 mm need ENIG, and
+  U1's 73 pads (the nRF52840's aQFN73) are round, 0.25 mm: its file review may ask for ENIG. ENIG means standard
+  assembly at 1.0 mm, or a 1.6 mm card (economic assembly has ENIG at 4 layers only at 1.6), which this card is not
+  made for. The files are the same either way.
+- Mask colour: green, for economic assembly. The narrowest mask dam between pads, 0.175 mm, would do for any colour
+  (JLCPCB keeps a dam of 0.10 mm on green, red, yellow, blue and purple, 0.13 on black and white).
 - 10 cards: both halves of the three keyboards, and 4 spare.
 
 Assembly:
@@ -33,10 +39,12 @@ Assembly:
   preview. Fabrication Toolkit reads the same fields; with it, turn its own corrections (its table by footprint name,
   `transformations.csv`) off for this board, or it turns U2's QFN by another 90°.
 
-At the minimum, under what JLCPCB recommends (`-jlc-geo.txt`): 10 places where a plated hole is 0.310 to 0.346 mm
-from a track, where 0.28 is the minimum and 0.35 recommended: J3's pads 1, 2 and 49 (twice) at 0.310, 44 at 0.332 and
-42 at 0.346, and J1's shield slot S1 at 0.330 (IO14) and 0.340 (IO22), two track pieces each. Only the router can move
-those tracks; the holes are the header's and the USB-C shell's.
+At the minimum, under what JLCPCB recommends (`-jlc-geo.txt`):
+- 10 places where a plated hole is 0.310 to 0.346 mm from a track, where 0.28 is the minimum and 0.35 recommended:
+  J3's pads 1, 2 and 49 (twice) at 0.310, 44 at 0.332 and 42 at 0.346, and J1's shield slot S1 at 0.330 (IO14) and
+  0.340 (IO22), two track pieces each. Only the router can move those tracks; the holes are the header's and the
+  USB-C shell's.
+- The 147 vias' 0.15 mm holes, where JLCPCB prefers 0.20 or more: the via option above.
 
 ## Writing them again
 

@@ -1,5 +1,5 @@
 ** Drc report for 2.13inch.kicad_pcb **
-** Created on 2026-12-30T08:00:42+0000 **
+** Created on 2026-12-30T08:18:59+0000 **
 
 ** Found 29 DRC violations **
 [lib_footprint_issues]: The current configuration does not include the footprint library 'ErgoCai.pretty'.

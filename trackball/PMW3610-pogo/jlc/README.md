@@ -19,9 +19,10 @@ configured; they are not about the board.
 PCB:
 - FR-4, 2 layers, 29 × 26 mm, 1.6 mm thick: the sensor's lens is made for 1.6 (its reference plane 4.35 mm over the
   board's lens side).
-- Vias 0.305/0.61 mm (20): the default via option. Via covering: tented. Surface finish: HASL, with lead or
-  lead-free. Outer copper 1 oz.
-- Any mask colour: no two pads of different nets have mask openings nearer than 0.3 mm.
+- Vias 0.305/0.61 mm (20): the default via option. Via covering: tented. Outer copper 1 oz.
+- Surface finish and mask colour as economic assembly offers them at 2 layers and 1.6 mm (JLCPCB's order page,
+  2026-12-30): HASL, with lead or lead-free, in green, black, blue or purple; HASL with lead in red or white. No two
+  pads of different nets have mask openings nearer than 0.3 mm, which does for any colour.
 
 Assembly:
 - Economic, bottom side: all 11 parts are on the bottom.

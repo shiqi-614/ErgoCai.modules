@@ -8,7 +8,7 @@ Smallest measured (item: value | where | JLCPCB's minimum):
   PTH hole: 1.000 | EP_HDR1.1 | >= 0.15
   PTH ring: 0.350 | EP_HDR1.1 F.Cu | >= 0.18
   SMD pad, smaller side: 0.300 | EP_FPC1.1 | >= 0.25
-  copper spacing outer Pad-Track: 0.225 | Pad 16 [EP_BUSY] of EP_FPC1 on B.Cu / Track [GND] on B.Cu, length 1.3000 mm | >= 0.10
+  copper spacing outer Pad-Track: 0.250 | Pad 10 [3.3V] of EP_FPC1 on B.Cu / Track [EP_DIN] on B.Cu, length 7.9000 mm | >= 0.10
   copper spacing outer SMD pad-SMD pad: 0.200 | Pad 1 [/VCOM] of EP_FPC1 on B.Cu / Pad 2 [/PREVGL] of EP_FPC1 on B.Cu | >= 0.15
   copper spacing outer Track-Track: 0.250 | Track [3.3V] on B.Cu, length 0.3536 mm / Track [GND] on B.Cu, length 10.2100 mm | >= 0.10
   copper spacing outer Track-Via: 0.205 | Track [/VDD] on B.Cu, length 5.0750 mm / Via [GND] on F.Cu - B.Cu | >= 0.10
@@ -16,7 +16,7 @@ Smallest measured (item: value | where | JLCPCB's minimum):
   pad hole to any hole: 1.383 | via GND (13.50, -5.40) / EP_HDR1.2 | >= 0.45
   silk line width: 0.150 | board segment F.Silkscreen | >= 0.15
   silk text height: 1.000 | board "GDEY0213B74  2.1" F.Silkscreen | >= 1.00
-  silk text stroke: 0.150 | board "GDEY0213B74  2.1" F.Silkscreen | >= 0.15
+  silk text stroke: 0.170 | board "GDEY0213B74  2.1" F.Silkscreen | >= 0.15
   silk to a pad: 0.152 | EP_J1 segment B.Silkscreen / EP_J1.11 | >= 0.15
   track width B.Cu: 0.200 | /GDR (5.45, -19.80) | >= 0.10
   track width F.Cu: 0.200 | /GDR (-13.25, -22.40) | >= 0.10

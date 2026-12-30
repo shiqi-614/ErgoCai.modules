@@ -15,7 +15,7 @@ Smallest measured (item: value | where | JLCPCB's minimum):
   pad hole to any hole: 0.558 | via GND (-5.94, 5.71) / TB_U1.12 | >= 0.45
   silk line width: 0.150 | TB_C3 segment B.Silkscreen | >= 0.15
   silk text height: 1.000 | board "MOT" B.Silkscreen | >= 1.00
-  silk text stroke: 0.150 | board "MOT" B.Silkscreen | >= 0.15
+  silk text stroke: 0.170 | board "MOT" B.Silkscreen | >= 0.15
   silk to a pad: 0.185 | TB_C3 segment B.Silkscreen / TB_C3.1 | >= 0.15
   track width B.Cu: 0.200 | +1V8 (-7.78, -4.07) | >= 0.10
   track width F.Cu: 0.200 | MOTION (5.35, 9.28) | >= 0.10
@@ -30,4 +30,4 @@ Copper spacing, hole to copper and copper to the board's edge above are the smal
 Under JLCPCB's minimum: none.
 
 At or over the minimum, under what JLCPCB recommends:
-  PTH ring: 0.200 (recommended >= 0.25) | 32: TB_U1.1 on F.Cu, TB_U1.1 on B.Cu, TB_U1.2 on F.Cu, TB_U1.2 on B.Cu, TB_U1.3 on F.Cu, TB_U1.3 on B.Cu ...
+  PTH ring: 0.200 (recommended >= 0.250) | 32: TB_U1.1 on F.Cu, TB_U1.1 on B.Cu, TB_U1.2 on F.Cu, TB_U1.2 on B.Cu, TB_U1.3 on F.Cu, TB_U1.3 on B.Cu ...

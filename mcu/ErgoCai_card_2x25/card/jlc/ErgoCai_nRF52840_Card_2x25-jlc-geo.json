@@ -1,6 +1,12 @@
 {
  "below_recommended": [
   {
+   "item": "via hole",
+   "recommended": 0.2,
+   "value": 0.15,
+   "where": "0.150/0.350 mm via x147"
+  },
+  {
    "item": "PTH to track, outer layers",
    "recommended": 0.35,
    "value": 0.31,
@@ -68,6 +74,10 @@
   "recommended": "(rule \"JLCPCB recommends: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.350mm)))"
  },
  "jlc": {
+  "bga_enig": [
+   0.2,
+   0.25
+  ],
   "drill_min": 0.15,
   "edge": 0.2,
   "inner_pth_cu": 0.3,
@@ -85,6 +95,7 @@
   "pth_track_rec": 0.35,
   "silk_line": 0.15,
   "silk_pad": 0.15,
+  "silk_ratio": 6,
   "silk_stroke": 0.15,
   "silk_text": 1.0,
   "smd_pad": 0.25,
@@ -114,7 +125,7 @@
   "PTH hole to copper outer": {
    "at": "PTH pad 2 [VBAT] of J3 / Track [OUT] on F.Cu, length 3.1000 mm",
    "min": 0.31,
-   "n": 5
+   "n": 8
   },
   "PTH ring": {
    "at": "J1.S1 F.Cu",
@@ -132,14 +143,14 @@
    "n": 1
   },
   "copper spacing inner Track-Track": {
-   "at": "Track [IO10] on In2.Cu, length 0.0222 mm / Track [SWDIO] on In2.Cu, length 9.6672 mm",
+   "at": "Track [IO10] on In2.Cu, length 0.2828 mm / Track [SWDIO] on In2.Cu, length 9.6672 mm",
    "min": 0.1,
-   "n": 23
+   "n": 20
   },
   "copper spacing inner Track-Via": {
    "at": "Track [VBUS] on In2.Cu, length 1.6000 mm / Via [GND] on F.Cu - B.Cu",
    "min": 0.1154,
-   "n": 63
+   "n": 64
   },
   "copper spacing inner Track-Zone": {
    "at": "Track [IO10] on In2.Cu, length 10.1116 mm / Zone [GND] on In2.Cu",
@@ -169,27 +180,27 @@
   "copper spacing outer Track-Track": {
    "at": "Track [IO15] on B.Cu, length 0.1878 mm / Track [SWDCK] on B.Cu, length 3.3343 mm",
    "min": 0.1,
-   "n": 45
+   "n": 44
   },
   "copper spacing outer Track-Via": {
    "at": "Track [RF] on F.Cu, length 4.0300 mm / Via [GND] on F.Cu - B.Cu",
    "min": 0.11,
-   "n": 106
+   "n": 110
   },
   "copper spacing outer Track-Zone": {
    "at": "Track [3V3] on B.Cu, length 0.5657 mm / Zone [GND] on B.Cu",
    "min": 0.1505,
-   "n": 61
+   "n": 63
   },
   "copper spacing outer Via-Via": {
-   "at": "Via [IO11] on F.Cu - B.Cu / Via [IO13] on F.Cu - B.Cu",
+   "at": "Via [IO7] on F.Cu - B.Cu / Via [IO9] on F.Cu - B.Cu",
    "min": 0.11,
-   "n": 36
+   "n": 34
   },
   "copper spacing outer Via-Zone": {
    "at": "Via [3V3] on F.Cu - B.Cu / Zone [GND] on B.Cu",
    "min": 0.1505,
-   "n": 105
+   "n": 104
   },
   "copper to board edge": {
    "at": "Segment on Edge.Cuts / Track [IO17] on In2.Cu, length 0.2828 mm",
@@ -228,7 +239,7 @@
   },
   "silk text stroke": {
    "at": "board \"ErgoCai nRF52840\" B.Silkscreen",
-   "min": 0.15,
+   "min": 0.17,
    "n": 1
   },
   "silk to a pad": {
@@ -264,12 +275,12 @@
   "via hole to copper inner": {
    "at": "Track [VBUS] on In2.Cu, length 1.6000 mm / Via [GND] on F.Cu - B.Cu",
    "min": 0.2154,
-   "n": 45
+   "n": 41
   },
   "via hole to copper outer": {
    "at": "Via [IO7] on F.Cu - B.Cu / Via [IO9] on F.Cu - B.Cu",
    "min": 0.21,
-   "n": 162
+   "n": 163
   },
   "via hole to via hole": {
    "at": "via IO36 (105.40, 88.15) / via IO36 (105.40, 88.55)",
@@ -282,6 +293,13 @@
    "n": 2
   }
  },
+ "needs": [
+  {
+   "rule": "JLCPCB: BGA pads of 0.20-0.25 mm need ENIG",
+   "what": "ENIG",
+   "why": "U1: 73 round SMD pads of 0.250 mm"
+  }
+ ],
  "size_mm": [
   17.05,
   50.05

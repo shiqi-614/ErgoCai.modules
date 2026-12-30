@@ -11,7 +11,7 @@ Smallest measured (item: value | where | JLCPCB's minimum):
   pad hole to any hole: 1.500 | JT_J1.1 / JT_J1.2 | >= 0.45
   silk line width: 0.160 | JT_J1 segment F.Silkscreen | >= 0.15
   silk text height: 1.000 | board "SW" B.Silkscreen | >= 1.00
-  silk text stroke: 0.150 | board "SW" B.Silkscreen | >= 0.15
+  silk text stroke: 0.170 | board "SW" B.Silkscreen | >= 0.15
   silk to a pad: 0.322 | JT_J1 segment F.Silkscreen / JT_J1. | >= 0.15
   track width B.Cu: 0.200 | ADC0 (9.21, -1.35) | >= 0.10
   track width F.Cu: 0.200 | VCC (2.50, 8.73) | >= 0.10

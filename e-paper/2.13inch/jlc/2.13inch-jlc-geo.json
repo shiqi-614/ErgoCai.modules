@@ -7,6 +7,10 @@
   "recommended": "(rule \"JLCPCB recommends: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.350mm)))"
  },
  "jlc": {
+  "bga_enig": [
+   0.2,
+   0.25
+  ],
   "drill_min": 0.15,
   "edge": 0.2,
   "inner_pth_cu": 0.3,
@@ -24,6 +28,7 @@
   "pth_track_rec": 0.35,
   "silk_line": 0.15,
   "silk_pad": 0.15,
+  "silk_ratio": 6,
   "silk_stroke": 0.15,
   "silk_text": 1.0,
   "smd_pad": 0.25,
@@ -66,9 +71,9 @@
    "n": 81
   },
   "copper spacing outer Pad-Track": {
-   "at": "Pad 16 [EP_BUSY] of EP_FPC1 on B.Cu / Track [GND] on B.Cu, length 1.3000 mm",
-   "min": 0.225,
-   "n": 11
+   "at": "Pad 10 [3.3V] of EP_FPC1 on B.Cu / Track [EP_DIN] on B.Cu, length 7.9000 mm",
+   "min": 0.25,
+   "n": 10
   },
   "copper spacing outer SMD pad-SMD pad": {
    "at": "Pad 1 [/VCOM] of EP_FPC1 on B.Cu / Pad 2 [/PREVGL] of EP_FPC1 on B.Cu",
@@ -107,7 +112,7 @@
   },
   "silk text stroke": {
    "at": "board \"GDEY0213B74  2.1\" F.Silkscreen",
-   "min": 0.15,
+   "min": 0.17,
    "n": 33
   },
   "silk to a pad": {
@@ -151,6 +156,7 @@
    "n": 1
   }
  },
+ "needs": [],
  "size_mm": [
   30.05,
   68.85

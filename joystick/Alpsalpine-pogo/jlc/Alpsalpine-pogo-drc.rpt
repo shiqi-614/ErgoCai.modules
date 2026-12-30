@@ -1,5 +1,5 @@
 ** Drc report for Alpsalpine-pogo.kicad_pcb **
-** Created on 2026-12-30T08:01:03+0000 **
+** Created on 2026-12-30T08:19:16+0000 **
 
 ** Found 11 DRC violations **
 [lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'.

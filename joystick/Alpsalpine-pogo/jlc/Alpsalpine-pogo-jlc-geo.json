@@ -7,6 +7,10 @@
   "recommended": "(rule \"JLCPCB recommends: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.350mm)))"
  },
  "jlc": {
+  "bga_enig": [
+   0.2,
+   0.25
+  ],
   "drill_min": 0.15,
   "edge": 0.2,
   "inner_pth_cu": 0.3,
@@ -24,6 +28,7 @@
   "pth_track_rec": 0.35,
   "silk_line": 0.15,
   "silk_pad": 0.15,
+  "silk_ratio": 6,
   "silk_stroke": 0.15,
   "silk_text": 1.0,
   "smd_pad": 0.25,
@@ -82,7 +87,7 @@
   },
   "silk text stroke": {
    "at": "board \"SW\" B.Silkscreen",
-   "min": 0.15,
+   "min": 0.17,
    "n": 10
   },
   "silk to a pad": {
@@ -101,6 +106,7 @@
    "n": 13
   }
  },
+ "needs": [],
  "size_mm": [
   29.05,
   26.05

@@ -18,9 +18,10 @@ configured; they are not about the board.
 
 PCB:
 - FR-4, 2 layers, 30 × 68.8 mm, 1.6 mm thick.
-- Vias 0.305/0.61 mm (67): the default via option. Via covering: tented. Surface finish: HASL, with lead or
-  lead-free. Outer copper 1 oz.
-- Any mask colour: the narrowest mask dam between pads is 0.20 mm.
+- Vias 0.305/0.61 mm (67): the default via option. Via covering: tented. Outer copper 1 oz.
+- Surface finish and mask colour as economic assembly offers them at 2 layers and 1.6 mm (JLCPCB's order page,
+  2026-12-30): HASL, with lead or lead-free, in green, black, blue or purple; HASL with lead in red or white. The
+  narrowest mask dam between pads, 0.20 mm, does for any colour.
 
 Assembly:
 - Economic, bottom side only. EP_RGB1 (WS2812B-Mini-V6, C52941386), the one part on the top, is in the BOM and the
