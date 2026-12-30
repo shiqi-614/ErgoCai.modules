@@ -7,12 +7,15 @@
 #   refilled first, as the Plot dialog's "Check zone fills before plotting"; the report gives each zone's area as
 #   saved and as refilled.
 # - <name>-bom.csv: Comment, Designator, Footprint, JLCPCB Part #; a row per value, footprint and LCSC number.
-# - <name>-cpl.csv: Designator, Mid X, Mid Y, Layer, Rotation, for the same parts as the BOM.
+# - <name>-cpl.csv: Designator, Mid X, Mid Y, Layer, Rotation, for the same parts as the BOM. A board with no part
+#   for JLCPCB to assemble gets neither.
 # - <name>-fab.json: the report: layers, files, BOM and CPL rows, the parts left out and why, the corrections used,
 #   the zones' areas.
 # - with --drc: <name>-drc.json and <name>-drc.rpt, KiCad's DRC of the refilled board, all severities, with the
 #   board's own rules (the .kicad_dru beside its .kicad_pro) or those of --rules; with the schematic beside the
 #   board, its parity too.
+# - with --geo: <name>-jlc-geo.txt and .json, tools/jlc_geo.py's report of the refilled board: its smallest features
+#   against JLCPCB's capabilities.
 # The parts: those not DNP, not excluded from the BOM or the position files, that are SMD (their footprint's
 # attribute), and with --tht the through-hole ones too; each needs its LCSC number in the field "LCSC Part" (or
 # "LCSC Part #", "LCSC", "JLCPCB Part #", "LCSC Part Number", "JLC Part"), or the run stops (--allow-missing: such a
@@ -28,6 +31,7 @@
 # whose footprint already matches JLCPCB's by 90 degrees).
 # Run it where KiCad 9's Python and kicad-cli are, e.g. the kicad/kicad:9.0.2 image.
 # usage: python3 tools/jlc_fab.py <board.kicad_pcb> <out dir> [--tht] [--allow-missing] [--drc] [--rules <.kicad_dru>]
+#                                 [--geo]
 import argparse
 import csv
 import json
@@ -141,6 +145,7 @@ def main():
     ap.add_argument('--allow-missing', action='store_true', help='leave out a part without an LCSC number')
     ap.add_argument('--drc', action='store_true', help="KiCad's DRC of the refilled board")
     ap.add_argument('--rules', help='a .kicad_dru to run the DRC with instead of the board\'s own')
+    ap.add_argument('--geo', action='store_true', help="tools/jlc_geo.py's report of the refilled board")
     a = ap.parse_args()
     src = os.path.abspath(a.board)
     name = os.path.splitext(os.path.basename(src))[0]
@@ -201,6 +206,8 @@ def main():
         cpl.sort(key=lambda row: natural(row['Designator']))
         for fn, rows, cols in ((name + '-bom.csv', bom, ['Comment', 'Designator', 'Footprint', 'JLCPCB Part #']),
                                (name + '-cpl.csv', cpl, ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])):
+            if not rows:
+                continue
             with open(os.path.join(a.out, fn), 'w', newline='', encoding='utf-8') as fh:
                 w = csv.DictWriter(fh, cols)
                 w.writeheader()
@@ -208,7 +215,7 @@ def main():
         bom_refs = sorted((r for row in bom for r in row['Designator'].split(',')), key=natural)
         assert bom_refs == [row['Designator'] for row in cpl]
 
-        drc = None
+        drc = geo = None
         if a.drc:
             out = os.path.join(a.out, name + '-drc')
             cmd = ['kicad-cli', 'pcb', 'drc', '--severity-all', '--units', 'mm']
@@ -226,6 +233,11 @@ def main():
                        unconnected=len(d.get('unconnected_items', [])),
                        parity=len(d.get('schematic_parity', [])) if '--schematic-parity' in cmd else None)
 
+        if a.geo:
+            run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jlc_geo.py'), filled,
+                 os.path.join(a.out, name + '-jlc-geo')])
+            geo = json.load(open(os.path.join(a.out, name + '-jlc-geo.json')))
+
         sides = sorted({row['Layer'] for row in cpl})
         report = dict(board=os.path.basename(src), copper_layers=copper, layers=layers, files=files,
                       parts=len(cpl), sides=sides, bom=bom, cpl=cpl, left_out=left_out, corrections=corrections,
@@ -236,7 +248,8 @@ def main():
 
     print('%s: %d copper layers, %d files in %s' % (name, n, len(files), os.path.basename(zpath)))
     print('BOM %d rows, CPL %d parts (%s)%s' % (len(bom), len(cpl), ', '.join(sides) or 'none',
-                                              ', two-sided assembly' if len(sides) == 2 else ''))
+                                              ', two-sided assembly' if len(sides) == 2 else
+                                              ': nothing to assemble, no BOM or CPL written' if not cpl else ''))
     for c in corrections:
         print('  %s %s %s: %s' % (c['ref'], c['footprint'], c['lcsc'],
                                  ', '.join('%s %s' % (k, c[k]) for k in (ROT_FIELD, POS_FIELD) if k in c)))
@@ -250,6 +263,9 @@ def main():
         print('DRC (%s): %s; unconnected %d%s' % (drc['rules'], ', '.join('%s %d' % kv for kv in drc['violations'].items()) or
                                                  'no violations', drc['unconnected'],
                                                  '' if drc['parity'] is None else '; parity %d' % drc['parity']))
+    if geo:
+        print('JLCPCB geometry: %d under the minimum, %d under the recommended value' % (len(geo['under']),
+                                                                                    len(geo['below_recommended'])))
 
 
 if __name__ == '__main__':
