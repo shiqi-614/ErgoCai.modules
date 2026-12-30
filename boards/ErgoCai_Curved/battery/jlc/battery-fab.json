@@ -1,0 +1,82 @@
+{
+ "board": "battery.kicad_pcb",
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers": [
+  "F.Cu",
+  "B.Cu",
+  "F.Paste",
+  "B.Paste",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "Edge.Cuts"
+ ],
+ "files": [
+  "battery-B_Cu.gbl",
+  "battery-B_Mask.gbs",
+  "battery-B_Paste.gbp",
+  "battery-B_Silkscreen.gbo",
+  "battery-Edge_Cuts.gm1",
+  "battery-F_Cu.gtl",
+  "battery-F_Mask.gts",
+  "battery-F_Paste.gtp",
+  "battery-F_Silkscreen.gto",
+  "battery-NPTH.drl",
+  "battery-PTH.drl",
+  "battery-job.gbrjob"
+ ],
+ "parts": 0,
+ "sides": [],
+ "bom": [],
+ "cpl": [],
+ "left_out": [
+  {
+   "ref": "BAT_JST_PH1",
+   "value": "BATT",
+   "footprint": "JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "BAT_SW1",
+   "value": "SK12D07VG5",
+   "footprint": "SW-TH_SK12D07VG5-1",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "mounts4",
+   "value": "MountingHole_2.2mm_M2_DIN965",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "mounts5",
+   "value": "MountingHole_2.2mm_M2_DIN965",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "pa_battery_l",
+   "value": "JST_PA_S04B-PASK-2_1x04_P2.00mm_Horizontal",
+   "footprint": "JST_PA_S04B-PASK-2_1x04_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "pa_battery_r",
+   "value": "JST_PA_S04B-PASK-2_1x04_P2.00mm_Horizontal",
+   "footprint": "JST_PA_S04B-PASK-2_1x04_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  }
+ ],
+ "corrections": [],
+ "zones": [],
+ "drc": {
+  "rules": "jlc_2layer.kicad_dru",
+  "violations": {},
+  "unconnected": 0,
+  "parity": null
+ }
+}

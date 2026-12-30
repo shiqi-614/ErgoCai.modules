@@ -1,0 +1,2 @@
+D1     C81598     Bottom rot 0    SMD pads by number 2: 0.085 mm, nearest 0.085 mm, past ours 0.185 mm; holes: none
+SW1    C41430893  Bottom rot 180  SMD pads by number 2: 0.794 mm, nearest 0.794 mm, past ours 0.081 mm; holes: 0.000 (EasyEDA 3.00, board 3.00), 0.000 (EasyEDA 3.00, board 3.00)

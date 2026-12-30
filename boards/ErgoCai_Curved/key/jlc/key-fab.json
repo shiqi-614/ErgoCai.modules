@@ -1,0 +1,96 @@
+{
+ "board": "key.kicad_pcb",
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers": [
+  "F.Cu",
+  "B.Cu",
+  "F.Paste",
+  "B.Paste",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "Edge.Cuts"
+ ],
+ "files": [
+  "key-B_Cu.gbl",
+  "key-B_Mask.gbs",
+  "key-B_Paste.gbp",
+  "key-B_Silkscreen.gbo",
+  "key-Edge_Cuts.gm1",
+  "key-F_Cu.gtl",
+  "key-F_Mask.gts",
+  "key-F_Paste.gtp",
+  "key-F_Silkscreen.gto",
+  "key-NPTH.drl",
+  "key-PTH.drl",
+  "key-job.gbrjob"
+ ],
+ "parts": 2,
+ "sides": [
+  "Bottom"
+ ],
+ "bom": [
+  {
+   "Comment": "D",
+   "Designator": "D1",
+   "Footprint": "D_SOD-123",
+   "JLCPCB Part #": "C81598"
+  },
+  {
+   "Comment": "SW_Push_45deg",
+   "Designator": "SW1",
+   "Footprint": "SW_MX_HS_CPG151101S11_1u",
+   "JLCPCB Part #": "C41430893"
+  }
+ ],
+ "cpl": [
+  {
+   "Designator": "D1",
+   "Mid X": "100.0000mm",
+   "Mid Y": "-107.3000mm",
+   "Layer": "Bottom",
+   "Rotation": "0"
+  },
+  {
+   "Designator": "SW1",
+   "Mid X": "99.3650mm",
+   "Mid Y": "-96.1900mm",
+   "Layer": "Bottom",
+   "Rotation": "180"
+  }
+ ],
+ "left_out": [
+  {
+   "ref": "IDC1",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  },
+  {
+   "ref": "IDC2",
+   "value": "IDC_AVX_9176-400",
+   "footprint": "IDC_AVX_9176-400",
+   "why": "excluded from the position files"
+  }
+ ],
+ "corrections": [
+  {
+   "ref": "SW1",
+   "footprint": "SW_MX_HS_CPG151101S11_1u",
+   "lcsc": "C41430893",
+   "FT Position Offset": "-0.635,-3.81",
+   "FT Layer Override": "bottom"
+  }
+ ],
+ "zones": [],
+ "drc": {
+  "rules": "jlc_2layer.kicad_dru",
+  "violations": {},
+  "unconnected": 0,
+  "parity": null
+ }
+}

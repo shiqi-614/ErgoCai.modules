@@ -1,0 +1,112 @@
+{
+ "board": "carrier_right.kicad_pcb",
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers": [
+  "F.Cu",
+  "B.Cu",
+  "F.Paste",
+  "B.Paste",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "Edge.Cuts"
+ ],
+ "files": [
+  "carrier_right-B_Cu.gbl",
+  "carrier_right-B_Mask.gbs",
+  "carrier_right-B_Paste.gbp",
+  "carrier_right-B_Silkscreen.gbo",
+  "carrier_right-Edge_Cuts.gm1",
+  "carrier_right-F_Cu.gtl",
+  "carrier_right-F_Mask.gts",
+  "carrier_right-F_Paste.gtp",
+  "carrier_right-F_Silkscreen.gto",
+  "carrier_right-NPTH.drl",
+  "carrier_right-PTH.drl",
+  "carrier_right-job.gbrjob"
+ ],
+ "parts": 0,
+ "sides": [],
+ "bom": [],
+ "cpl": [],
+ "left_out": [
+  {
+   "ref": "MCU_CARD1",
+   "value": "ErgoCai's nRF52840 card",
+   "footprint": "ErgoCai_nRF52840_Card_2x25",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "MCU_U1",
+   "value": "ErgoCai_Card_Header_2x25",
+   "footprint": "PinHeader_2x25_P1.27_ErgoCai_Card",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "mounts1",
+   "value": "MountingHole_2.2mm_M2_DIN965",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "mounts2",
+   "value": "MountingHole_2.2mm_M2_DIN965",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "mounts3",
+   "value": "MountingHole_2.2mm_M2_DIN965",
+   "footprint": "MountingHole_2.2mm_M2_DIN965",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "pa_cols",
+   "value": "JST_PA_S07B-PASK-2_1x07_P2.00mm_Horizontal",
+   "footprint": "JST_PA_S07B-PASK-2_1x07_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "pa_epaper",
+   "value": "JST_PA_S10B-PASK-2_1x10_P2.00mm_Horizontal",
+   "footprint": "JST_PA_S10B-PASK-2_1x10_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "pa_power",
+   "value": "JST_PA_S04B-PASK-2_1x04_P2.00mm_Horizontal",
+   "footprint": "JST_PA_S04B-PASK-2_1x04_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "pa_rows",
+   "value": "JST_PA_S06B-PASK-2_1x06_P2.00mm_Horizontal",
+   "footprint": "JST_PA_S06B-PASK-2_1x06_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "pa_stick",
+   "value": "JST_PA_S06B-PASK-2_1x06_P2.00mm_Horizontal",
+   "footprint": "JST_PA_S06B-PASK-2_1x06_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  },
+  {
+   "ref": "swd",
+   "value": "Connector_THT_1x6_2.54",
+   "footprint": "Connector_THT_1x6_2.54",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  }
+ ],
+ "corrections": [],
+ "zones": [],
+ "drc": {
+  "rules": "jlc_2layer.kicad_dru",
+  "violations": {},
+  "unconnected": 0,
+  "parity": null
+ }
+}

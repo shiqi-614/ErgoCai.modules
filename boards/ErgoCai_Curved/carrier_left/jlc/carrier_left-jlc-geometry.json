@@ -1,0 +1,1086 @@
+{
+ "board": "carrier_left.kicad_pcb",
+ "copper_layers": 2,
+ "size_mm": [
+  99.58,
+  33.47
+ ],
+ "jlc": {
+  "track": 0.1,
+  "space": 0.1,
+  "pad_track": 0.1,
+  "smd_pad_pad": 0.15,
+  "via_hole": 0.15,
+  "via_dia": 0.25,
+  "via_ring": 0.05,
+  "via_ring_rec": 0.075,
+  "via_hole_pref": 0.2,
+  "pth_ring": 0.18,
+  "pth_ring_rec": 0.25,
+  "drill_min": 0.15,
+  "npth_min": 0.5,
+  "plated_slot": 0.5,
+  "npth_slot": 1.0,
+  "via_h2h": 0.2,
+  "pad_h2h": 0.45,
+  "via_hole_track": 0.2,
+  "pth_track": 0.28,
+  "pth_track_rec": 0.35,
+  "npth_track": 0.2,
+  "inner_via_cu": 0.2,
+  "inner_pth_cu": 0.3,
+  "edge": 0.2,
+  "mask_bridge": 0.1,
+  "smd_pad": 0.25,
+  "silk_line": 0.15,
+  "silk_text": 1.0
+ },
+ "vias": {
+  "0.305/0.610": 81
+ },
+ "measured": {
+  "track width F.Cu": {
+   "min": 0.25,
+   "at": "SWC (-114.00, 89.40)",
+   "n": 197
+  },
+  "track width B.Cu": {
+   "min": 0.25,
+   "at": "RESET (-121.80, 91.20)",
+   "n": 164
+  },
+  "via hole": {
+   "min": 0.305,
+   "at": "0.305/0.610 x81",
+   "n": 1
+  },
+  "via diameter": {
+   "min": 0.61,
+   "at": "0.305/0.610 x81",
+   "n": 1
+  },
+  "via ring": {
+   "min": 0.1525,
+   "at": "0.305/0.610 x81",
+   "n": 1
+  },
+  "PTH hole": {
+   "min": 0.7,
+   "at": "MCU_U1.1",
+   "n": 83
+  },
+  "PTH ring": {
+   "min": 0.185,
+   "at": "MCU_U1.1 F.Cu",
+   "n": 166
+  },
+  "NPTH hole": {
+   "min": 1.15,
+   "at": "pa_rows_left.",
+   "n": 11
+  },
+  "via hole to via hole": {
+   "min": 0.6005,
+   "at": "via col0 (-137.50, 98.60) / via col5 (-137.40, 97.70)",
+   "n": 383
+  },
+  "pad hole to any hole": {
+   "min": 0.4963,
+   "at": "via row5 (-130.10, 97.00) / pa_cols_left.",
+   "n": 1461
+  },
+  "mask dam between pads of different nets, top": {
+   "min": 0.2046,
+   "at": "MCU_U1.1 / MCU_U1.3",
+   "n": 120
+  },
+  "mask dam between pads of different nets, bottom": {
+   "min": 0.2046,
+   "at": "MCU_U1.1 / MCU_U1.3",
+   "n": 120
+  },
+  "silk line width": {
+   "min": 0.15,
+   "at": "MCU_U1 F.Silkscreen",
+   "n": 18
+  },
+  "silk text height": {
+   "min": 1.0,
+   "at": "pa_rows_left \"pa_rows_left\"",
+   "n": 4
+  },
+  "silk text stroke": {
+   "min": 0.15,
+   "at": "pa_rows_left \"pa_rows_left\"",
+   "n": 4
+  },
+  "copper spacing outer Track-Via": {
+   "min": 0.2408,
+   "at": "Via [row5] on F.Cu - B.Cu / Track [row0] on F.Cu, length 4.6000 mm",
+   "n": 140
+  },
+  "copper spacing outer PTH pad-Track": {
+   "min": 0.2305,
+   "at": "Track [GND] on F.Cu, length 1.6000 mm / PTH pad 4 [RESET] of swd_left",
+   "n": 55
+  },
+  "copper spacing outer Track-Track": {
+   "min": 0.2407,
+   "at": "Track [OUT] on F.Cu, length 2.6870 mm / Track [row2] on F.Cu, length 1.5556 mm",
+   "n": 59
+  },
+  "copper spacing outer Via-Via": {
+   "min": 0.2955,
+   "at": "Via [SCR_BUSY] on F.Cu - B.Cu / Via [SCR_CS] on F.Cu - B.Cu",
+   "n": 2
+  },
+  "copper spacing inner PTH pad-PTH pad": {
+   "min": 0.2,
+   "at": "PTH pad 1 [GND] of MCU_U1 / PTH pad 2 [VBAT] of MCU_U1",
+   "n": 72
+  },
+  "via hole to copper outer": {
+   "min": 0.3933,
+   "at": "Track [row0] on F.Cu, length 4.6000 mm / Via [row5] on F.Cu - B.Cu",
+   "n": 142
+  },
+  "PTH hole to copper outer": {
+   "min": 0.4191,
+   "at": "Track [col4] on B.Cu, length 2.8284 mm / PTH pad 44 [MCU_P0_06] of MCU_U1",
+   "n": 36
+  },
+  "NPTH hole to copper outer": {
+   "min": 0.3391,
+   "at": "Track [col5] on B.Cu, length 5.3740 mm / NPTH pad of pa_rows_left",
+   "n": 22
+  }
+ },
+ "under": [],
+ "below_recommended": [
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.3 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.3 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.4 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.4 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.5 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.5 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.6 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.6 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.7 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.7 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.8 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.8 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.9 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.9 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.10 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.10 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.11 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.11 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.12 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.12 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.13 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.13 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.14 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.14 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.15 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.15 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.16 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.16 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.17 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.17 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.18 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.18 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.19 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.19 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.20 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.20 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.21 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.21 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.22 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.22 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.23 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.23 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.24 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.24 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.25 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.25 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.26 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.26 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.27 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.27 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.28 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.28 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.29 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.29 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.30 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.30 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.31 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.31 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.32 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.32 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.33 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.33 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.34 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.34 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.35 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.35 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.36 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.36 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.37 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.37 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.38 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.38 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.39 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.39 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.40 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.40 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.41 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.41 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.42 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.42 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.43 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.43 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.44 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.44 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.45 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.45 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.46 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.46 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.47 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.47 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.48 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.48 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.49 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.49 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.50 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.185,
+   "recommended": 0.25,
+   "where": "MCU_U1.50 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.3 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.3 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.4 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.4 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.5 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.5 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.6 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_rows_left.6 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.3 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.3 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.4 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.4 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.5 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.5 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.6 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.6 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.7 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.7 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.8 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.8 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.9 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.9 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.10 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_epaper_left.10 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_power_left.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_power_left.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_power_left.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_power_left.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_power_left.3 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_power_left.3 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_power_left.4 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_power_left.4 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.1 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.1 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.2 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.2 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.3 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.3 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.4 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.4 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.5 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.5 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.6 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.6 on B.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.7 on F.Cu"
+  },
+  {
+   "item": "PTH ring",
+   "value": 0.225,
+   "recommended": 0.25,
+   "where": "pa_cols_left.7 on B.Cu"
+  }
+ ],
+ "mask_dams_missing": []
+}

@@ -1,0 +1,64 @@
+{
+ "board": "pogo_seat.kicad_pcb",
+ "copper_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "layers": [
+  "F.Cu",
+  "B.Cu",
+  "F.Paste",
+  "B.Paste",
+  "F.Silkscreen",
+  "B.Silkscreen",
+  "F.Mask",
+  "B.Mask",
+  "Edge.Cuts"
+ ],
+ "files": [
+  "pogo_seat-B_Cu.gbl",
+  "pogo_seat-B_Mask.gbs",
+  "pogo_seat-B_Paste.gbp",
+  "pogo_seat-B_Silkscreen.gbo",
+  "pogo_seat-Edge_Cuts.gm1",
+  "pogo_seat-F_Cu.gtl",
+  "pogo_seat-F_Mask.gts",
+  "pogo_seat-F_Paste.gtp",
+  "pogo_seat-F_Silkscreen.gto",
+  "pogo_seat-NPTH.drl",
+  "pogo_seat-PTH.drl",
+  "pogo_seat-job.gbrjob"
+ ],
+ "parts": 0,
+ "sides": [],
+ "bom": [],
+ "cpl": [],
+ "left_out": [
+  {
+   "ref": "JOYSTICK_H1",
+   "value": "MountingHole",
+   "footprint": "Pogo_ModuleMount_1x6_P2.54mm",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "JOYSTICK_P1",
+   "value": "Pogo_Target_1x6",
+   "footprint": "Pogo_Target_1x6_P2.54mm",
+   "why": "excluded from the BOM"
+  },
+  {
+   "ref": "stick_pa",
+   "value": "JST_PA_S06B-PASK-2_1x06_P2.00mm_Horizontal",
+   "footprint": "JST_PA_S06B-PASK-2_1x06_P2.00mm_Horizontal",
+   "why": "through-hole (hand soldered; --tht adds it)"
+  }
+ ],
+ "corrections": [],
+ "zones": [],
+ "drc": {
+  "rules": "jlc_2layer.kicad_dru",
+  "violations": {},
+  "unconnected": 0,
+  "parity": null
+ }
+}

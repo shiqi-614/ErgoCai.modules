@@ -1,0 +1,21 @@
+{
+ "routed_mm": {
+  "ortho": 897.0,
+  "diag": 541.6,
+  "other": 0.0
+ },
+ "routed_pct": {
+  "ortho": 62.4,
+  "diag": 37.6,
+  "other": 0.0
+ },
+ "pre_existing_mm": {
+  "ortho": 0.0,
+  "diag": 0.0,
+  "other": 0.0
+ },
+ "other_tracks": 0,
+ "other_on_nets_without_rotated_pad": 0,
+ "rotated_footprints": [],
+ "others": []
+}
