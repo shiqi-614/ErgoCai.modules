@@ -3,7 +3,8 @@
 # pcb-capabilities as read on 2026-12-23; 1 oz copper, green mask): track widths, copper spacing (KiCad's DRC with
 # probe rules, so the zones count), hole to copper, copper to the board's edge, vias, plated and non-plated holes and
 # slots, rings, hole to hole, SMD pad sizes, solder mask dams between pads, and the silkscreen (line widths, text
-# heights and strokes, and its gap to the pads' mask openings).
+# heights and strokes, and its gap to the pads' mask openings), and whether the board needs ENIG (round SMD pads of
+# 0.20-0.25 mm, which JLCPCB counts as BGA pads).
 # Writes <out>.txt (the report: each smallest value against JLCPCB's minimum, what is under it, and what meets the
 # minimum but not what JLCPCB recommends) and <out>.json (the same as data); the same board gives the same files.
 # Exits 0 either way.
@@ -34,6 +35,7 @@ def jlc(multi):
         plated_slot=0.35 if multi else 0.50, npth_slot=1.0, via_h2h=0.20, pad_h2h=0.45,
         via_hole_track=0.20, pth_track=0.28, pth_track_rec=0.35, npth_track=0.20, inner_via_cu=0.20, inner_pth_cu=0.30,
         edge=0.20, mask_bridge=0.10, smd_pad=0.25, silk_line=0.15, silk_text=1.0, silk_stroke=0.15, silk_pad=0.15,
+        silk_ratio=6, bga_enig=(0.20, 0.25),
     )
 
 
@@ -90,7 +92,7 @@ def measure(board_path):
     b = pcbnew.LoadBoard(board_path)
     n_cu = b.GetCopperLayerCount()
     J = jlc(n_cu > 2)
-    res, under, below_rec = {}, [], []
+    res, under, below_rec, bga = {}, [], [], {}
 
     def note(key, val, what):
         if key not in res or val < res[key]['min']:
@@ -122,6 +124,8 @@ def measure(board_path):
                 under.append((item, v, lim, '%.3f/%.3f mm via x%d' % (h, d, k)))
         if J['via_ring'] - 1e-6 <= (d - h) / 2 < J['via_ring_rec'] - 1e-6:
             below_rec.append(('via ring', (d - h) / 2, J['via_ring_rec'], '%.3f/%.3f mm via x%d' % (h, d, k)))
+        if J['via_hole'] - 1e-6 <= h < J['via_hole_pref'] - 1e-6:
+            below_rec.append(('via hole', h, J['via_hole_pref'], '%.3f/%.3f mm via x%d' % (h, d, k)))
 
     # pads
     for fp in b.GetFootprints():
@@ -166,6 +170,10 @@ def measure(board_path):
                         note('SMD pad, smaller side', min(sx, sy), nm)
                         if min(sx, sy) < J['smd_pad'] - 1e-6:
                             under.append(('SMD pad size', min(sx, sy), J['smd_pad'], nm))
+                        lo, hi = J['bga_enig']
+                        if p.GetShape(L) == pcbnew.PAD_SHAPE_CIRCLE and lo - 1e-6 <= sx <= hi + 1e-6:
+                            key = (fp.GetReference(), round(sx, 3))
+                            bga[key] = bga.get(key, 0) + 1
 
     # hole to hole, edge to edge
     for i in range(len(holes)):
@@ -232,6 +240,9 @@ def measure(board_path):
                 note(key, v, what)
                 if v < lim - 1e-6:
                     under.append((key, v, lim, what))
+            h_, t_ = mm(it.GetTextHeight()), mm(it.GetTextThickness())
+            if J['silk_stroke'] - 1e-6 <= t_ < h_ / J['silk_ratio'] - 1e-6:
+                below_rec.append(('silk text stroke, 1:%d of its height' % J['silk_ratio'], t_, round(h_ / J['silk_ratio'], 4), what))
         elif it.Type() == pcbnew.PCB_SHAPE_T:
             if it.GetWidth() == 0 and it.IsSolidFill():
                 continue
@@ -353,7 +364,9 @@ def measure(board_path):
                 vias={'%.3f/%.3f' % k: n for k, n in sorted(vias.items())}, measured=res,
                 under=[dict(item=i, value=round(v, 4), limit=l, where=w) for i, v, l, w in under],
                 below_recommended=[dict(item=i, value=round(v, 4), recommended=l, where=w) for i, v, l, w in below_rec],
-                mask_dams_missing=mask_pairs, drc_rules=drc_rules)
+                mask_dams_missing=mask_pairs, drc_rules=drc_rules,
+                needs=[dict(what='ENIG', why='%s: %d round SMD pads of %.3f mm' % (r, n, d), rule='JLCPCB: BGA pads of '
+                            '%.2f-%.2f mm need ENIG' % J['bga_enig']) for (r, d), n in sorted(bga.items())])
 
 
 def text(out):
@@ -367,6 +380,8 @@ def text(out):
         if h < J['via_hole_pref'] - 1e-6 or (h <= 0.25 + 1e-6 and dd < 0.45 - 1e-6):
             L.append('  %s: order with JLCPCB\'s via option for it, at extra cost (a 0.15 hole, or a 0.2/0.25 hole '
                      'with a diameter under 0.45).' % k)
+    for n in out['needs']:
+        L.append('Surface finish: %s, for %s (%s).' % (n['what'], n['why'], n['rule']))
     L += ['', 'Smallest measured (item: value | where | JLCPCB\'s minimum):']
     lim_of = {
         'track width': J['track'], 'via hole': J['via_hole'], 'via diameter': J['via_dia'], 'via ring': J['via_ring'],
@@ -404,7 +419,7 @@ def text(out):
             groups.setdefault((u['item'], round(u['value'], 3), u['recommended']), []).append(u['where'])
         L += ['', 'At or over the minimum, under what JLCPCB recommends:']
         for (i, v, r), ws in sorted(groups.items()):
-            L.append('  %s: %.3f (recommended >= %.2f) | %d: %s' % (i, v, r, len(ws), ', '.join(ws[:6]) + (' ...' if len(ws) > 6 else '')))
+            L.append('  %s: %.3f (recommended >= %.3f) | %d: %s' % (i, v, r, len(ws), ', '.join(ws[:6]) + (' ...' if len(ws) > 6 else '')))
     if out['mask_dams_missing']:
         L += ['', 'Pads of different nets whose mask openings are nearer than %.2f (JLCPCB opens them as one): %d'
               % (J['mask_bridge'], len(out['mask_dams_missing']))]

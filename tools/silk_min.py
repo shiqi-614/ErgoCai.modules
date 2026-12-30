@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # Brings a board's silkscreen up to a fab's minimums, the defaults JLCPCB's (jlcpcb.com/capabilities/pcb-capabilities,
-# "Legend": line width 0.15 mm, text height 1.0 mm, pad to silkscreen 0.15 mm), on the board's own items and on its
-# footprints', both silk layers:
+# "Legend": line width 0.15 mm, text height 1.0 mm, a text's stroke 1:6 of its height, pad to silkscreen 0.15 mm), on
+# the board's own items and on its footprints', both silk layers:
 # - a stroked shape (line, arc, circle, rectangle, polygon outline) thinner than --line gets --line; a filled shape
 #   with no stroke stays as it is;
-# - a visible text lower than --text gets that height, its stroke at least --stroke; its width (each character's) stays,
-#   so the text is no longer than it was and nothing new comes into its way along it;
+# - a visible text lower than --text gets that height, and its stroke at least --stroke and 1/--ratio of its height (up
+#   to the next 0.01 mm); its width (each character's) stays, so the text is no longer than it was and nothing new
+#   comes into its way along it;
 # - a line that comes nearer than --pad-gap to a pad's solder-mask opening on its side (as the Gerbers open it) is cut
 #   back to that gap, in two where the pad is beside its middle, or goes if nothing is left; a circle round a pad (its
 #   centre in the pad's opening) grows until it clears the pad by the gap (its radius to 0.01 mm).
@@ -13,7 +14,7 @@
 # board. The new pieces' UUIDs are seeded from the input file, so the same board in gives the same board out.
 # Run it where KiCad 9's Python is, e.g. the kicad/kicad:9.0.2 image.
 # usage: python3 tools/silk_min.py <in.kicad_pcb> <out.kicad_pcb> [--line 0.15] [--text 1.0] [--stroke 0.15]
-#                                  [--pad-gap 0.15]
+#                                  [--ratio 6] [--pad-gap 0.15]
 import argparse
 import sys
 import zlib
@@ -140,6 +141,7 @@ def main():
     ap.add_argument('--line', type=float, default=0.15, help='mm, the thinnest silk line')
     ap.add_argument('--text', type=float, default=1.0, help='mm, the lowest silk text')
     ap.add_argument('--stroke', type=float, default=0.15, help="mm, the thinnest text stroke")
+    ap.add_argument('--ratio', type=float, default=6, help="a text's height over its stroke, at most (0: any)")
     ap.add_argument('--pad-gap', type=float, default=0.15, help='mm, silk to a solder-mask opening')
     a = ap.parse_args()
     pcbnew.KIID.SeedGenerator(zlib.crc32(open(a.src, 'rb').read()))
@@ -156,9 +158,10 @@ def main():
             if not it.IsVisible() or not it.GetText():
                 continue
             h, w, t = it.GetTextHeight(), it.GetTextWidth(), it.GetTextThickness()
-            if h < TEXT or t < STROKE:
+            need = max(STROKE, -(-int(max(h, TEXT) / a.ratio) // 10000) * 10000 if a.ratio else 0)
+            if h < TEXT or t < need:
                 it.SetTextSize(pcbnew.VECTOR2I(w, max(h, TEXT)))
-                it.SetTextThickness(max(t, STROKE))
+                it.SetTextThickness(max(t, need))
                 scaled.append('%s "%s" %.2f/%.2f -> %.2f/%.2f (width %.2f)' % (owner, it.GetText(), mm(h), mm(t),
                               mm(it.GetTextHeight()), mm(it.GetTextThickness()), mm(w)))
         elif it.Type() == pcbnew.PCB_SHAPE_T:
@@ -205,7 +208,7 @@ def main():
         print('pad gap', s)
     for s in left:
         print('LEFT', s)
-    print('%d lines widened, %d texts made higher, %d cut or grown for the pad gap, %d left to move by hand'
+    print('%d lines widened, %d texts made higher or bolder, %d cut or grown for the pad gap, %d left to move by hand'
           % (sum(widened.values()), len(scaled), len(fixed), len(left)))
 
 
