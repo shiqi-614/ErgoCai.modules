@@ -85,7 +85,7 @@
 		(uuid "89b2adaa-5717-48bb-ab5f-6d3f8df9537b")
 		(at 0 0 -90)
 		(property "Reference" "RESRT_SW1"
-			(at 0 5.85 90)
+			(at 0 3.7 90)
 			(layer "B.SilkS")
 			(uuid "6074e821-e1e7-4f51-a2f0-b232543bf05e")
 			(effects
