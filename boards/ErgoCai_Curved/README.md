@@ -9,8 +9,8 @@ cut into its boards.
 |---|---|---|---|---|---|
 | `key/` | a key's board: its switch, diode and two IDC contacts | 70 (34 right, 36 left) | 17.7 × 17.0 | 2 | JLCPCB, bottom side: D1, SW1 |
 | `key_panel/` | 16 key boards, 4 × 4, joined by mouse bites | 5 panels (80 boards) | 76.8 × 74.0 | 32 | JLCPCB, economic, bottom side: D1_A-D1_P, SW1_A-SW1_P |
-| `carrier_right/` | the right half's carrier: the card's 2×25 header, the PA sockets to the matrix, screen and stick, SWD; past its outer end, on a 4.42 × 10 bridge, its battery end: the cell's JST PH socket and the power switch | 1 | 132.2 × 40.17 | 78 | by hand |
-| `carrier_left/` | the left half's carrier, the same battery end | 1 | 132.2 × 40.17 | 75 | by hand |
+| `carrier_right/` | the right half's carrier: the card's 2×20 header, the PA sockets to the matrix, screen and stick, SWD; past its outer end, on a 4.42 × 10 bridge, its battery end: the cell's JST PH socket and the power switch | 1 | 132.2 × 40.17 | 68 | by hand |
+| `carrier_left/` | the left half's carrier, the same battery end | 1 | 132.2 × 40.17 | 81 | by hand |
 | `pogo_seat/` | the stick's seat: its PA socket and the pogo pins' pads | 1 | 30.2 × 27.2 | 0 | by hand |
 
 The key board's edge is a 17 × 17 square with a 3.5 mm stretch on its left 0.7 mm further out, round the hot-swap
@@ -53,8 +53,8 @@ has as a pad's. JLCPCB asks 0.2-0.3 mm between mouse bites (below), and the pane
 2 layers, 1.6 mm, 1 oz. The pogo seat ENIG: `JOYSTICK_P1`'s pads are the pogo pins' gold contacts (its
 footprint's description). The key panel, with economic assembly: surface finish and mask colour as economic assembly
 offers them at 2 layers and 1.6 mm (JLCPCB's order page, 2026-12-30): HASL, with lead or lead-free, in green, black,
-blue or purple; HASL with lead in red or white. The others any finish. The rings: 0.185 on the carriers' 2×25
-header (1.27 mm pitch), 0.225 on the PA and PH sockets, 0.25 on the switch pins; JLCPCB's 2-layer minimum is 0.18,
+blue or purple; HASL with lead in red or white. The others any finish. The rings: 0.25 on the carriers' 2×20
+header (2.00 mm pitch), 0.225 on the PA and PH sockets, 0.25 on the switch pins; JLCPCB's 2-layer minimum is 0.18,
 0.25 recommended.
 
 The key board's assembly, bottom side, economic:
@@ -102,8 +102,8 @@ By hand (not in a BOM):
 
 | board | parts |
 |---|---|
-| carrier_right | the card's 2×25 1.27 mm header (MCU_U1, C2881807); JST PA side-entry sockets S07B-PASK-2 (columns), S06B-PASK-2 (rows), S10B-PASK-2 (screen), S06B-PASK-2 (stick); SWD, 6 holes 2.54; on the battery end JST PH side-entry S2B-PH-K (the cell) and the slide switch SK12D07VG5 (C431548) |
-| carrier_left | the 2×25 header; S07B, S06B, S10B; SWD; S2B-PH-K, SK12D07VG5 |
+| carrier_right | the card's 2×20 2.00 mm header (MCU_U1, C27985179); JST PA side-entry sockets S07B-PASK-2 (columns), S06B-PASK-2 (rows), S10B-PASK-2 (screen), S06B-PASK-2 (stick); SWD, 6 holes 2.54; on the battery end JST PH side-entry S2B-PH-K (the cell) and the slide switch SK12D07VG5 (C431548) |
+| carrier_left | the 2×20 header; S07B, S06B, S10B; SWD; S2B-PH-K, SK12D07VG5 |
 | pogo_seat | S06B-PASK-2; `JOYSTICK_P1` is six bare pads for the stick's pogo pins |
 | key (× 70) | two IDC contacts C597805 |
 
@@ -128,3 +128,12 @@ The carriers were then made again when each half's battery board became part of 
 the cell's socket, the switch and the five M2 holes where they were, and no PA sockets and no lead between the two.
 Generated, cut and routed anew, from the router's plan for each half, their tracks and files are new; the battery,
 switch and ground nets in 0.4 mm tracks. The other boards are as they were.
+
+The carriers were made again when the card went to its 2×20 2.00 mm header: the halves generated with
+`mcu/ErgoCai_card_2x20` (the header's pads 1.35 mm with 0.85 holes), the M2 hole beside the header and the row of PA
+sockets in front of it moved for the header's larger room, cut, and both carriers routed anew from a plan per half;
+their tracks and files are new. The stick's two analog lines are on the header's two AIN pins that are not
+low-frequency ones (P0.04, P0.05): a trackball on the pogo seat takes its SPI from the same two pogo pins. The left
+half's header pads are 0.019 mm off the router's 0.1 mm grid (the header at x -142.119): its plan moves the grid
+0.08 mm along x, so that the grid's cells are on the pads' centres and a 0.25 mm track passes between two pads. The
+other boards, cut from the new halves, are the ones cut from the old: the same footprints, pads, nets and edges.

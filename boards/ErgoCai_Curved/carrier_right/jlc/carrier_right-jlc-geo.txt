@@ -1,39 +1,35 @@
 carrier_right.kicad_pcb: 2 copper layers, 132.60 x 40.57 mm, against JLCPCB's PCB capabilities (jlcpcb.com/capabilities/pcb-capabilities, read on 2026-12-23; 1 oz copper, green mask).
 
-Vias (hole/diameter, mm x count): 0.305/0.610 x78
+Vias (hole/diameter, mm x count): 0.305/0.610 x68
 
 Smallest measured (item: value | where | JLCPCB's minimum):
-  NPTH hole: 1.150 | pa_stick. | >= 0.50
-  NPTH hole to copper outer: 0.331 | NPTH pad of pa_stick / Track [row4] on F.Cu, length 1.1000 mm | >= 0.20
-  PTH hole: 0.700 | MCU_U1.1 | >= 0.15
-  PTH hole to copper outer: 0.427 | PTH pad 2 [VBAT] of MCU_U1 / Track [GPIO_JT_B1] on B.Cu, length 3.2527 mm | >= 0.28
-  PTH ring: 0.185 | MCU_U1.1 F.Cu | >= 0.18
-  copper spacing inner PTH pad-PTH pad: 0.200 | PTH pad 1 [GND] of MCU_U1 / PTH pad 2 [VBAT] of MCU_U1 | >= 0.10
-  copper spacing outer PTH pad-Track: 0.242 | PTH pad 2 [VBAT] of MCU_U1 / Track [GPIO_JT_B1] on B.Cu, length 3.2527 mm | >= 0.10
-  copper spacing outer PTH pad-Via: 0.240 | PTH pad 4 [row2] of pa_rows / Via [row5] on F.Cu - B.Cu | >= 0.10
-  copper spacing outer Track-Track: 0.241 | Track [GND] on F.Cu, length 1.9799 mm / Track [SCR_DC] on F.Cu, length 0.8485 mm | >= 0.10
-  copper spacing outer Track-Via: 0.241 | Track [row2] on B.Cu, length 0.1000 mm / Via [row3] on F.Cu - B.Cu | >= 0.10
-  copper spacing outer Via-Via: 0.238 | Via [SCR_CS] on F.Cu - B.Cu / Via [SCR_DC] on F.Cu - B.Cu | >= 0.10
-  mask dam between pads of different nets, bottom: 0.205 | MCU_U1.1 / MCU_U1.3 | >= 0.10
-  mask dam between pads of different nets, top: 0.205 | MCU_U1.1 / MCU_U1.3 | >= 0.10
-  pad hole to any hole: 0.490 | via GND (-68.30, 99.00) / pa_cols. | >= 0.45
+  NPTH hole: 1.150 | pa_epaper. | >= 0.50
+  NPTH hole to copper outer: 0.338 | NPTH pad of pa_stick / Via [GPIO_JT_CS] on F.Cu - B.Cu | >= 0.20
+  PTH hole: 0.750 | BAT_JST_PH1.1 | >= 0.15
+  PTH hole to copper outer: 0.424 | PTH pad 1 [GPIO_JT_VCC] of pa_stick / Via [row2] on F.Cu - B.Cu | >= 0.28
+  PTH ring: 0.225 | pa_cols.7 B.Cu | >= 0.18
+  copper spacing outer PTH pad-Track: 0.233 | PTH pad 9 [SCR_LED] of pa_epaper / Track [SCR_CLK] on F.Cu, length 3.2527 mm | >= 0.10
+  copper spacing outer PTH pad-Via: 0.272 | PTH pad 1 [GPIO_JT_VCC] of pa_stick / Via [row2] on F.Cu - B.Cu | >= 0.10
+  copper spacing outer Track-Track: 0.241 | Track [GND] on F.Cu, length 0.3000 mm / Track [SCR_CLK] on F.Cu, length 3.2527 mm | >= 0.10
+  copper spacing outer Track-Via: 0.241 | Track [GPIO_JT_B1] on F.Cu, length 0.1414 mm / Via [row4] on F.Cu - B.Cu | >= 0.10
+  copper spacing outer Via-Via: 0.244 | Via [GND] on F.Cu - B.Cu / Via [SCR_CLK] on F.Cu - B.Cu | >= 0.10
+  pad hole to any hole: 0.490 | via GPIO_JT_CS (-20.50, 99.40) / pa_stick. | >= 0.45
   plated slot width: 1.000 | BAT_SW1.4 | >= 0.50
-  silk line width: 0.150 | pa_stick segment F.Silkscreen | >= 0.15
-  silk text height: 1.000 | pa_stick "pa_stick" F.Silkscreen | >= 1.00
-  silk text stroke: 0.170 | pa_stick "pa_stick" F.Silkscreen | >= 0.15
+  silk line width: 0.150 | BAT_JST_PH1 segment F.Silkscreen | >= 0.15
+  silk text height: 1.000 | pa_epaper "pa_epaper" F.Silkscreen | >= 1.00
+  silk text stroke: 0.170 | pa_epaper "pa_epaper" F.Silkscreen | >= 0.15
   silk to a pad: 0.172 | pa_cols segment F.Silkscreen / pa_cols. | >= 0.15
-  track width B.Cu: 0.250 | ADC_JT1 (-40.60, 85.60) | >= 0.10
-  track width F.Cu: 0.250 | ADC_JT1 (-24.20, 91.70) | >= 0.10
-  via diameter: 0.610 | 0.305/0.610 x78 | >= 0.25
-  via hole: 0.305 | 0.305/0.610 x78 | >= 0.15
-  via hole to copper outer: 0.391 | Via [SCR_CS] on F.Cu - B.Cu / Via [SCR_DC] on F.Cu - B.Cu | >= 0.20
-  via hole to via hole: 0.543 | via SCR_CS (-33.90, 87.50) / via SCR_DC (-33.30, 86.90) | >= 0.20
-  via ring: 0.152 | 0.305/0.610 x78 | >= 0.05
+  track width B.Cu: 0.250 | ADC_JT1 (-33.70, 91.60) | >= 0.10
+  track width F.Cu: 0.250 | ADC_JT1 (-31.30, 91.60) | >= 0.10
+  via diameter: 0.610 | 0.305/0.610 x68 | >= 0.25
+  via hole: 0.305 | 0.305/0.610 x68 | >= 0.15
+  via hole to copper outer: 0.393 | Track [GPIO_JT_B1] on F.Cu, length 0.1414 mm / Via [row4] on F.Cu - B.Cu | >= 0.20
+  via hole to via hole: 0.549 | via GND (-68.90, 100.50) / via SCR_CLK (-69.70, 100.80) | >= 0.20
+  via ring: 0.152 | 0.305/0.610 x68 | >= 0.05
 
 Copper spacing, hole to copper and copper to the board's edge above are the smallest that KiCad's DRC met with probe rules (under 0.3, 0.5 and 0.5 mm; what is not listed is wider). Its DRC names one neighbour per track, so the true smallest can be a little smaller and two runs can name different ones. Whether any is under JLCPCB's minimum is a second DRC, with those minimums as its rules (in the .json, drc_rules), which reports every track that breaks one; the plated holes against what JLCPCB recommends, a third.
 
 Under JLCPCB's minimum: none.
 
 At or over the minimum, under what JLCPCB recommends:
-  PTH ring: 0.185 (recommended >= 0.250) | 100: MCU_U1.1 on F.Cu, MCU_U1.1 on B.Cu, MCU_U1.2 on F.Cu, MCU_U1.2 on B.Cu, MCU_U1.3 on F.Cu, MCU_U1.3 on B.Cu ...
-  PTH ring: 0.225 (recommended >= 0.250) | 62: pa_stick.1 on F.Cu, pa_stick.1 on B.Cu, pa_stick.2 on F.Cu, pa_stick.2 on B.Cu, pa_stick.3 on F.Cu, pa_stick.3 on B.Cu ...
+  PTH ring: 0.225 (recommended >= 0.250) | 62: BAT_JST_PH1.1 on F.Cu, BAT_JST_PH1.1 on B.Cu, BAT_JST_PH1.2 on F.Cu, BAT_JST_PH1.2 on B.Cu, pa_epaper.1 on F.Cu, pa_epaper.1 on B.Cu ...

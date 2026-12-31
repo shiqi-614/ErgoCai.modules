@@ -49,13 +49,13 @@
   {
    "ref": "MCU_CARD1",
    "value": "ErgoCai's nRF52840 card",
-   "footprint": "ErgoCai_nRF52840_Card_2x25",
+   "footprint": "ErgoCai_nRF52840_Card_2x20",
    "why": "excluded from the BOM"
   },
   {
    "ref": "MCU_U1",
-   "value": "ErgoCai_Card_Header_2x25",
-   "footprint": "PinHeader_2x25_P1.27_ErgoCai_Card",
+   "value": "ErgoCai_Card_Header_2x20",
+   "footprint": "PinHeader_2x20_P2.00_ErgoCai_Card",
    "why": "through-hole (hand soldered; --tht adds it)"
   },
   {
