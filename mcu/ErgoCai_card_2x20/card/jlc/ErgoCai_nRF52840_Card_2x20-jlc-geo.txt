@@ -1,0 +1,55 @@
+ErgoCai_nRF52840_Card_2x20.kicad_pcb: 4 copper layers, 17.05 x 50.05 mm, against JLCPCB's PCB capabilities (jlcpcb.com/capabilities/pcb-capabilities, read on 2026-12-23; 1 oz copper, green mask).
+
+Vias (hole/diameter, mm x count): 0.150/0.350 x87, 0.200/0.450 x38
+  0.150/0.350: order with JLCPCB's via option for it, at extra cost (a 0.15 hole, or a 0.2/0.25 hole with a diameter under 0.45).
+Surface finish: no ENIG for the BGA pads: 73, the smallest 0.275 mm (U1.A8), where JLCPCB asks for ENIG for BGA pads of 0.20-0.25 mm.
+
+Smallest measured (item: value | where | JLCPCB's minimum):
+  BGA pad to copper of another net: 0.113 | U1.AD2 [VBUS] / Track [DECUSB] on F.Cu | >= 0.10
+  BGA pad, smaller side: 0.275 | U1.A8 | >= 0.20
+  NPTH hole: 0.650 | J1. | >= 0.50
+  NPTH hole to copper outer: 0.472 | NPTH pad of J1 / Track [VBUS] on F.Cu, length 0.6364 mm | >= 0.20
+  PTH hole: 0.600 | J1.S1 | >= 0.15
+  PTH hole to copper inner: 0.373 | PTH pad 12 [SWDIO] of J3 / Track [IO11] on In2.Cu, length 1.0607 mm | >= 0.30
+  PTH hole to copper outer: 0.373 | PTH pad 32 [IO38] of J3 / Track [IO39] on F.Cu, length 1.1314 mm | >= 0.28
+  PTH ring: 0.200 | J1.S1 F.Cu | >= 0.15
+  SMD pad, smaller side: 0.250 | D2.1 | >= 0.25
+  copper spacing inner PTH pad-Track: 0.123 | PTH pad 12 [SWDIO] of J3 / Track [IO11] on In2.Cu, length 1.0607 mm | >= 0.09
+  copper spacing inner Track-Track: 0.125 | Track [USB_D-] on In2.Cu, length 2.5500 mm / Track [VBUS] on In2.Cu, length 0.5500 mm | >= 0.09
+  copper spacing inner Track-Via: 0.115 | Track [VBUS] on In2.Cu, length 1.6000 mm / Via [GND] on F.Cu - B.Cu | >= 0.09
+  copper spacing inner Track-Zone: 0.150 | Track [DEC1] on In2.Cu, length 2.7000 mm / Zone [GND] on In2.Cu | >= 0.09
+  copper spacing outer PTH pad-Track: 0.123 | PTH pad 32 [IO38] of J3 / Track [IO39] on F.Cu, length 1.1314 mm | >= 0.09
+  copper spacing outer PTH pad-Via: 0.205 | PTH pad 14 [IO14] of J3 / Via [VSYS] on F.Cu - B.Cu | >= 0.09
+  copper spacing outer Pad-Track: 0.112 | Pad B5 [CC2] of J1 on F.Cu / Track [VBUS] on F.Cu, length 0.6364 mm | >= 0.10
+  copper spacing outer Pad-Via: 0.124 | Pad 2 [GND] of C16 on F.Cu / Via [DEC4_6] on F.Cu - B.Cu | >= 0.10
+  copper spacing outer Track-Track: 0.150 | Track [IO34] on B.Cu, length 2.0500 mm / Track [IO36] on B.Cu, length 0.3536 mm | >= 0.09
+  copper spacing outer Track-Via: 0.110 | Track [RF] on F.Cu, length 4.0300 mm / Via [GND] on F.Cu - B.Cu | >= 0.09
+  copper spacing outer Track-Zone: 0.150 | Track [3V3] on F.Cu, length 0.2000 mm / Zone [GND] on F.Cu | >= 0.09
+  copper spacing outer Via-Via: 0.110 | Via [IO11] on F.Cu - B.Cu / Via [IO13] on F.Cu - B.Cu | >= 0.09
+  copper spacing outer Via-Zone: 0.150 | Via [3V3] on F.Cu - B.Cu / Zone [GND] on B.Cu | >= 0.09
+  copper to board edge: 0.300 | Segment on Edge.Cuts / Track [RESET] on In2.Cu, length 0.7778 mm | >= 0.20
+  mask dam between pads of different nets, top: 0.190 | U1.V23 / U1.Y23 | >= 0.10
+  mask opening to copper of another net: 0.093 | U1.AD2 [VBUS] / Track [DECUSB] on F.Cu, the opening 0.020 mm over the pad | >= 0.09
+  pad hole to any hole: 0.482 | via RESET (102.25, 97.75) / J3.24 | >= 0.45
+  plated slot width: 0.600 | J1.S1 | >= 0.35
+  silk line width: 0.150 | C21 segment F.Silkscreen | >= 0.15
+  silk text height: 1.000 | board "ErgoCai nRF52840" B.Silkscreen | >= 1.00
+  silk text stroke: 0.170 | board "ErgoCai nRF52840" B.Silkscreen | >= 0.15
+  silk to a pad: 0.150 | J3 segment B.Silkscreen / J3.1 | >= 0.15
+  track width B.Cu: 0.100 | RESET (108.90, 92.85) | >= 0.09
+  track width F.Cu: 0.100 | RESET (109.20, 93.65) | >= 0.09
+  track width In2.Cu: 0.100 | RESET (100.90, 99.10) | >= 0.09
+  via diameter: 0.350 | 0.150/0.350 x87 | >= 0.25
+  via hole: 0.150 | 0.150/0.350 x87 | >= 0.15
+  via hole to copper inner: 0.215 | Track [VBUS] on In2.Cu, length 1.6000 mm / Via [GND] on F.Cu - B.Cu | >= 0.20
+  via hole to copper outer: 0.210 | Via [IO11] on F.Cu - B.Cu / Via [IO13] on F.Cu - B.Cu | >= 0.20
+  via hole to via hole: 0.310 | via IO11 (111.16, 93.20) / via IO13 (110.70, 93.20) | >= 0.20
+  via ring: 0.100 | 0.150/0.350 x87 | >= 0.05
+
+Copper spacing, hole to copper and copper to the board's edge above are the smallest that KiCad's DRC met with probe rules (under 0.3, 0.5 and 0.5 mm; what is not listed is wider). Its DRC names one neighbour per track, so the true smallest can be a little smaller and two runs can name different ones. Whether any is under JLCPCB's minimum is a second DRC, with those minimums as its rules (in the .json, drc_rules), which reports every track that breaks one; the plated holes against what JLCPCB recommends, a third.
+
+Under JLCPCB's minimum: none.
+
+At or over the minimum, under what JLCPCB recommends:
+  PTH to track, outer layers: 0.332 (recommended >= 0.350) | 2: PTH pad S1 [GND] of J1 / Track [3V3] on B.Cu, length 0.6000 mm, PTH pad S1 [GND] of J1 / Track [3V3] on B.Cu, length 0.7071 mm
+  via hole: 0.150 (recommended >= 0.200) | 1: 0.150/0.350 mm via x87

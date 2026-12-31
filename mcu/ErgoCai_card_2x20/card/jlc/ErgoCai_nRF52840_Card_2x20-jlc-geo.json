@@ -4,70 +4,22 @@
    "item": "via hole",
    "recommended": 0.2,
    "value": 0.15,
-   "where": "0.150/0.350 mm via x147"
+   "where": "0.150/0.350 mm via x87"
   },
   {
    "item": "PTH to track, outer layers",
    "recommended": 0.35,
-   "value": 0.31,
-   "where": "PTH pad 1 [GND] of J3 / Track [IO8] on B.Cu, length 2.8500 mm"
+   "value": 0.3316,
+   "where": "PTH pad S1 [GND] of J1 / Track [3V3] on B.Cu, length 0.6000 mm"
   },
   {
    "item": "PTH to track, outer layers",
    "recommended": 0.35,
-   "value": 0.31,
-   "where": "PTH pad 2 [VBAT] of J3 / Track [OUT] on F.Cu, length 3.1000 mm"
-  },
-  {
-   "item": "PTH to track, outer layers",
-   "recommended": 0.35,
-   "value": 0.31,
-   "where": "PTH pad 49 [GND] of J3 / Track [IO38] on B.Cu, length 2.8500 mm"
-  },
-  {
-   "item": "PTH to track, outer layers",
-   "recommended": 0.35,
-   "value": 0.31,
-   "where": "PTH pad 49 [GND] of J3 / Track [IO43] on F.Cu, length 2.8500 mm"
-  },
-  {
-   "item": "PTH to track, outer layers",
-   "recommended": 0.35,
-   "value": 0.3303,
-   "where": "PTH pad S1 [GND] of J1 / Track [IO14] on B.Cu, length 0.3536 mm"
-  },
-  {
-   "item": "PTH to track, outer layers",
-   "recommended": 0.35,
-   "value": 0.3303,
-   "where": "PTH pad S1 [GND] of J1 / Track [IO14] on B.Cu, length 0.6000 mm"
-  },
-  {
-   "item": "PTH to track, outer layers",
-   "recommended": 0.35,
-   "value": 0.3319,
-   "where": "PTH pad 44 [IO41] of J3 / Track [IO42] on B.Cu, length 1.2728 mm"
-  },
-  {
-   "item": "PTH to track, outer layers",
-   "recommended": 0.35,
-   "value": 0.3395,
-   "where": "PTH pad S1 [GND] of J1 / Track [IO22] on B.Cu, length 0.4950 mm"
-  },
-  {
-   "item": "PTH to track, outer layers",
-   "recommended": 0.35,
-   "value": 0.3395,
-   "where": "PTH pad S1 [GND] of J1 / Track [IO22] on B.Cu, length 6.0500 mm"
-  },
-  {
-   "item": "PTH to track, outer layers",
-   "recommended": 0.35,
-   "value": 0.346,
-   "where": "PTH pad 42 [IO39] of J3 / Track [IO41] on F.Cu, length 0.8485 mm"
+   "value": 0.3316,
+   "where": "PTH pad S1 [GND] of J1 / Track [3V3] on B.Cu, length 0.7071 mm"
   }
  ],
- "board": "ErgoCai_nRF52840_Card_2x25.kicad_pcb",
+ "board": "ErgoCai_nRF52840_Card_2x20.kicad_pcb",
  "copper_layers": 4,
  "drc_rules": {
   "minimum": "(rule \"JLCPCB minimum: copper spacing\" (constraint clearance (min 0.090mm)))\n(rule \"JLCPCB minimum: pad to track\" (condition \"A.Type == 'Pad' && (B.Type == 'Track' || B.Type == 'Via')\") (constraint clearance (min 0.100mm)))\n(rule \"JLCPCB minimum: SMD pad to SMD pad\" (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'\") (constraint clearance (min 0.150mm)))\n(rule \"JLCPCB minimum: PTH to track, outer layers\" (layer outer) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.280mm)))\n(rule \"JLCPCB minimum: PTH hole to copper, inner layers\" (layer inner) (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'\") (constraint hole_clearance (min 0.300mm)))\n(rule \"JLCPCB minimum: NPTH hole to copper\" (condition \"A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'\") (constraint hole_clearance (min 0.200mm)))\n(rule \"JLCPCB minimum: via hole to copper\" (condition \"A.Type == 'Via'\") (constraint hole_clearance (min 0.200mm)))\n(rule \"JLCPCB minimum: copper to board edge\" (constraint edge_clearance (min 0.200mm)))",
@@ -127,20 +79,30 @@
    "min": 0.65,
    "n": 2
   },
+  "NPTH hole to copper outer": {
+   "at": "NPTH pad of J1 / Track [VBUS] on F.Cu, length 0.6364 mm",
+   "min": 0.4725,
+   "n": 2
+  },
   "PTH hole": {
    "at": "J1.S1",
    "min": 0.6,
-   "n": 54
+   "n": 44
+  },
+  "PTH hole to copper inner": {
+   "at": "PTH pad 12 [SWDIO] of J3 / Track [IO11] on In2.Cu, length 1.0607 mm",
+   "min": 0.3735,
+   "n": 3
   },
   "PTH hole to copper outer": {
-   "at": "PTH pad 2 [VBAT] of J3 / Track [OUT] on F.Cu, length 3.1000 mm",
-   "min": 0.31,
-   "n": 8
+   "at": "PTH pad 32 [IO38] of J3 / Track [IO39] on F.Cu, length 1.1314 mm",
+   "min": 0.3735,
+   "n": 11
   },
   "PTH ring": {
    "at": "J1.S1 F.Cu",
    "min": 0.2,
-   "n": 108
+   "n": 88
   },
   "SMD pad, smaller side": {
    "at": "D2.1",
@@ -148,84 +110,79 @@
    "n": 199
   },
   "copper spacing inner PTH pad-Track": {
-   "at": "PTH pad 22 [IO18] of J3 / Track [IO16] on In2.Cu, length 4.1012 mm",
-   "min": 0.2662,
-   "n": 1
+   "at": "PTH pad 12 [SWDIO] of J3 / Track [IO11] on In2.Cu, length 1.0607 mm",
+   "min": 0.1235,
+   "n": 8
   },
   "copper spacing inner Track-Track": {
-   "at": "Track [IO10] on In2.Cu, length 0.2828 mm / Track [SWDIO] on In2.Cu, length 9.6672 mm",
-   "min": 0.1,
-   "n": 20
+   "at": "Track [USB_D-] on In2.Cu, length 2.5500 mm / Track [VBUS] on In2.Cu, length 0.5500 mm",
+   "min": 0.125,
+   "n": 21
   },
   "copper spacing inner Track-Via": {
    "at": "Track [VBUS] on In2.Cu, length 1.6000 mm / Via [GND] on F.Cu - B.Cu",
    "min": 0.1154,
-   "n": 68
+   "n": 37
   },
   "copper spacing inner Track-Zone": {
-   "at": "Track [IO10] on In2.Cu, length 10.1116 mm / Zone [GND] on In2.Cu",
+   "at": "Track [DEC1] on In2.Cu, length 2.7000 mm / Zone [GND] on In2.Cu",
    "min": 0.1505,
-   "n": 29
+   "n": 33
   },
   "copper spacing outer PTH pad-Track": {
-   "at": "PTH pad 2 [VBAT] of J3 / Track [OUT] on F.Cu, length 3.1000 mm",
-   "min": 0.11,
-   "n": 3
+   "at": "PTH pad 32 [IO38] of J3 / Track [IO39] on F.Cu, length 1.1314 mm",
+   "min": 0.1235,
+   "n": 17
   },
   "copper spacing outer PTH pad-Via": {
-   "at": "PTH pad 44 [IO41] of J3 / Via [IO38] on F.Cu - B.Cu",
-   "min": 0.1781,
+   "at": "PTH pad 14 [IO14] of J3 / Via [VSYS] on F.Cu - B.Cu",
+   "min": 0.2048,
    "n": 4
   },
   "copper spacing outer Pad-Track": {
-   "at": "Pad 1 [RF_N2] of C4 on F.Cu / Track [GND] on F.Cu, length 0.8000 mm",
-   "min": 0.14,
-   "n": 30
+   "at": "Pad B5 [CC2] of J1 on F.Cu / Track [VBUS] on F.Cu, length 0.6364 mm",
+   "min": 0.1116,
+   "n": 51
   },
   "copper spacing outer Pad-Via": {
-   "at": "Pad 3 [GND] of D2 on F.Cu / Via [USB_D-] on F.Cu - B.Cu",
-   "min": 0.1356,
-   "n": 8
+   "at": "Pad 2 [GND] of C16 on F.Cu / Via [DEC4_6] on F.Cu - B.Cu",
+   "min": 0.1236,
+   "n": 12
   },
   "copper spacing outer Track-Track": {
-   "at": "Track [IO15] on B.Cu, length 0.1878 mm / Track [SWDCK] on B.Cu, length 3.3343 mm",
-   "min": 0.1,
-   "n": 44
+   "at": "Track [IO34] on B.Cu, length 2.0500 mm / Track [IO36] on B.Cu, length 0.3536 mm",
+   "min": 0.15,
+   "n": 33
   },
   "copper spacing outer Track-Via": {
    "at": "Track [RF] on F.Cu, length 4.0300 mm / Via [GND] on F.Cu - B.Cu",
    "min": 0.11,
-   "n": 108
+   "n": 69
   },
   "copper spacing outer Track-Zone": {
-   "at": "Track [3V3] on B.Cu, length 0.7778 mm / Zone [GND] on B.Cu",
+   "at": "Track [3V3] on F.Cu, length 0.2000 mm / Zone [GND] on F.Cu",
    "min": 0.1505,
-   "n": 62
+   "n": 88
   },
   "copper spacing outer Via-Via": {
-   "at": "Via [IO7] on F.Cu - B.Cu / Via [IO9] on F.Cu - B.Cu",
+   "at": "Via [IO11] on F.Cu - B.Cu / Via [IO13] on F.Cu - B.Cu",
    "min": 0.11,
-   "n": 33
+   "n": 20
   },
   "copper spacing outer Via-Zone": {
    "at": "Via [3V3] on F.Cu - B.Cu / Zone [GND] on B.Cu",
    "min": 0.1505,
-   "n": 102
+   "n": 118
   },
   "copper to board edge": {
-   "at": "Segment on Edge.Cuts / Track [IO17] on In2.Cu, length 0.2828 mm",
-   "min": 0.25,
-   "n": 74
-  },
-  "mask dam between pads of different nets, bottom": {
-   "at": "J3.1 / J3.2",
-   "min": 0.1747,
-   "n": 120
+   "at": "Segment on Edge.Cuts / Track [RESET] on In2.Cu, length 0.7778 mm",
+   "min": 0.3,
+   "n": 17
   },
   "mask dam between pads of different nets, top": {
-   "at": "J3.1 / J3.2",
-   "min": 0.1747,
-   "n": 285
+   "at": "U1.V23 / U1.Y23",
+   "min": 0.1903,
+   "n": 165
   },
   "mask opening to copper of another net": {
    "at": "U1.AD2 [VBUS] / Track [DECUSB] on F.Cu, the opening 0.020 mm over the pad",
@@ -233,9 +190,9 @@
    "n": 73
   },
   "pad hole to any hole": {
-   "at": "via RESET (103.70, 98.25) / J3.28",
-   "min": 0.4781,
-   "n": 2208
+   "at": "via RESET (102.25, 97.75) / J3.24",
+   "min": 0.4823,
+   "n": 1064
   },
   "plated slot width": {
    "at": "J1.S1",
@@ -243,7 +200,7 @@
    "n": 4
   },
   "silk line width": {
-   "at": "D2 segment F.Silkscreen",
+   "at": "C21 segment F.Silkscreen",
    "min": 0.15,
    "n": 56
   },
@@ -258,52 +215,52 @@
    "n": 1
   },
   "silk to a pad": {
-   "at": "X2 segment F.Silkscreen / L3.2",
+   "at": "J3 segment B.Silkscreen / J3.1",
    "min": 0.1504,
    "n": 56
   },
   "track width B.Cu": {
-   "at": "RESET (103.70, 108.10)",
+   "at": "RESET (108.90, 92.85)",
    "min": 0.1,
-   "n": 187
+   "n": 66
   },
   "track width F.Cu": {
-   "at": "OUT (100.90, 115.95)",
+   "at": "RESET (109.20, 93.65)",
    "min": 0.1,
-   "n": 323
+   "n": 257
   },
   "track width In2.Cu": {
-   "at": "RESET (100.90, 115.95)",
+   "at": "RESET (100.90, 99.10)",
    "min": 0.1,
-   "n": 214
+   "n": 125
   },
   "via diameter": {
-   "at": "0.150/0.350 x147",
+   "at": "0.150/0.350 x87",
    "min": 0.35,
    "n": 2
   },
   "via hole": {
-   "at": "0.150/0.350 x147",
+   "at": "0.150/0.350 x87",
    "min": 0.15,
    "n": 2
   },
   "via hole to copper inner": {
    "at": "Track [VBUS] on In2.Cu, length 1.6000 mm / Via [GND] on F.Cu - B.Cu",
    "min": 0.2154,
-   "n": 40
+   "n": 26
   },
   "via hole to copper outer": {
-   "at": "Via [IO7] on F.Cu - B.Cu / Via [IO9] on F.Cu - B.Cu",
+   "at": "Via [IO11] on F.Cu - B.Cu / Via [IO13] on F.Cu - B.Cu",
    "min": 0.21,
-   "n": 164
+   "n": 169
   },
   "via hole to via hole": {
-   "at": "via IO36 (105.40, 88.15) / via IO36 (105.40, 88.55)",
-   "min": 0.25,
-   "n": 4548
+   "at": "via IO11 (111.16, 93.20) / via IO13 (110.70, 93.20)",
+   "min": 0.31,
+   "n": 2242
   },
   "via ring": {
-   "at": "0.150/0.350 x147",
+   "at": "0.150/0.350 x87",
    "min": 0.1,
    "n": 2
   }
@@ -315,7 +272,7 @@
  ],
  "under": [],
  "vias": {
-  "0.150/0.350": 147,
-  "0.200/0.450": 35
+  "0.150/0.350": 87,
+  "0.200/0.450": 38
  }
 }

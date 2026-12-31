@@ -1,4 +1,4 @@
-# make_p4.py: make_card17.py, J3 the 2x25 header when the spec has one (its plastic and pins as a VRML).
+# make_p4.py: make_card17.py, J3 the pin header when the spec has one (its plastic and pins as a VRML).
 # round 17: the M.2 card's KiCad board from card17.json (spec17.py). As make_card16.py, plus texts on
 # either silkscreen (B.SilkS mirrored) and a red LED colour; 2 or 4 copper layers.
 # Run in kicad/kicad:9.0.2: python3 make_card17.py <card17.json> <footprint dir> <out.kicad_pcb> <models dir>
@@ -71,7 +71,8 @@ def place(name, ref, value, at, rot, lib=lib):
 
 os.makedirs(models, exist_ok=True)
 H = spec.get('header')
-if H:   # the 2x25 header through the card: its plastic under the card (z -1.8..-0.8), the pins from -4.8 to +1.5
+if H:   # the header through the card: its plastic under the card (z -t - plastic_h .. -t), the pins pin_mate below
+        # the plastic and pin_tail above it, through the card (the 2x20: plastic -3.0..-1.0, the pins -6.9..+1.8)
     edge = place(H['fp'], 'J3', H['part'], (0, 0), 0)
     edge.SetDNP(False)
     x0, x1, y0, y1 = H['plastic']
@@ -81,7 +82,7 @@ if H:   # the 2x25 header through the card: its plastic under the card (z -1.8..
         c = pad.GetPosition()
         px, py = pcbnew.ToMM(c.x) - O[0], pcbnew.ToMM(c.y) - O[1]
         s = H['pin_sq'] / 2
-        boxes.append(((px - s, px + s, -py - s, -py + s), -t - hp - H['pin_mate'], -t - hp + H['pin_tail'], 'GOLD'))
+        boxes.append(((px - s, px + s, -py - s, -py + s), -t - hp - H['pin_mate'], -t + H['pin_tail'], 'GOLD'))
     wrl = os.path.join(models, 'J3.wrl')
     with open(wrl, 'w') as f:
         f.write('#VRML V2.0 utf8\n')

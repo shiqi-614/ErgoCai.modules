@@ -1,3 +1,7 @@
+# spec_p8.py, 2x20: the 2x20 2.00 mm header (Hong Cheng HC-PZ200-8.7L-2x20PZ, LCSC C27985179) instead of the 2x25
+# 1.27 mm one: its pins 1 mm toward pin 1 of the card's middle, a 41.5 mm tongue (the plastic's ends and 0.85), 28 IOs
+# (IO7..IO9, IO23..IO25 and IO30 not brought out), GND on pins 1, 7, 27 and 39, and the outer row's signals between
+# the inner row's pads (2.0 apart), so no river round the header's ends. Before it:
 # spec_p8.py (p8/mkspec_p8.py: p7/spec_p7.py with the antenna on its datasheet land, 0.45 toward the card's end, a pi match at the ground's edge, X1 0.3 up and C1 east of it, every GND stub at a multiple of 45 degrees). spec_p7.py (p7/mkspec_p7.py: p5/spec_p5.py and, with ESD=1, a double TVS on USB D+/D- by J1). spec_p5.py (p5/mkspec_p5.py: p4/spec_p4.py with holes 0.70 / pads 1.10, the outer row routed round the header's
 # ends instead of between its holes, a longer tongue, no screw notches). spec_p4.py (p4/mkspec_p4.py: h/spec_h.py with the 2x25 1.27 mm header instead of the M.2 fingers, a 33 mm
 # tongue; round 3's pin table). spec_h.py (h/mkspec_h.py: t1/spec_t1.py with the HRO TYPE-C-31-M-12 on the card's face, no slot; JX, JY, C7X, C7Y,
@@ -37,8 +41,7 @@
 # Card frame as card15.json: x from the gold fingers' edge (0) to the back edge (15.2), y along the card (+y = pin 1).
 # Run: python3 spec18.py card15.json pins.json card17.json [--ext 0] [--layers 2] [--drop IO31,IO32] [--via 0.35/0.15] [--rf 0.15]
 import argparse, json, math, os, re
-TP, TM = float(os.environ.get('TP', 16.85)), float(os.environ.get('TM', 16.65))   # the tongue's ends, +y and -y
-NP = int(os.environ.get('NP', 9))   # how many of the outer row's 18 signals go round the +y end (the rest round -y)
+TP, TM = float(os.environ.get('TP', 21.75)), float(os.environ.get('TM', 19.75))   # the tongue's ends, +y and -y
 
 ap = argparse.ArgumentParser()
 ap.add_argument('base')
@@ -343,62 +346,23 @@ for n in ('5', '8'):
 spec = dict(base)
 for k in ('parts', 'antenna', 'chipArea', 'outline'):
     spec.pop(k, None)
-# header pins (round 3's table): odd = outer row (x 1.665), even = inner row (x 2.935), pin 1 at y +15.24
-HDR = ['GND', 'VBAT', 'OUT', 'VBAT', 'RESET', 'VSYS', 'GND', 'IO7', 'IO8', 'IO9', 'IO10', 'IO11', 'SWDCK', 'IO12',
-       'SWDIO', 'IO13', 'GND', 'IO14', 'IO15', 'IO16', 'IO17', 'IO18', 'GND', 'IO19', 'IO20', 'IO21', 'IO22', 'IO23',
-       'IO24', 'IO25', 'IO26', 'IO27', 'IO28', 'IO29', 'GND', 'IO30', 'IO34', 'IO35', 'IO36', 'IO37', 'IO38', 'IO39',
-       'IO40', 'IO41', 'GND', 'IO42', 'IO43', 'IO44', 'GND', '3V3']
-assert len(HDR) == 50
+# header pins: odd = outer row (x 1.2), even = inner row (x 3.2), pin 1 at y +20.0 (the 2x20's pins 1 mm toward
+# pin 1 of the card's middle, so that the -y end, by the antenna, keeps its room)
+HDR = ['GND', 'VBAT', 'OUT', 'VBAT', 'RESET', 'VSYS', 'GND', 'IO10', 'IO11', 'SWDCK', 'IO12', 'SWDIO', 'IO13', 'IO14',
+       'IO15', 'IO16', 'IO17', 'IO18', 'IO19', 'IO20', 'IO21', 'IO22', 'IO26', 'IO27', 'IO28', 'IO29', 'GND', 'IO34',
+       'IO35', 'IO36', 'IO37', 'IO38', 'IO39', 'IO40', 'IO41', 'IO42', 'IO43', 'IO44', 'GND', '3V3']
+assert len(HDR) == 40
 pins = {str(n + 1): v for n, v in enumerate(HDR)}
 assert not DROP & set(HDR), DROP & set(HDR)
 assert {v for v in HDR if v.startswith('IO')} == set(k for k in IO if k.startswith('IO')), set(k for k in IO if k.startswith('IO')) ^ {v for v in HDR if v.startswith('IO')}
 spec['pins'] = pins
-spec['header'] = dict(fp='PinHeader_2x25_P1.27_Card', part='XKB X1321WV-2x25J-C30D23', lcsc='C2881807', rows=[1.665, 2.935],
-                      pitch=1.27, pin1_y=15.24, drill=0.70, pad=1.10, plastic=[0.6, 4.0, -15.875, 15.875], plastic_h=1.0,
-                      pin_mate=3.0, pin_tail=2.3, pin_sq=0.4)
+spec['header'] = dict(fp='PinHeader_2x20_P2.00_Card', part='Hong Cheng HC-PZ200-8.7L-2x20PZ', lcsc='C27985179', rows=[1.2, 3.2],
+                      pitch=2.0, pin1_y=20.0, drill=0.85, pad=1.35, plastic=[0.2, 4.2, -18.9, 20.9], plastic_h=2.0,
+                      pin_mate=3.9, pin_tail=2.8, pin_sq=0.5)
 for k in ('fingers', 'key', 'neck', 'shoulder', 'inner', 'corner'):
     spec.pop(k, None)
-# the outer row's signal pins (odd, x 1.665): nothing passes between two of the header's holes (0.57 apart; JLCPCB
-# wants 0.28 from a PTH hole on the outer layers, 0.3 inside), so each leaves toward the tip (-x) to a lane along it,
-# runs to the header's nearer end and round it, then fans out: back toward the header's middle, 0.3 apart at x FX
-# (x 3.75 .. 4.65, right of the inner row's pads), to |y| RYE, where the router takes over (the router keeps 0.12 from
-# other copper, so the ends must be further apart than the 0.2 lanes). Per end, the pins nearest the end
-# take the innermost lanes, the layers by turns, so each layer's tracks nest without crossing. At the +y end OUT
-# (pin 3, the nearest) is alone on F and goes on +x toward the charger: it crosses nothing there, as VBAT's pins
-# 2 and 4 leave +x on F too; the others there take In2 and B and head back -y, toward the chip. At the -y end the
-# three layers by turns (F, In2, B). Lanes:
-# x 0.9 .. 0.3 (0.165 from the outer pads, 0.25 from the tip), |y| 15.95 .. 16.55 (0.31 from the end holes, 0.11 from
-# their pads); the corners round the ends cut at 45 deg (the outermost by 0.25, inside the tip's r 0.5 corner),
-# nested 0.2 apart.
-LANE_X = [0.9, 0.7, 0.5, 0.3]
-LANE_Y = [15.95, 16.15, 16.35, 16.55]
-CHAMF = [max(0.0, round(0.25 - (3 - i) * 0.2 * (2 - 2 ** 0.5), 4)) for i in range(4)]
-FX = [3.75, 4.05, 4.35, 4.65]
-RYE = 15.6
-RLP = ['In2', 'B'] if LAYERS == 4 else ['B']
-RLM = ['F', 'In2', 'B'] if LAYERS == 4 else ['F', 'B']
-XO = 4.0   # OUT's end on F, pointing +x
-outer = [n for n in range(1, 51, 2) if pins[str(n)] != 'GND']
-assert len(outer) == 18, outer
-ends = {1: outer[:NP], -1: outer[NP:][::-1]}   # +y end: pin 3 first (nearest it); -y end: pin 47 first
-RIVER = {}
-for s, ns in ends.items():
-    if s > 0:
-        assert pins[str(ns[0])] == 'OUT', ns
-        lay = [('F', 0)] + [(RLP[r % len(RLP)], r // len(RLP)) for r in range(len(ns) - 1)]
-    else:
-        lay = [(RLM[r % len(RLM)], r // len(RLM)) for r in range(len(ns))]
-    for (L, i), n in zip(lay, ns):
-        assert i < 4, (s, ns)
-        k = (n + 1) // 2
-        y0 = 15.24 - 1.27 * (k - 1)
-        x, Y, b = LANE_X[i], s * LANE_Y[i], CHAMF[i]
-        end = [(XO, Y)] if pins[str(n)] == 'OUT' else [(FX[i], Y), (FX[i], s * RYE)]
-        pts = [(1.665, y0), (x + 0.2, y0), (x, y0 + s * 0.2), (x, Y - s * b), (x + b, Y)] + end
-        tr(pins[str(n)], L, 0.1, *[p for j, p in enumerate(pts) if j == 0 or p != pts[j - 1]])
-        RIVER[pins[str(n)]] = dict(pin=n, end=s, layer=L, lane=i)
-    top = max(i for _, i in lay)
-    assert LANE_Y[top] + 0.3 <= (TP if s > 0 else TM) + 1e-9, ('lane', top, 'past the tongue end', s)
+# the outer row's signal pins (odd, x 1.2) leave between two of the inner row's pads (0.65 apart, the holes 1.15):
+# the router takes every header net from its pad, as it does the chip's
 # the -y end: EXT longer, the screw at its new end, the back edge in to x 12.7 past y -26.5 (r 0.5 fillets)
 YE = -25 - A.ext
 s2 = 0.5 ** 0.5
@@ -460,7 +424,7 @@ for s in spec['screws']:
 CU = ['F', 'In1', 'In2', 'B'] if LAYERS == 4 else ['F', 'B']
 for a in rule_areas:
     a['layers'] = CU
-# the header's tongue: x 0..5.2, y -16.5..16.5 (31.75 + 0.625 each end), r 0.5 at its four corners
+# the header's tongue: x 0..5.2, y -TM..TP (the plastic's ends and 0.85), r 0.5 at its four corners
 E = spec['edges']
 j0 = next(i for i, e in enumerate(E) if e.get('line') == [[5.2, 11.5], [5.2, 24]])
 j1 = next(i for i, e in enumerate(E) if e.get('line') == [[5.2, -24], [5.2, -11.5]])
@@ -476,7 +440,7 @@ back = [{'line': [[5.2, -24], R(5.2, -TM - 0.5)]},
         {'line': [R(4.7, -TM), R(0.5, -TM)]},
         {'arc': [R(0.5, -TM), R(a2, -TM + a2), R(0, -TM + 0.5)]}]
 E = tip + E[j0 + 1:j1] + back
-# no screw notches at the card's ends (round 5: the card is held by its 50 pins): line, notch, line -> one line
+# no screw notches at the card's ends (round 5: the card is held by its header's pins): line, notch, line -> one line
 for s in (1, -1):
     i = next(k for k, e in enumerate(E) if 'arc' in e and abs(e['arc'][1][0] - 8.5) < 1e-9 and abs(e['arc'][1][1] - s * 23.25) < 1e-9)
     a, b = E[i - 1]['line'], E[i + 1]['line']
@@ -486,7 +450,6 @@ spec['edges'] = E
 spec['screws'] = []
 rule_areas = [a for a in rule_areas if a['name'] != 'screw']
 spec['header_tongue'] = dict(x0=0, x1=5.2, y0=-TM, y1=TP, r=0.5)
-spec['river'] = dict(lane_x=LANE_X, lane_y=LANE_Y, chamfer=CHAMF, fan_x=FX, end_y=RYE, out_end_x=XO, nets=RIVER)
 # no copper pour on the outer layers over the header's tongue (the fill pinched round its pads and the tracks
 # leaving them; the GND pins reach the In1 plane through their holes)
 rule_areas.append(dict(name='header', pts=[[-0.5, R(0, -TM - 0.2)[1]], [5.2, R(0, -TM - 0.2)[1]], [5.2, R(0, TP + 0.2)[1]], [-0.5, R(0, TP + 0.2)[1]]],

@@ -1,5 +1,5 @@
 {
- "board": "ErgoCai_nRF52840_Card_2x25.kicad_pcb",
+ "board": "ErgoCai_nRF52840_Card_2x20.kicad_pcb",
  "copper_layers": [
   "F.Cu",
   "In1.Cu",
@@ -20,20 +20,20 @@
   "Edge.Cuts"
  ],
  "files": [
-  "ErgoCai_nRF52840_Card_2x25-B_Cu.gbl",
-  "ErgoCai_nRF52840_Card_2x25-B_Mask.gbs",
-  "ErgoCai_nRF52840_Card_2x25-B_Paste.gbp",
-  "ErgoCai_nRF52840_Card_2x25-B_Silkscreen.gbo",
-  "ErgoCai_nRF52840_Card_2x25-Edge_Cuts.gm1",
-  "ErgoCai_nRF52840_Card_2x25-F_Cu.gtl",
-  "ErgoCai_nRF52840_Card_2x25-F_Mask.gts",
-  "ErgoCai_nRF52840_Card_2x25-F_Paste.gtp",
-  "ErgoCai_nRF52840_Card_2x25-F_Silkscreen.gto",
-  "ErgoCai_nRF52840_Card_2x25-In1_Cu.g1",
-  "ErgoCai_nRF52840_Card_2x25-In2_Cu.g2",
-  "ErgoCai_nRF52840_Card_2x25-NPTH.drl",
-  "ErgoCai_nRF52840_Card_2x25-PTH.drl",
-  "ErgoCai_nRF52840_Card_2x25-job.gbrjob"
+  "ErgoCai_nRF52840_Card_2x20-B_Cu.gbl",
+  "ErgoCai_nRF52840_Card_2x20-B_Mask.gbs",
+  "ErgoCai_nRF52840_Card_2x20-B_Paste.gbp",
+  "ErgoCai_nRF52840_Card_2x20-B_Silkscreen.gbo",
+  "ErgoCai_nRF52840_Card_2x20-Edge_Cuts.gm1",
+  "ErgoCai_nRF52840_Card_2x20-F_Cu.gtl",
+  "ErgoCai_nRF52840_Card_2x20-F_Mask.gts",
+  "ErgoCai_nRF52840_Card_2x20-F_Paste.gtp",
+  "ErgoCai_nRF52840_Card_2x20-F_Silkscreen.gto",
+  "ErgoCai_nRF52840_Card_2x20-In1_Cu.g1",
+  "ErgoCai_nRF52840_Card_2x20-In2_Cu.g2",
+  "ErgoCai_nRF52840_Card_2x20-NPTH.drl",
+  "ErgoCai_nRF52840_Card_2x20-PTH.drl",
+  "ErgoCai_nRF52840_Card_2x20-job.gbrjob"
  ],
  "parts": 44,
  "sides": [
@@ -540,17 +540,17 @@
   },
   {
    "ref": "J3",
-   "value": "XKB X1321WV-2x25J-C30D23",
-   "footprint": "PinHeader_2x25_P1.27_Card",
+   "value": "Hong Cheng HC-PZ200-8.7L-2x20PZ",
+   "footprint": "PinHeader_2x20_P2.00_Card",
    "why": "excluded from the BOM"
   }
  ],
  "corrections": [
   {
-   "ref": "D2",
-   "footprint": "SOT-883_L",
-   "lcsc": "C552596",
-   "FT Rotation Offset": "180"
+   "ref": "U1",
+   "footprint": "nRF52840_aQFN73_ErgoCai",
+   "lcsc": "C190794",
+   "FT Rotation Offset": "270"
   },
   {
    "ref": "J1",
@@ -559,10 +559,10 @@
    "FT Position Offset": "0,1.394"
   },
   {
-   "ref": "U1",
-   "footprint": "nRF52840_aQFN73_ErgoCai",
-   "lcsc": "C190794",
-   "FT Rotation Offset": "270"
+   "ref": "D2",
+   "footprint": "SOT-883_L",
+   "lcsc": "C552596",
+   "FT Rotation Offset": "180"
   }
  ],
  "zones": [
@@ -570,33 +570,33 @@
    "name": "",
    "net": "GND",
    "layer": "F.Cu",
-   "saved_mm2": 296.4879,
-   "refilled_mm2": 296.4879
+   "saved_mm2": 325.7203,
+   "refilled_mm2": 325.7203
   },
   {
    "name": "",
    "net": "GND",
    "layer": "B.Cu",
-   "saved_mm2": 303.5984,
-   "refilled_mm2": 303.5984
+   "saved_mm2": 377.6106,
+   "refilled_mm2": 377.6106
   },
   {
    "name": "",
    "net": "GND",
    "layer": "In1.Cu",
-   "saved_mm2": 509.2645,
-   "refilled_mm2": 509.2645
+   "saved_mm2": 557.2967,
+   "refilled_mm2": 557.2967
   },
   {
    "name": "",
    "net": "GND",
    "layer": "In2.Cu",
-   "saved_mm2": 322.7533,
-   "refilled_mm2": 322.7533
+   "saved_mm2": 434.1506,
+   "refilled_mm2": 434.1506
   }
  ],
  "drc": {
-  "rules": "ErgoCai_nRF52840_Card_2x25.kicad_dru",
+  "rules": "ErgoCai_nRF52840_Card_2x20.kicad_dru",
   "violations": {},
   "unconnected": 0,
   "parity": null

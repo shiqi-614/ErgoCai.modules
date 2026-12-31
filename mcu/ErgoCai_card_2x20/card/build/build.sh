@@ -1,5 +1,5 @@
 #!/bin/bash
-# build.sh [run directory]: the card, ../ErgoCai_nRF52840_Card_2x25.kicad_pcb, end to end from its spec:
+# build.sh [run directory]: the card, ../ErgoCai_nRF52840_Card_2x20.kicad_pcb, end to end from its spec:
 #  1. spec_p8.py: card15.json + the chip's balls (aqfn73_pins.json) + card.env -> card17.json, every part, pre-route,
 #     zone and rule area as data; make_p4.py: the board from it, with lib/ (card18.pretty, esd.pretty)
 #  2. route22.py (astar.c, the A*): the signals, warm-started from warm_src.json (the card before the antenna moved,
@@ -72,7 +72,7 @@ $K python3 /w/work/post_a17.py /w/run/xa0.kicad_pcb /w/run/xa.kicad_pcb 2>&1 | q
 for f in xa xp; do cp card_p5.kicad_dru "$R/$f.kicad_dru"; cp rules18.kicad_pro "$R/$f.kicad_pro"; done
 $K python3 /w/work/post16.py /w/run/xa.kicad_pcb /w/run/card17.json /w/run/xp.kicad_pcb 4.5 2>&1 | q
 # 6. the silkscreen, the LCSC numbers and the models' paths; the card's files beside this folder
-N=ErgoCai_nRF52840_Card_2x25
+N=ErgoCai_nRF52840_Card_2x20
 sed 's#"/w/run/models/#"${KIPRJMOD}/models/#' "$R/xp.kicad_pcb" > "$R/xm.kicad_pcb"
 docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$T":/w/tools:ro -v "$R":/w/run -w /w \
   kicad/kicad:9.0.2 python3 /w/tools/silk_min.py /w/run/xm.kicad_pcb /w/run/xs.kicad_pcb 2>&1 | q | tail -1
