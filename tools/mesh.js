@@ -99,4 +99,62 @@ const glb = (parts, generator) => {
     return Buffer.concat([header, jsonHead, jsonChunk, binHead, binChunk])
 }
 
-module.exports = {loadManifold, readStl, stl, glb}
+// STEP (AP242) of tessellated parts, `title` its product's and its file's name, `program` the generator its header
+// names: each part a TRIANGULATED_FACE of its mesh, in a colour of its own, with normals that keep edges over 30
+// degrees sharp. OCCT (7.7 on) reads these as faces that carry their triangulation, which is what KiCad's 3D viewer
+// and its .glb export draw; a faceted B-rep (FACE and POLY_LOOP) comes in without one and is left out of the .glb.
+const step = (parts, title, program) => {
+    const out = []
+    let id = 0
+    const e = (text) => { out.push(`#${++id}=${text};`); return `#${id}` }
+    const num = (v) => (Math.abs(v) < 5e-5 ? 0 : v).toFixed(4).replace(/0+$/, '')     // REAL: always a point
+    const app = e(`APPLICATION_CONTEXT('managed model based 3d engineering')`)
+    e(`APPLICATION_PROTOCOL_DEFINITION('international standard','ap242_managed_model_based_3d_engineering',2011,${app})`)
+    const product = e(`PRODUCT('${title}','${title}','',(${e(`PRODUCT_CONTEXT('',${app},'mechanical')`)}))`)
+    const definition = e(`PRODUCT_DEFINITION('design','',${e(`PRODUCT_DEFINITION_FORMATION('','',${product})`)},` +
+                         `${e(`PRODUCT_DEFINITION_CONTEXT('part definition',${app},'design')`)})`)
+    const shape = e(`PRODUCT_DEFINITION_SHAPE('','',${definition})`)
+    const mm = e(`(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.))`)
+    const rad = e(`(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.))`)
+    const sr = e(`(NAMED_UNIT(*)SI_UNIT($,.STERADIAN.)SOLID_ANGLE_UNIT())`)
+    const accuracy = e(`UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-05),${mm},'distance_accuracy_value','confusion accuracy')`)
+    const context = e(`(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((${accuracy}))` +
+                      `GLOBAL_UNIT_ASSIGNED_CONTEXT((${mm},${rad},${sr}))REPRESENTATION_CONTEXT('',''))`)
+    const solids = [], styled = []
+    for (const {name, solid, rgb} of parts) {
+        const {numProp, vertProperties: v, triVerts: t} = solid.calculateNormals(0, 30).getMesh()
+        const count = v.length / numProp
+        const triple = (i, at) => `(${[0, 1, 2].map(k => num(v[i * numProp + at + k])).join(',')})`
+        const points = [], normals = []
+        for (let i = 0; i < count; i++) {
+            points.push(triple(i, 0))
+            // a point's normal must not be (0, 0, 0): OCCT drops the whole solid over one (cartridge.js's did);
+            // calculateNormals gives none to points only on slivers of no area, and any unit vector does there
+            const n = [3, 4, 5].map(k => v[i * numProp + k])
+            normals.push(Math.hypot(...n) > 1e-6 ? triple(i, 3) : '(0.,0.,1.)')
+        }
+        // and the triangles with an area only (the slivers change nothing of the shape)
+        const triangles = [], at = (i, k) => v[i * numProp + k]
+        for (let i = 0; i < t.length; i += 3) {
+            const [a, b, c] = [t[i], t[i + 1], t[i + 2]], u = [0, 1, 2].map(k => at(b, k) - at(a, k)), w = [0, 1, 2].map(k => at(c, k) - at(a, k))
+            if (Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) < 1e-9) continue
+            triangles.push(`(${a + 1},${b + 1},${c + 1})`)
+        }
+        const coordinates = e(`COORDINATES_LIST('',${count},(${points.join(',')}))`)
+        const face = e(`TRIANGULATED_FACE('',${coordinates},${count},(${normals.join(',')}),$,(),(${triangles.join(',')}))`)
+        const item = e(`TESSELLATED_SOLID('${name}',(${face}),$)`)
+        solids.push(item)
+        const fill = e(`FILL_AREA_STYLE('',(${e(`FILL_AREA_STYLE_COLOUR('',${e(`COLOUR_RGB('',${rgb.map(num).join(',')})`)})`)}))`)
+        const side = e(`SURFACE_SIDE_STYLE('',(${e(`SURFACE_STYLE_FILL_AREA(${fill})`)}))`)
+        styled.push(e(`STYLED_ITEM('',(${e(`PRESENTATION_STYLE_ASSIGNMENT((${e(`SURFACE_STYLE_USAGE(.BOTH.,${side})`)}))`)}),${item})`))
+    }
+    const representation = e(`TESSELLATED_SHAPE_REPRESENTATION('${title}',(${solids.join(',')}),${context})`)
+    e(`SHAPE_DEFINITION_REPRESENTATION(${shape},${representation})`)
+    e(`MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(${styled.join(',')}),${context})`)
+    return ['ISO-10303-21;', 'HEADER;', `FILE_DESCRIPTION(('${title}'),'2;1');`,
+            `FILE_NAME('${title}.step','',(''),(''),'${program}','manifold-3d','');`,
+            `FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));`, 'ENDSEC;',
+            'DATA;', ...out, 'ENDSEC;', 'END-ISO-10303-21;', ''].join('\n')
+}
+
+module.exports = {loadManifold, readStl, stl, glb, step}
