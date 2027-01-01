@@ -1,4 +1,4 @@
-"""mkplan_p4.py (mkplan17.py without the finger keep zones). mkplan17.py <out.json> <layers> [--drop IO1,..] [--warm file] [--gnd C14.2,..] [--tmax s] [--seed n] [--extra json]
+"""mkplan_p4.py (mkplan17.py without the finger keep zones). mkplan_p4.py <out.json> <layers> [--drop IO1,..] [--warm file] [--gnd C14.2,..] [--tmax s] [--seed n] [--extra json]
 The router plan for round 17's card (route22.py): round 16's net groups (mkplan.py) less the dropped IOs, plus the
 charger's nets (VBAT 0.3 and VBUS 0.3 on the power class, OUT 0.2, the LED and the set resistors' 0.1 nets)."""
 import argparse, json

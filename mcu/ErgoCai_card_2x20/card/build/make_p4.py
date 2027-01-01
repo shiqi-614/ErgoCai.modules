@@ -1,7 +1,7 @@
 # make_p4.py: make_card17.py, J3 the pin header when the spec has one (its plastic and pins as a VRML).
 # round 17: the M.2 card's KiCad board from card17.json (spec17.py). As make_card16.py, plus texts on
 # either silkscreen (B.SilkS mirrored) and a red LED colour; 2 or 4 copper layers.
-# Run in kicad/kicad:9.0.2: python3 make_card17.py <card17.json> <footprint dir> <out.kicad_pcb> <models dir>
+# Run in kicad/kicad:9.0.2: python3 make_p4.py <card17.json> <footprint dir> <out.kicad_pcb> <models dir>
 import json, math, os, sys
 import pcbnew
 import kseed  # noqa: F401  (deterministic UUIDs)

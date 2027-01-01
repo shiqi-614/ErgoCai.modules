@@ -39,7 +39,7 @@
 #    y -26.5 the back edge steps in to x 12.7 so the card still clears the case walls (research 3.4);
 #  - --layers 2 (the router's 2-layer runs), --drop (IOs left unconnected), via and RF width options.
 # Card frame as card15.json: x from the gold fingers' edge (0) to the back edge (15.2), y along the card (+y = pin 1).
-# Run: python3 spec18.py card15.json pins.json card17.json [--ext 0] [--layers 2] [--drop IO31,IO32] [--via 0.35/0.15] [--rf 0.15]
+# Run: python3 spec_p8.py card15.json pins.json card17.json [--ext 0] [--layers 2] [--drop IO31,IO32] [--via 0.35/0.15] [--rf 0.15]
 import argparse, json, math, os, re
 TP, TM = float(os.environ.get('TP', 21.75)), float(os.environ.get('TM', 19.75))   # the tongue's ends, +y and -y
 

@@ -6,7 +6,7 @@ footprint but J1 / J3, so the charger's U2 and D1 are covered too).
 2. optionally leave nets unconnected on purpose: their pads lose the net and their tracks go (fingers, balls NC);
 3. silk the DRC flags: drop J3's pin-1 number (0.8 mm text), drop J1 silk within 0.2 mm of the board edge, drop X1 / X2 silk
    that comes within 0.1 mm of any pad's solder-mask opening; a signal via whose tracks all use one layer becomes short tracks from its centre.
-Usage: post_a.py in.kicad_pcb out.kicad_pcb [NC_NET ...]"""
+Usage: post_a17.py in.kicad_pcb out.kicad_pcb [NC_NET ...]"""
 import sys
 import pcbnew
 import kseed  # noqa: F401  (deterministic UUIDs)
