@@ -35,7 +35,7 @@
 //   manifold-3d (npm install in this folder; or MANIFOLD=<a node_modules folder that has it>)
 const fs = require('fs')
 const path = require('path')
-const {pathToFileURL} = require('url')
+const {loadManifold, stl, glb} = require('../tools/mesh')
 
 const arg = name => {
     const i = process.argv.indexOf(`--${name}`)
@@ -67,15 +67,10 @@ const SCREW = {length: 10, hole: 2.3, head: 4.4, sink: H - 4.0}
 const PLUNGER = {hole: 2.5}
 const BUMPER = {d: 8.0, h: 2.5}
 const SEGMENTS = 48
+const GENERATOR = 'ErgoCai tent.js (manifold-3d)'    // the glTF files' asset.generator
 
 const main = async () => {
-    const where = process.env.MANIFOLD || path.join(__dirname, 'node_modules')
-    const entry = [path.join(where, 'manifold-3d', 'manifold.js'), path.join(where, 'node_modules', 'manifold-3d', 'manifold.js')]
-        .find(p => fs.existsSync(p))
-    if (!entry) throw new Error(`no manifold-3d in ${where}: npm install, or set MANIFOLD`)
-    const wasm = await (await import(pathToFileURL(entry).href)).default()
-    wasm.setup()
-    const {Manifold} = wasm
+    const {Manifold} = await loadManifold(__dirname)
 
     const box = (x0, x1, y0, y1, z0, z1) => Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
     const disc = (d, z0, z1) => Manifold.cylinder(z1 - z0, d / 2, d / 2, SEGMENTS).translate([0, 0, z0])
@@ -106,7 +101,7 @@ const main = async () => {
     const radius = ((BUMPER.d / 2) ** 2 + BUMPER.h ** 2) / (2 * BUMPER.h)
     const bumper = Manifold.sphere(radius, SEGMENTS).translate([0, 0, radius - BUMPER.h])
         .intersect(box(-BUMPER.d, BUMPER.d, -BUMPER.d, BUMPER.d, -BUMPER.h, 0))
-    if (GLB) fs.writeFileSync(path.join(OUT, 'bumper.glb'), glb([{name: 'bumper', solid: bumper, rgb: [0.9, 0.93, 0.96]}]))
+    if (GLB) fs.writeFileSync(path.join(OUT, 'bumper.glb'), glb([{name: 'bumper', solid: bumper, rgb: [0.9, 0.93, 0.96]}], GENERATOR))
 
     // the mirror image built again from its triangles: manifold-3d 3.5.5's calculateNormals got a mirrored solid's
     // normals wrong (seat-mirrored.glb showed in pieces), the same triangles read in anew get them right
@@ -114,7 +109,7 @@ const main = async () => {
     for (const [name, solid] of Object.entries(parts)) {
         // printed on its bottom, the peg up
         fs.writeFileSync(path.join(OUT, `${name}.stl`), stl(solid.translate([0, 0, H]), `ErgoCai tent ${name} (manifold-3d)`))
-        if (GLB) fs.writeFileSync(path.join(OUT, `${name}.glb`), glb([{name, solid, rgb: [0.86, 0.9, 0.95]}]))
+        if (GLB) fs.writeFileSync(path.join(OUT, `${name}.glb`), glb([{name, solid, rgb: [0.86, 0.9, 0.95]}], GENERATOR))
         const b = solid.boundingBox()
         console.log(`${name}: ${(solid.volume() / 1000).toFixed(2)} cm3, ${solid.decompose().length} piece(s), ` +
                     `x ${b.min[0].toFixed(2)}..${b.max[0].toFixed(2)} y ${b.min[1].toFixed(2)}..${b.max[1].toFixed(2)} ` +
@@ -123,75 +118,6 @@ const main = async () => {
     console.log(`under the plate ${H.toFixed(1)} mm; the pin at x ${PIVOT.x}, z ${PIVOT.z}; the slots' middles at y ` +
                 [...Array(SLOT.n).keys()].map(i => (SEAT.yc - half + SLOT.outer + SLOT.w / 2 + i * (SLOT.w + SLOT.inner)).toFixed(1)).join(', ') +
                 `; the case screw M2 x ${SCREW.length}, ${(SCREW.length - (H - SCREW.sink) - 3).toFixed(1)} mm into the standoff`)
-}
-
-// binary STL, as ergogen writes its cases
-const stl = (solid, header) => {
-    const {numProp, vertProperties: v, triVerts: t} = solid.getMesh()
-    const count = t.length / 3
-    const view = new DataView(new ArrayBuffer(84 + 50 * count))
-    for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i))
-    view.setUint32(80, count, true)
-    let at = 84
-    for (let i = 0; i < count; i++) {
-        const [a, b, c] = [0, 1, 2].map(k => [0, 1, 2].map(axis => v[t[3 * i + k] * numProp + axis]))
-        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-        const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
-        const len = Math.hypot(...n) || 1
-        for (const value of [n[0] / len, n[1] / len, n[2] / len, ...a, ...b, ...c]) {
-            view.setFloat32(at, value, true)
-            at += 4
-        }
-        at += 2
-    }
-    return new Uint8Array(view.buffer)
-}
-
-// glTF binary of solids, a mesh each with its normals, in a colour of its own; glTF is in metres with y up
-const glb = (parts) => {
-    const chunks = [], bufferViews = [], accessors = [], meshes = [], materials = []
-    let offset = 0
-    const add = (array, target) => {
-        const bytes = Buffer.from(array.buffer)
-        chunks.push(bytes)
-        bufferViews.push({buffer: 0, byteOffset: offset, byteLength: bytes.length, target})
-        offset += bytes.length
-        return bufferViews.length - 1
-    }
-    for (const {name, solid, rgb} of parts) {
-        const {numProp, vertProperties: v, triVerts: t} = solid.calculateNormals(0, 30).getMesh()
-        const count = v.length / numProp
-        const positions = new Float32Array(count * 3), normals = new Float32Array(count * 3)
-        const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity]
-        for (let i = 0; i < count; i++) {
-            const [x, y, z, nx, ny, nz] = [0, 1, 2, 3, 4, 5].map(k => v[i * numProp + k])
-            const p = [x / 1000, z / 1000, -y / 1000]
-            positions.set(p, i * 3)
-            normals.set([nx, nz, -ny], i * 3)
-            p.forEach((value, k) => { min[k] = Math.min(min[k], value); max[k] = Math.max(max[k], value) })
-        }
-        const indices = new Uint32Array(t)
-        accessors.push({bufferView: add(positions, 34962), componentType: 5126, count, type: 'VEC3', min, max})
-        accessors.push({bufferView: add(normals, 34962), componentType: 5126, count, type: 'VEC3'})
-        accessors.push({bufferView: add(indices, 34963), componentType: 5125, count: indices.length, type: 'SCALAR'})
-        materials.push({name, pbrMetallicRoughness: {baseColorFactor: [...rgb, 1], metallicFactor: 0, roughnessFactor: 0.7}})
-        const at = accessors.length - 3
-        meshes.push({name, primitives: [{attributes: {POSITION: at, NORMAL: at + 1}, indices: at + 2, material: materials.length - 1}]})
-    }
-    const binary = Buffer.concat(chunks)
-    const json = {
-        asset: {version: '2.0', generator: 'ErgoCai tent.js (manifold-3d)'},
-        scene: 0, scenes: [{nodes: meshes.map((_, i) => i)}], nodes: meshes.map((m, i) => ({mesh: i, name: m.name})),
-        meshes, materials, buffers: [{byteLength: binary.length}], bufferViews, accessors,
-    }
-    const pad = (buffer, fill) => Buffer.concat([buffer, Buffer.alloc((4 - buffer.length % 4) % 4, fill)])
-    const jsonChunk = pad(Buffer.from(JSON.stringify(json)), 0x20), binChunk = pad(binary, 0)
-    const header = Buffer.alloc(12), jsonHead = Buffer.alloc(8), binHead = Buffer.alloc(8)
-    header.writeUInt32LE(0x46546c67, 0); header.writeUInt32LE(2, 4)
-    header.writeUInt32LE(12 + 8 + jsonChunk.length + 8 + binChunk.length, 8)
-    jsonHead.writeUInt32LE(jsonChunk.length, 0); jsonHead.writeUInt32LE(0x4e4f534a, 4)
-    binHead.writeUInt32LE(binChunk.length, 0); binHead.writeUInt32LE(0x004e4942, 4)
-    return Buffer.concat([header, jsonHead, jsonChunk, binHead, binChunk])
 }
 
 main().catch(e => { console.error(e); process.exit(1) })
