@@ -82,6 +82,11 @@ const STOP = {azimuths: [40, -40], d: 3.4, roof: 1.4, open: G.stop.open, user: 4
 // closes that way: k 'auto' takes the biggest (k from 0.5 up by 0.05) that leaves it one (the search --way prints;
 // 0.2 mm to spare); VISOR_K sets it, VISOR_AZ the azimuth
 const VISOR = {azimuth: Number(process.env.VISOR_AZ || 45), k: process.env.VISOR_K ? Number(process.env.VISOR_K) : 'auto', gap: 0.8, t: 1.5}
+// the ball's way into its seat (and out), searched toward each of `azimuths` (the open sides): its centre on a grid
+// `step` apart in the upright plane that way, `along` steps out and `up` steps up at most, `spare` round the ball for
+// the print; out when its centre is `beside` from the axis (a ball bigger than 20 mm: more by as much as its radius
+// is), clear of the frame, and its bottom is over the case's top
+const WAY = {azimuths: [180, -150, -135], step: 0.25, along: 80, up: 60, spare: 0.2, beside: 14}
 // the lens's retainer, the base plate a mouse has under it (LM18-LSI datasheet, figure 2): the lens hangs on its two
 // posts in the sensor, nothing else holds it toward the ball, and its reference plane must stay 2.4 mm from the ball.
 // A strip on each of its long edges (its body 8.25 mm across, the optical centre on its middle line) presses its
@@ -287,9 +292,9 @@ const main = async () => {
             .intersect(CrossSection.square([hoodFront + 0.5 - AXIS.x, hyM + hyU - 2 * HOOD.side]).translate([AXIS.x, -(hyU - HOOD.side)]))
         // (0.01 out, so its straight sides do not lie on the walls' faces, which left faces of no thickness there)
         const Pr = P.add(ballRoom).offset(-ROUND.plan, 'Round', 2, 32).offset(ROUND.plan + 0.01, 'Round', 2, 32)
-        const r = ROUND.top, steps = 16, layers = [Pr.extrude(TOP - r - CASE_TOP + 0.01).translate([0, 0, CASE_TOP - 0.01])]
-        for (let k = 0; k < steps; k++) {
-            const z0 = TOP - r + r * k / steps, z1 = TOP - r + r * (k + 1) / steps, dz = (z0 + z1) / 2 - (TOP - r)
+        const r = ROUND.top, bands = 16, layers = [Pr.extrude(TOP - r - CASE_TOP + 0.01).translate([0, 0, CASE_TOP - 0.01])]
+        for (let k = 0; k < bands; k++) {
+            const z0 = TOP - r + r * k / bands, z1 = TOP - r + r * (k + 1) / bands, dz = (z0 + z1) / 2 - (TOP - r)
             layers.push(Pr.offset(-(r - Math.sqrt(r * r - dz * dz)), 'Round', 2, 32).extrude(z1 - z0 + 0.001).translate([0, 0, z0]))
         }
         // (the prism 0.05 out past the outline's outsides, its rooms as they are: on the outline itself the cut left
@@ -311,30 +316,29 @@ const main = async () => {
     // over each screw a way down for it and the screwdriver, through the seat's shell and rim where they overhang it
     // (the hole nearer the ball, 14.5 from the axis, is under the shell however thin)
     for (const [x, y] of HOLES) frame = frame.subtract(disc(SCREW.head + 0.4, x, y, CASE_TOP - 0.01, 50))
-    // the ball's way into its seat (and out): a search on a grid, its centre in the upright plane toward each open
-    // side, 0.2 mm to spare round it for the print; by azimuth, the way or null
+    // the ball's way into its seat (and out), a search on WAY's grid: by azimuth, the way or null
     const ways = solid => {
         const near = solid.intersect(box(C[0] - 30, C[0] + 30, AXIS.y - 30, AXIS.y + 30, 0, 50))
-        const hits = (x, y, z) => near.intersect(Manifold.sphere(R + 0.2, 40).translate([x, y, z])).volume() > 0.01
-        const STEP = 0.25, found = {}
-        for (const az of [180, -150, -135]) {
+        const hits = (x, y, z) => near.intersect(Manifold.sphere(R + WAY.spare, 40).translate([x, y, z])).volume() > 0.01
+        const found = {}
+        for (const az of WAY.azimuths) {
             const [dx, dy] = [Math.cos(az * Math.PI / 180), Math.sin(az * Math.PI / 180)]
             const seen = new Map(), queue = [[0, 0]]; seen.set('0,0', null); let out = null
             while (queue.length && !out) {
                 const [i, j] = queue.shift()
                 for (const [di, dj] of [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1]]) {
                     const a = i + di, b = j + dj, key = `${a},${b}`
-                    if (a < 0 || b < 0 || a > 80 || b > 60 || seen.has(key)) continue
+                    if (a < 0 || b < 0 || a > WAY.along || b > WAY.up || seen.has(key)) continue
                     seen.set(key, `${i},${j}`)
-                    if (hits(C[0] + a * STEP * dx, C[1] + a * STEP * dy, C[2] + b * STEP)) continue
+                    if (hits(C[0] + a * WAY.step * dx, C[1] + a * WAY.step * dy, C[2] + b * WAY.step)) continue
                     // out: beside the frame, over the case's top
-                    if (a * STEP >= 14 + R - 10 && C[2] + b * STEP - R >= CASE_TOP) { out = key; break }
+                    if (a * WAY.step >= WAY.beside + R - 10 && C[2] + b * WAY.step - R >= CASE_TOP) { out = key; break }
                     queue.push([a, b])
                 }
             }
-            let path = [], k = out
-            while (k) { path.unshift(k.split(',').map(v => Number(v) * STEP)); k = seen.get(k) }
-            found[az] = out ? path : null
+            let way = [], k = out
+            while (k) { way.unshift(k.split(',').map(v => Number(v) * WAY.step)); k = seen.get(k) }
+            found[az] = out ? way : null
         }
         return found
     }
@@ -358,7 +362,7 @@ const main = async () => {
     // points closer than 0.001 mm merged: the booleans round the posts leave edges of no length
     frame = frame.simplify(0.001)
     // slivers the booleans leave (no volume) out
-    { const pieces = frame.decompose(); if (pieces.length > 1) frame = Manifold.union(pieces.filter(p => p.volume() > 0.01)) }
+    { const solids = frame.decompose(); if (solids.length > 1) frame = Manifold.union(solids.filter(p => p.volume() > 0.01)) }
     // what the frame must keep clear of, checked: the ball (and 0.3 round it), the sensor board, its lens and its body,
     // the header in front of it (body and pins), the pogo pins' solder
     const keepClear = {
@@ -372,13 +376,13 @@ const main = async () => {
         'optical path': box(AXIS.x + R - 1, SENSOR.lens.x0, AXIS.y - 3, AXIS.y + 3, AXIS.z - 3, AXIS.z + 3).subtract(Manifold.sphere(R, 72).translate(C)),
     }
     if (process.argv.includes('--way'))
-        for (const [az, path] of Object.entries(ways(frame)))
-            console.log(`  the ball's way out toward azimuth ${az}: ${path ? path.filter((p, i) => i % 4 === 0 || i === path.length - 1).map(([a, b]) => `(${a}, +${b})`).join(' ') : 'none'}`)
+        for (const [az, way] of Object.entries(ways(frame)))
+            console.log(`  the ball's way out toward azimuth ${az}: ${way ? way.filter((p, i) => i % 4 === 0 || i === way.length - 1).map(([a, b]) => `(${a}, +${b})`).join(' ') : 'none'}`)
     {
         const zc = SENSOR.top + SLOT.gap + 0.3, room = CrossSection.square([SENSOR.body.x1 + SLOT.gap - (SENSOR.x0 - SLOT.gap), SENSOR.y1 - SENSOR.y0 + 2 * SLOT.gap])
             .translate([SENSOR.x0 - SLOT.gap, -(SENSOR.y1 + SLOT.gap)])
-        const open = room.subtract(frame.slice(zc)).area()
-        if (open > 0.01) console.log(`  the hood's top is open over the rooms inside it: ${open.toFixed(2)} mm2`)
+        const openArea = room.subtract(frame.slice(zc)).area()
+        if (openArea > 0.01) console.log(`  the hood's top is open over the rooms inside it: ${openArea.toFixed(2)} mm2`)
     }
     for (const [name, solid] of Object.entries(keepClear)) {
         const v = frame.intersect(solid).volume()
