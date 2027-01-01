@@ -25,7 +25,7 @@
 //   manifold-3d (MANIFOLD=<a node_modules folder that has it>); ERGOCAI_LIB for the mount's footprint
 const fs = require('fs')
 const path = require('path')
-const {pathToFileURL} = require('url')
+const {loadManifold, stl, glb, step} = require('../../../tools/mesh')
 const arg = (name, value) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : value }
 const OUT = arg('out', path.join(__dirname, 'frame.stl'))
 const BASE_OUT = arg('base-out', path.join(__dirname, 'base.stl'))
@@ -115,11 +115,7 @@ const TONGUE = {under: 1.0, half: 3.0, t: 1.2, chamfer: 0.5, clear: 0.8}
 const SEGMENTS = 64
 
 const main = async () => {
-    const where = process.env.MANIFOLD || path.join(__dirname, 'node_modules')
-    const entry = [path.join(where, 'manifold-3d', 'manifold.js'), path.join(where, 'node_modules', 'manifold-3d', 'manifold.js')].find(p => fs.existsSync(p))
-    if (!entry) throw new Error(`no manifold-3d in ${where}: set MANIFOLD`)
-    const wasm = await (await import(pathToFileURL(entry).href)).default(); wasm.setup()
-    const {Manifold, CrossSection} = wasm
+    const {Manifold, CrossSection} = await loadManifold(__dirname, 'set MANIFOLD')
     const box = (x0, x1, y0, y1, z0, z1) => Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, -y1, z0])   // KiCad y
     // a box with every edge r round: the hull of a ball in each corner
     const rbox = (x0, x1, y0, y1, z0, z1, r) => Manifold.hull([x0 + r, x1 - r].flatMap(x => [y0 + r, y1 - r].flatMap(y => [z0 + r, z1 - r]
@@ -427,143 +423,14 @@ const main = async () => {
     const models = [{name: 'frame', solid: frame, rgb: [0.93, 0.93, 0.95]}, {name: 'base', solid: base, rgb: [0.3, 0.55, 0.9]},
                     {name: 'ball', solid: ballSolid, rgb: [0.78, 0.1, 0.1]},
                     ...supports.map((s, i) => ({name: `ball ${i + 1}`, solid: Manifold.sphere(SUPPORT / 2, 20).translate(s), rgb: [0.55, 0.56, 0.6]}))]
-    if (GLB) fs.writeFileSync(GLB, glb(models))
-    if (STEP) fs.writeFileSync(STEP, step(models, path.basename(STEP, path.extname(STEP))))
+    // (named retainer.js, as the committed cartridge.glb and ErgoCaiLib's STEP of it are)
+    if (GLB) fs.writeFileSync(GLB, glb(models, 'ErgoCai retainer.js (manifold-3d)'))
+    if (STEP) fs.writeFileSync(STEP, step(models, path.basename(STEP, path.extname(STEP)), 'retainer.js'))
     const bb = frame.boundingBox()
     console.log(`${OUT}: ${(frame.volume() / 1000).toFixed(2)} cm3, ${frame.decompose().length} piece(s), x ${bb.min[0].toFixed(2)}..${bb.max[0].toFixed(2)} ` +
                 `y ${bb.min[1].toFixed(2)}..${bb.max[1].toFixed(2)} z ${bb.min[2].toFixed(2)}..${bb.max[2].toFixed(2)}; ball top ${(AXIS.z + R).toFixed(1)} over the board ` +
                 `(${(AXIS.z + R + BOARD_TOP).toFixed(1)} over the case's bottom); screws ${reach.toFixed(1)} mm into the inserts`)
     console.log(`${BASE_OUT}: ${(base.volume() / 1000).toFixed(2)} cm3, ${base.decompose().length} piece(s)`)
-}
-
-// binary STL, as ergogen writes its cases
-const stl = (solid, header) => {
-    const {numProp, vertProperties: v, triVerts: t} = solid.getMesh()
-    const count = t.length / 3
-    const buffer = new ArrayBuffer(84 + 50 * count)
-    const view = new DataView(buffer)
-    for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i))
-    view.setUint32(80, count, true)
-    let at = 84
-    for (let i = 0; i < count; i++) {
-        const corner = k => [0, 1, 2].map(axis => v[t[3 * i + k] * numProp + axis])
-        const [a, b, c] = [corner(0), corner(1), corner(2)]
-        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
-        const w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-        const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
-        const len = Math.hypot(n[0], n[1], n[2]) || 1
-        for (const value of [n[0] / len, n[1] / len, n[2] / len, ...a, ...b, ...c]) {
-            view.setFloat32(at, value, true)
-            at += 4
-        }
-        view.setUint16(at, 0, true)
-        at += 2
-    }
-    return new Uint8Array(buffer)
-}
-
-// glTF binary of solids, a mesh each with its normals, in a colour of its own. glTF is in metres with y up, so
-// the model's (x, y, z) in mm is written as (x, z, -y) / 1000.
-const glb = (parts) => {
-    const chunks = [], bufferViews = [], accessors = [], meshes = [], materials = []
-    let offset = 0
-    const add = (array, target) => {
-        const bytes = Buffer.from(array.buffer)
-        chunks.push(bytes)
-        bufferViews.push({buffer: 0, byteOffset: offset, byteLength: bytes.length, target})
-        offset += bytes.length
-        return bufferViews.length - 1
-    }
-    for (const {name, solid, rgb} of parts) {
-        const {numProp, vertProperties: v, triVerts: t} = solid.calculateNormals(0, 30).getMesh()
-        const count = v.length / numProp
-        const positions = new Float32Array(count * 3), normals = new Float32Array(count * 3)
-        const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity]
-        for (let i = 0; i < count; i++) {
-            const [x, y, z, nx, ny, nz] = [0, 1, 2, 3, 4, 5].map(k => v[i * numProp + k])
-            const p = [x / 1000, z / 1000, -y / 1000]
-            positions.set(p, i * 3)
-            normals.set([nx, nz, -ny], i * 3)
-            p.forEach((value, k) => { min[k] = Math.min(min[k], value); max[k] = Math.max(max[k], value) })
-        }
-        const indices = new Uint32Array(t)
-        accessors.push({bufferView: add(positions, 34962), componentType: 5126, count, type: 'VEC3', min, max})
-        accessors.push({bufferView: add(normals, 34962), componentType: 5126, count, type: 'VEC3'})
-        accessors.push({bufferView: add(indices, 34963), componentType: 5125, count: indices.length, type: 'SCALAR'})
-        materials.push({name, pbrMetallicRoughness: {baseColorFactor: [...rgb, 1], metallicFactor: 0, roughnessFactor: 0.7}})
-        const at = accessors.length - 3
-        meshes.push({name, primitives: [{attributes: {POSITION: at, NORMAL: at + 1}, indices: at + 2, material: materials.length - 1}]})
-    }
-    const binary = Buffer.concat(chunks)
-    const json = {
-        asset: {version: '2.0', generator: 'ErgoCai retainer.js (manifold-3d)'},
-        scene: 0, scenes: [{nodes: meshes.map((_, i) => i)}], nodes: meshes.map((m, i) => ({mesh: i, name: m.name})),
-        meshes, materials, buffers: [{byteLength: binary.length}], bufferViews, accessors,
-    }
-    const pad = (buffer, fill) => Buffer.concat([buffer, Buffer.alloc((4 - buffer.length % 4) % 4, fill)])
-    const jsonChunk = pad(Buffer.from(JSON.stringify(json)), 0x20), binChunk = pad(binary, 0)
-    const header = Buffer.alloc(12), jsonHead = Buffer.alloc(8), binHead = Buffer.alloc(8)
-    header.writeUInt32LE(0x46546c67, 0); header.writeUInt32LE(2, 4)
-    header.writeUInt32LE(12 + 8 + jsonChunk.length + 8 + binChunk.length, 8)
-    jsonHead.writeUInt32LE(jsonChunk.length, 0); jsonHead.writeUInt32LE(0x4e4f534a, 4)
-    binHead.writeUInt32LE(binChunk.length, 0); binHead.writeUInt32LE(0x004e4942, 4)
-    return Buffer.concat([header, jsonHead, jsonChunk, binHead, binChunk])
-}
-
-// STEP (AP242) of tessellated solids, as trackball/PMW3610-pogo/cup/cup.js writes them: OCCT reads them as faces
-// that carry their triangulation, which KiCad's 3D viewer and ergogen-gui's 3D view draw
-const step = (parts, title) => {
-    const out = []
-    let id = 0
-    const e = (text) => { out.push(`#${++id}=${text};`); return `#${id}` }
-    const num = (v) => (Math.abs(v) < 5e-5 ? 0 : v).toFixed(4).replace(/0+$/, '')
-    const app = e(`APPLICATION_CONTEXT('managed model based 3d engineering')`)
-    e(`APPLICATION_PROTOCOL_DEFINITION('international standard','ap242_managed_model_based_3d_engineering',2011,${app})`)
-    const product = e(`PRODUCT('${title}','${title}','',(${e(`PRODUCT_CONTEXT('',${app},'mechanical')`)}))`)
-    const definition = e(`PRODUCT_DEFINITION('design','',${e(`PRODUCT_DEFINITION_FORMATION('','',${product})`)},` +
-                         `${e(`PRODUCT_DEFINITION_CONTEXT('part definition',${app},'design')`)})`)
-    const shape = e(`PRODUCT_DEFINITION_SHAPE('','',${definition})`)
-    const mm = e(`(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.))`)
-    const rad = e(`(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.))`)
-    const sr = e(`(NAMED_UNIT(*)SI_UNIT($,.STERADIAN.)SOLID_ANGLE_UNIT())`)
-    const accuracy = e(`UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-05),${mm},'distance_accuracy_value','confusion accuracy')`)
-    const context = e(`(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((${accuracy}))` +
-                      `GLOBAL_UNIT_ASSIGNED_CONTEXT((${mm},${rad},${sr}))REPRESENTATION_CONTEXT('',''))`)
-    const solids = [], styled = []
-    for (const {name, solid, rgb} of parts) {
-        const {numProp, vertProperties: v, triVerts: t} = solid.calculateNormals(0, 30).getMesh()
-        const count = v.length / numProp
-        const triple = (i, at) => `(${[0, 1, 2].map(k => num(v[i * numProp + at + k])).join(',')})`
-        const points = [], normals = []
-        // a point's normal must not be (0, 0, 0): KiCad's STEP reader drops the whole solid over one. The rounding's
-        // booleans leave points only on slivers of no area, which calculateNormals gives none; any unit vector does
-        for (let i = 0; i < count; i++) {
-            points.push(triple(i, 0))
-            const n = [3, 4, 5].map(k => v[i * numProp + k])
-            normals.push(Math.hypot(...n) > 1e-6 ? triple(i, 3) : '(0.,0.,1.)')
-        }
-        // and the triangles with an area only (the slivers change nothing of the shape)
-        const triangles = [], at = (i, k) => v[i * numProp + k]
-        for (let i = 0; i < t.length; i += 3) {
-            const [a, b, c] = [t[i], t[i + 1], t[i + 2]], u = [0, 1, 2].map(k => at(b, k) - at(a, k)), w = [0, 1, 2].map(k => at(c, k) - at(a, k))
-            if (Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) < 1e-9) continue
-            triangles.push(`(${a + 1},${b + 1},${c + 1})`)
-        }
-        const coordinates = e(`COORDINATES_LIST('',${count},(${points.join(',')}))`)
-        const face = e(`TRIANGULATED_FACE('',${coordinates},${count},(${normals.join(',')}),$,(),(${triangles.join(',')}))`)
-        const item = e(`TESSELLATED_SOLID('${name}',(${face}),$)`)
-        solids.push(item)
-        const fill = e(`FILL_AREA_STYLE('',(${e(`FILL_AREA_STYLE_COLOUR('',${e(`COLOUR_RGB('',${rgb.map(num).join(',')})`)})`)}))`)
-        const side = e(`SURFACE_SIDE_STYLE('',(${e(`SURFACE_STYLE_FILL_AREA(${fill})`)}))`)
-        styled.push(e(`STYLED_ITEM('',(${e(`PRESENTATION_STYLE_ASSIGNMENT((${e(`SURFACE_STYLE_USAGE(.BOTH.,${side})`)}))`)}),${item})`))
-    }
-    const representation = e(`TESSELLATED_SHAPE_REPRESENTATION('${title}',(${solids.join(',')}),${context})`)
-    e(`SHAPE_DEFINITION_REPRESENTATION(${shape},${representation})`)
-    e(`MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(${styled.join(',')}),${context})`)
-    return ['ISO-10303-21;', 'HEADER;', `FILE_DESCRIPTION(('${title}'),'2;1');`,
-            `FILE_NAME('${title}.step','',(''),(''),'retainer.js','manifold-3d','');`,
-            `FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));`, 'ENDSEC;',
-            'DATA;', ...out, 'ENDSEC;', 'END-ISO-10303-21;', ''].join('\n')
 }
 
 main().catch(e => { console.error(e); process.exit(1) })
