@@ -1,0 +1,87 @@
+{
+ "jlc_fab e-paper": {
+  "stdout": "9937c604cad56848d95cc56dd886395e49f6852f90dcf51ee26d29f726a640c2",
+  "2.13inch-bom.csv": "376d17dbdbe418579d5802cc3f70a6d592bce33a813bed46985edf66c10639d3",
+  "2.13inch-cpl.csv": "7f8ccde2885084a45a2ece35f0123af58800f048dae3beda2eef8ea07fe10aa6",
+  "2.13inch-drc.json": "49137b8fa7787d2e51b645507918765330c0606965d90fe2cf186e85d2aadae1",
+  "2.13inch-drc.rpt": "f52cc9c4fd7ff9ed78e7c63e4a2d39847d29f2da0300ff32e66f6885d1ef7488",
+  "2.13inch-fab.json": "5ac26341e4d3b60abb52d899e67bbcbd1e33055578f2014fd61c2d8a90a78467",
+  "2.13inch-gerbers.zip": "74f7dc8b65f6cd88236394c5c01ce037723b577b3934bc6ab32ad1e5a2287fd0",
+  "2.13inch-jlc-geo.json": "23cb15d8f83da253a6447307b71e58a223f9bfc5509f179adc3ef9d82766c452",
+  "2.13inch-jlc-geo.txt": "00daf8a6e1abb09232a3f1dba4a44fae552a3cdfb817ea9ce6988b72ad7cb679"
+ },
+ "jlc_fab joystick": {
+  "stdout": "daa4777f980e87cc56728d9bb1321810c4ac5b93f52a8335eca1ea94069caf3d",
+  "Alpsalpine-pogo-drc.json": "9b18f2e7e7c20c7f1308d078c118fea6b840a692041d8956b9d34d4fb5968e3e",
+  "Alpsalpine-pogo-drc.rpt": "e12a0a7583af88fd21ff9c48440ce978ab61505d2c37440815c48e21cb9155a4",
+  "Alpsalpine-pogo-fab.json": "68d7b6e33cffe7bbcd90bd10eceaf90b32e1423339ed753c5561d158745d1970",
+  "Alpsalpine-pogo-gerbers.zip": "39286b7625e11760c520b588bfa113d80b5b858caf69aba3354732dbd4c68a86",
+  "Alpsalpine-pogo-jlc-geo.json": "437519b3dc2f2ad8563b12939723ff9172c1c28a8d7bee352791e0222abd2511",
+  "Alpsalpine-pogo-jlc-geo.txt": "c04b02d90014cbddd6cd1a7a60f938b406f181b3f7a5de1e3f67e79e0a77c666"
+ },
+ "jlc_fab trackball": {
+  "stdout": "b77fff3e1335fe5c760798fbc0542863e863c6336da386a0fbb13edc8d7da859",
+  "PMW3610-pogo-bom.csv": "186a6ccf018c31475ab6d5c116bbbad424ceaa68dd8f441f9745afbc90d13311",
+  "PMW3610-pogo-cpl.csv": "7a6639d276031c29d32e2fed97963e19413129096d1dbda0c8de71d841d451e6",
+  "PMW3610-pogo-drc.json": "128a64f1d8a959318c803297162376270866a1c5f518a168005c942e02251570",
+  "PMW3610-pogo-drc.rpt": "1c160574bb47a4914c23bd9cb615670ce3cfc0ce79701ca0691e55832e2436f5",
+  "PMW3610-pogo-fab.json": "26143d41ea24dcb7a45087ad52dacb250a33a718393f4dc7b47132404a6ca943",
+  "PMW3610-pogo-gerbers.zip": "af467f778b58a8b6c416fab959b1d175afef94c0564d5530f6be6f5db086637f",
+  "PMW3610-pogo-jlc-geo.json": "4c6bb48e2692b1cae7d7ffd34a7a45f4a6a52a9ceac84f8ec42d664d5b986252",
+  "PMW3610-pogo-jlc-geo.txt": "839407f18956bbd0afe2a31bf25137f9fe3a67d49530e5fdebdb399e71ee51e0"
+ },
+ "jlc_fab card": {
+  "stdout": "b4bb045617e785412224dbd82699fb9bd1ff3aa93dd3ace57b9c9b84b73647b2",
+  "ErgoCai_nRF52840_Card_2x20-bom.csv": "037e374df2656b3806ef9de5ad3ce916c237fc5acfd10610d54a83d4d5debf4f",
+  "ErgoCai_nRF52840_Card_2x20-cpl.csv": "e621cf5acdae9b699dc632598c9fba3c8777fd375cfc4c547cb9e8132ad20c4e",
+  "ErgoCai_nRF52840_Card_2x20-drc.json": "5efc1e3e9c82a2fb87415a8d61880d83da28a1d135a023b6cfce7ae335904562",
+  "ErgoCai_nRF52840_Card_2x20-drc.rpt": "87fcfc2ef61f6abb70e770f7639ab94b61c9aeaf6af9f79326fd03356573e7f8",
+  "ErgoCai_nRF52840_Card_2x20-fab.json": "cc8673d95915328171b6723c7754311cb35da7e6ede5e7982e7829efa0c96af8",
+  "ErgoCai_nRF52840_Card_2x20-gerbers.zip": "95e6c740bae44968e1978e89a03022d19059525e140323895074c11f210a8270",
+  "ErgoCai_nRF52840_Card_2x20-jlc-geo.json": "c1c2a7c28b09f05dd72f4423308546160ff1659e1c8531947815a6c00fcbaba4",
+  "ErgoCai_nRF52840_Card_2x20-jlc-geo.txt": "12153aaed3ae454909615bdf7c80cee7eec03d6b6eadc099628f4a4cc4ef65ad"
+ },
+ "jlc_fab key panel": {
+  "stdout": "a17107083f898d6a2bea06607e3ee6cf32e6db1dfc6ce3c8a4b8f87a90b5e19f",
+  "key_panel-bom.csv": "b1005e9dafeb39233472b9cb907e7b275c33ac1b1ca0943196094c4acca07504",
+  "key_panel-cpl.csv": "4961ed8a75685cc7b8cabe08f1c1769c4627e2a49792b6e969d017abc90e87ad",
+  "key_panel-drc.json": "190f67232d2338db40345517a2655ce37de72341bd03297df5d09477bd7e3f5f",
+  "key_panel-drc.rpt": "6277a2b23bacc27a8b4098f86035c36e346ddbd03770ad50e422f10f479b66ab",
+  "key_panel-fab.json": "7078e35f2f6458615690b478989c0367f3b388a3ddeb5003658efbd9c9c35eea",
+  "key_panel-gerbers.zip": "661ff0803f067a1ca3dd42d71c3342309991fc748440991f4879f4218dfc4fd5",
+  "key_panel-jlc-geo.json": "a9bf767f3e2dc57ee8c71fe1e34d098017da1b1b86eb953123c1d3dcf4c61544",
+  "key_panel-jlc-geo.txt": "556709c2ba4ace0d11cec4f9f7d70cbb4a630d2b7df7d5486ab3612e5703fb78"
+ },
+ "jlc_fab e-paper --tht --allow-missing": {
+  "stdout": "62aa8377e660624bd47943324986d108ee50058c9ba2286425d4e788a763f527",
+  "2.13inch-bom.csv": "376d17dbdbe418579d5802cc3f70a6d592bce33a813bed46985edf66c10639d3",
+  "2.13inch-cpl.csv": "7f8ccde2885084a45a2ece35f0123af58800f048dae3beda2eef8ea07fe10aa6",
+  "2.13inch-fab.json": "0a32c350818d592337ed655c75fc43a66a4aaf5f3ff455d416ff4de4f6a8a6f6",
+  "2.13inch-gerbers.zip": "74f7dc8b65f6cd88236394c5c01ce037723b577b3934bc6ab32ad1e5a2287fd0"
+ },
+ "jlc_fab joystick --rules": {
+  "stdout": "c77fd1d30513e89a6988d136563d5063ed9b3b475a44ea16cac0426d1bf1cdc8",
+  "Alpsalpine-pogo-drc.json": "9b18f2e7e7c20c7f1308d078c118fea6b840a692041d8956b9d34d4fb5968e3e",
+  "Alpsalpine-pogo-drc.rpt": "e12a0a7583af88fd21ff9c48440ce978ab61505d2c37440815c48e21cb9155a4",
+  "Alpsalpine-pogo-fab.json": "134837987006391c093a06fdd27dcae6496719d7cb01931c2d7fc6e81f6504e8",
+  "Alpsalpine-pogo-gerbers.zip": "39286b7625e11760c520b588bfa113d80b5b858caf69aba3354732dbd4c68a86"
+ },
+ "silk_min e-paper": {
+  "stdout": "2b89554d1f5b23f48aa5f13c4a81661cd342fe484734e5b6974933578a4156c8",
+  "out.kicad_pcb": "833052ceca63d00e7147967ce4f5b472915c5f89e11807a5dadd8cafd8cc9781",
+  "out.kicad_prl": "6d0d21387edd1110f93e1e46bb08aa175174cafb8fac3ed484f1fcd80f768618",
+  "out.kicad_pro": "c15c9d5adada79fc73bc9605b3d9f0b716b98e3ae5cf349edd813f588849703d"
+ },
+ "silk_min e-paper, higher minimums": {
+  "stdout": "50067a376aa6144767d40a113b426ebf11efe590c691326ec26675c428aff9b5",
+  "out.kicad_pcb": "6a061e600a02193cc9c036a340e023547819a068239a75b51df001b54d4aad41",
+  "out.kicad_prl": "6d0d21387edd1110f93e1e46bb08aa175174cafb8fac3ed484f1fcd80f768618",
+  "out.kicad_pro": "c15c9d5adada79fc73bc9605b3d9f0b716b98e3ae5cf349edd813f588849703d"
+ },
+ "silk_min card, higher minimums": {
+  "stdout": "88399ce35ae89955cd91caac3815e8b1e8de29589c3b4d9b0ba140b4255b859d",
+  "out.kicad_pcb": "68bb71ce9f6061bb2b831adcec6644bd390f89b7830df4f59691a0dbaf169126",
+  "out.kicad_prl": "6d0d21387edd1110f93e1e46bb08aa175174cafb8fac3ed484f1fcd80f768618",
+  "out.kicad_pro": "bee80b8d559f2c65e00043ab2abfec035e5204edacfec0de2f0afc6e65db0e30"
+ }
+}

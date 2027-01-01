@@ -1,0 +1,104 @@
+{
+ "tent": {
+  "stdout": "5a9273bfb588cca523e0cbe350b190fbbea6b7c8f3d8177a99ce796499a96ffe",
+  "bumper.glb": "c3f15a5d9b77e8fa4f96afb8c94fe0ef9e49a7cd5d105b79099ac90edcc46708",
+  "seat-mirrored.glb": "fbb2369e9e7936510c67f5f1be253f70e516e394bcf8f8f270a060e19acff0a4",
+  "seat-mirrored.stl": "f3a7a6c81f1abfbec18a9c94ed6316c2c5e6266b88779ec7ca6ab77caa319adb",
+  "seat.glb": "45527101e1217dc4f38db57b3b2ba7fa70f8ccb696a0194d0b343d8925d17eb6",
+  "seat.stl": "02a84ba7aa454420b8b4a8d22bdd97282de1fd5a61f2b8614ca58a66b28d1913"
+ },
+ "retainer": {
+  "stdout": "d4a6de72bba0f8eda97da7114bc87c9edf2ba19a2dce2f68f397c9d96bb3cada",
+  "base.stl": "b4b37ee738463318ceff7a2333e506766873cc78d9c8dfea9f06565aff77d5d7",
+  "retainer.glb": "3ae8e6ec248722a80c6f6449c94ad78d4d79127971ff96db07c9288bc5d23e99",
+  "retainer.step": "91dd5272d08fa4f8526c5e7ffac31622d99e481a6fd11fb3e41b87f1a3422862",
+  "retainer.stl": "1b189e8f1d8e4f8daa8f80eba1fac2582b52dcfaac66d57419f78373774591ab"
+ },
+ "side": {
+  "stdout": "9a17da3308ce688c1d430612a20477714b0afd4f5b05b8eeee5e62e7b2dcc753",
+  "block-left.glb": "8fa26145b387d3ac852e7d784faa2355a09695d04ecb3a534d1e9801e0bd54d0",
+  "block-left.stl": "0a8dda51a3cfaccec8e70a7b1cb607d9cc1da83ceb876a753c8a500456e658e7",
+  "block-turned-left.glb": "7f1dc86331a7a8916c34d1cf2512fce8cc5432f07238e7811691f043d5f02847",
+  "block-turned.glb": "a91f8307501f3def2fe73875d851c81fb4190adaeb86caff92dcc68471492dbb",
+  "block.glb": "c9843f7ce29517489152ea10247d197cdd351262d966553051c39f0cd2ba1e85",
+  "block.stl": "a1201b0641ef1a2136c1db6c2598337a98a864deaa97eaf276dbb660c7ff8277",
+  "leg-0-left.glb": "ddc2653781e7fbd7280f5305d412d4c49b61729909e5d531138ab04997ce17eb",
+  "leg-0.glb": "3bc02e75584ba80546f678670a9036df317e1d376eabe6d07dde07d4be42362b",
+  "leg-110-left.glb": "7a0d9c6c47e94355c19a810e7fa5f43d4fd41e9293b94196a6796109ff751f79",
+  "leg-110.glb": "a3ddcefb0d33be7d1c1bcbe8cf7657cd524cf5c466f55e8deb0df8a39e58af36",
+  "leg-120-left.glb": "2bdce7db6ddcd69583e1492fed37d99317a5636ebeb12736a0e1247cd33a7211",
+  "leg-120.glb": "f7272be548b2f013d6ae564211ee2ae81cd8d03745ebf04f9df402322f9dd15a",
+  "leg-140-left.glb": "2386d5a565e8a196a4f65895fac4d39c239867d66406c64b353d8f81a0d88b13",
+  "leg-140.glb": "989ebb7b2275d1fe68059aadf2b8fae54c599c2d5bfb9beb5a9e9c0396c264d5",
+  "leg-left.stl": "6797243fde04bc1010399efe49972a3b4af3b70f1b67df07f406f1a9ceefc581",
+  "leg.stl": "9e66f6f23da4209bec49b3f8b7ae5b937f16b8e16fbbfe39c59e917c9d07f19e"
+ },
+ "cup round tabs": {
+  "stdout": "9cf943a1523fadcf1e048b016e3dc4874936aa4dddc162f6b6d973b073bd9e28",
+  "cup.glb": "0e3082f99880bff9d713b12b07f16da48d4c2cbb168a6871b03edc652843a7f8",
+  "cup.step": "23ef23928ddc9ec3058d485a39d02e7765911ff0fd90ad037ea6ee81e4a9b77d",
+  "cup.stl": "7892543926f79b301530613be2853fa03d233a6e4fd99b94b4bdde5887457b32",
+  "parts.md": "7880124fa848e5f8e3af31046f23554eb47a8210c3931d87c245520c0707148a",
+  "sections.svg": "a6c501cac6f5c57a2c7e500e3735a7a99c86b2ff1f74f8f7475594ec7e7999e0"
+ },
+ "cup round screws": {
+  "stdout": "6706d443f8298330940bc9414b13ffdaba08f87b41f976dfb7938bcf09eb2181",
+  "cup.glb": "c860ca43fa7477cd76715482d3cebc344a29eef3e9aa30f2f61f5a580fba4e4e",
+  "cup.step": "a8cf7e12df7f5fc9efd463aa48f70e087148657bbf4823d09ed63deee1f16fce",
+  "cup.stl": "e0085f2dc178b54bb56e6036ce7e28ed0c2aacb11979a548d6be04d6b4597a03",
+  "parts.md": "53765a4752ec17c17e805953e0fffbb6a940800ee59fddfd6c98bdff6e9a87f7",
+  "sections.svg": "0b8795ef2d4f7c8844dcac49908611b3ab93de9d3ab3d98535274f5bb21136f9"
+ },
+ "cup petals screws": {
+  "stdout": "048121f95fc3e214817847f295d5597d3106dde4087af7f33e4b1124ef827d2b",
+  "cup.glb": "65f88636e36cec3e2758304c1dac8641fb376c747e112b7b011c22bee398cbe7",
+  "cup.step": "9ab8b6a56c47b3d70196a8f8c0d6cc278b3d43eccfe2bdbabc75d64250807a06",
+  "cup.stl": "0e6dd8d3c5fd9a9f31ec1cc6bd7d30dbbb6fbf034ca809f1bb5d7bf123c30a44",
+  "parts.md": "da41961914e49e834447829717105a39f67e4c78ea9432bc31ffe041ead0c37c",
+  "sections.svg": "e965696b0fdf64371306477854111980528ccf321e705da41be53656fa7d3cc5"
+ },
+ "cup seat screws": {
+  "stdout": "99f458c1fbbda3a4637db282fc919eb83611c3813fa870bde2a4f734676bfaad",
+  "cup.glb": "5b827005a7ce4d2a22813ac90eeec4b8e7927b0817b08dd8bf10fbd5433ea17e",
+  "cup.step": "64f019433512ec09b6ea26b27d2976fdf9ea33ca9a6c49bb76ca1f47eb9c2a3d",
+  "cup.stl": "dd35e4baa024aa0ed03bb90bad4355de2160f8a67103b42627d8f0a5e74e92bb",
+  "parts.md": "f19198e97f86993ebc421f7e6f40ff1a04e3f77e617e07d57318376617789188",
+  "sections.svg": "c86858d3d158dfb303d27dd3250572c5ca256efa82c9a0b159aa7019656254f5"
+ },
+ "cup seat cartridge": {
+  "stdout": "928855b612a3562da733734fbe678ac57a5eb608c3cf59532e149ec5d20906aa",
+  "TrackballCup_PMW3610-pogo.glb": "90ed7620a843076ac13290e397cc46b4222f139163120402ece241e5488e7d59",
+  "TrackballCup_PMW3610-pogo.step": "deb9b5f3a588a55dc40d164fc090ed1e7b3b2422cec8d766058401d4a373a97e",
+  "base.stl": "4a52a2eedffa589b28573bdfb34677840f768235795c3b22778e37ad1cc6d727",
+  "cup.stl": "89f59d694f070deb1aab8712036d87e2d0cf54677fbbf88714acbc457a266c46",
+  "parts.md": "caf18e52609a64c9321dcf8f510c8b8bc0f2d16b8029debe1b295fc1e6bf13d8",
+  "sections.svg": "df7f226b87f401eeff98c0bbac3c6bd91b8a0f57d987a3f040205348bfe30c92"
+ },
+ "cup seat cartridge, 25 mm ball": {
+  "stdout": "daf78d9edc9f8a77e6a1454568ce60d09ffa2ab6559c399e7e8da27d686b9ace",
+  "base.stl": "4a52a2eedffa589b28573bdfb34677840f768235795c3b22778e37ad1cc6d727",
+  "cup.glb": "c887e7cd1fa98c95772e434c75ed2c24d019187bbfaf0f2353abef71109bd1d5",
+  "cup.step": "333b523b5cd36a765daeb9a6dcef6e68f0ebfc44d22ae58aa56addc08fd0d955",
+  "cup.stl": "b5aa85756052bc33aaf9872ae3a0f069e683f0bf36f46a31ec44b986b0e78414",
+  "parts.md": "6f2cb48240729bc3b15b0832d8e5f0f7bdcb67b48d9e45a5f2b74610f459256c",
+  "sections.svg": "9d40401076b9a737eac7676560ce77623e5419f283e4e19848da949fd33aead4"
+ },
+ "cup seat case": {
+  "stdout": "f5de9dac2c88bf85d8d560a736b84842d949249f7bdac1eb6150a6dd273d0398",
+  "TrackballCup_PMW3610.glb": "71b02b39587994b3e330208ebe64aa218132a9834996a76b4b48e1bd5edcf58d",
+  "TrackballCup_PMW3610.step": "5284d45d90309c8eca6fbda76f3e025d2f7cadf0b3fe0038fd04101fe1784772",
+  "cup.stl": "9149be626d3ea8f87a64797d94ef2ec1ccdd810ea581289635c04fe47b559e1d",
+  "parts.md": "f632df9804c299de7c6c59347956a9b344be6532b94d0870f3d5e5df2d58269f",
+  "sections.svg": "c972b1d3d8f34007198e7f7d1ce1e07e3a2d07e8142dcc0093240ba979e0ee25"
+ },
+ "cartridge": {
+  "stdout": "bf3b36ec83c8dd91be7b24c9e814f5a74df4099d2a4ed708aafe3a411a33594e",
+  "TrackballCartridge_PMW3610-side-pogo.step": "f4e3d229f7175ca92666a5cc5484fa75b96250669348df15efc2770a5425b126",
+  "base.stl": "9ae20780c513ca9bcaea1dd4e3928db8496735ca4033d649d78f0eabbc4ab0f9",
+  "cartridge.glb": "2b983701a83f77f505acfcfacb6617f4f37a8046a0f33f41cab248f9b4e60383",
+  "frame.stl": "8831d2b6ff99d30a5ad9b89becf1498d941759b6f7f335939fac9c44690c059d"
+ },
+ "side exports": {
+  "exports.json": "597f574081b819d16d263a98631c112807a7fa3928228a021393518ab4ac563c"
+ }
+}
