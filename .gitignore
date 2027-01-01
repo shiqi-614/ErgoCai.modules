@@ -12,3 +12,5 @@ gerber
 *.kicad_prl
 # the order files beside a board (tools/jlc_fab.py), its Gerber zip among them
 !**/jlc/*-gerbers.zip
+# Python's compiled modules, as tools/silk_min.py and tools/jlc_geo.py import tools/kicad_silk.py
+__pycache__/

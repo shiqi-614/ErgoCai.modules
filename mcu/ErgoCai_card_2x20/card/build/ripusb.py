@@ -1,4 +1,4 @@
-# ripusb.py <plan.json>: USB D+/D- no longer "norip" in a mkplan17.py plan (fixed, they walled IOs in at the new J1)
+# ripusb.py <plan.json>: USB D+/D- no longer "norip" in a mkplan_p4.py plan (fixed, they walled IOs in at the new J1)
 import json, sys
 p = json.load(open(sys.argv[1]))
 for n, o in p['order']:

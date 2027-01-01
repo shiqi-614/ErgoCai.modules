@@ -12,7 +12,7 @@ of that width may not use: the exact distance from the cell centre to every othe
 tracks as capsules, vias as discs) against w/2 + 0.1 + a 0.02 mm margin (the margin covers the corner of a diagonal
 grid step). Edge 0.25, NPTH hole 0.2, hole to hole 0.2, no via in or touching any pad, no via centre in a small
 part's or the USB's courtyard, nothing new in the rule areas.
-Usage: route20.py in.kicad_pcb plan.json out.kicad_pcb
+Usage: route22.py in.kicad_pcb plan.json out.kicad_pcb
 plan.json: {"defaults": {...}, "order": [[net, {opts}], ...]}
   opts: w, cost {layer: factor}, via (mm), zones [{"r": [x0, y0, x1, y1] card mm, "layers": [...], "mul": f | "block": 1}],
         vzones [{"r": [...]}] (no vias), win (search margin mm)

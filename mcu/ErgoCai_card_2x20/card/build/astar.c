@@ -1,4 +1,4 @@
-/* Grid A* for route17.py: layers x cells x 9 direction states (8 directions + "just arrived by via / start").
+/* Grid A* for route22.py: layers x cells x 9 direction states (8 directions + "just arrived by via / start").
  * cost[l*NC + c]  < 0: blocked; else the cost of one unit step into cell c on layer l (includes congestion).
  * vcost[c]        < 0: no via; else the cost of a via at c (through all layers).
  * src/dst[l*NC+c] start / goal cells. Window [i0,i1) x [j0,j1).

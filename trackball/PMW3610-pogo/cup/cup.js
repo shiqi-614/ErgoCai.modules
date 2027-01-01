@@ -44,7 +44,8 @@
 //   (under 1 % strain); the skirts on the left and right edges only locate the cup.
 const fs = require('fs')
 const path = require('path')
-const {pathToFileURL} = require('url')
+const {loadManifold, stl, glb, step} = require('../../../tools/mesh')
+const {POGO, RIM_IN, RIM_OUT, ARM_SIDES, shapes, hookArms, basePlate, baseCuts} = require('../../../tools/pogo')
 
 const arg = (name, value) => {
     const i = process.argv.indexOf(`--${name}`)
@@ -82,6 +83,23 @@ const STYLE = arg('style', 'round')
 if (!['round', 'petals', 'seat'].includes(STYLE)) throw new Error(`--style round, petals or seat, not ${STYLE}`)
 if (STYLE !== 'round' && FIX === 'tabs') throw new Error(`--style ${STYLE} has no skirts for the tabs: --fix screws or cartridge`)
 if ((FIX === 'cartridge' || CASE) && STYLE !== 'seat') throw new Error(`--fix ${FIX} is for --style seat`)
+// what main makes for each of the six --fix and --style the checks above let through (the body and the rim's cuts,
+// and with seat the holding balls and the lens's retainer, go by --style alone):
+// - skirt: the skirts round the board's left and right edges, and the snap tabs;
+// - bosses: the plate's corners, under the screw heads;
+// - board: the module board's room, under the plate;
+// - holes: at each of HOLES, the module's screw heads' pockets (head), the inserts' holes (insert) or the screws' holes
+//   through the bosses (boss);
+// - cartridge: the cartridge's screws' clearance, countersinks and ways down, and the pins' solder;
+// - frame: the cartridge's frame round the cup, and but for case its base (cartridge())
+const MAKES = {
+    'tabs round': {skirt: true, board: true, holes: 'head'},
+    'screws round': {bosses: true, holes: 'boss'},
+    'screws petals': {bosses: true, holes: 'boss'},
+    'screws seat': {holes: 'insert'},
+    'cartridge seat': {board: true, cartridge: true, frame: true},
+    'case seat': {board: true, frame: true},
+}[`${FIX} ${STYLE}`]
 
 const Z_GAP = 2.4                                // reference plane to the ball's surface
 // between the ball and the cup: --style seat leaves the ball the support balls' half that stands out of the wall
@@ -102,30 +120,15 @@ const LOBES = CASE ? [[-12.35, 10.85], [12.35, 10.85], [-12.35, -10.85], [12.35,
 const HOLES = CASE ? [] : FIX === 'screws' ? [[-11.8, 11.8], [12.35, 11.8], [-11.8, -11.8], [12.35, -11.8]]
                                : [[-12.35, 10.85], [12.35, 10.85], [-12.35, -10.85], [12.35, -10.85]]
 // --fix cartridge: the two over ErgoCai Curved's seat's screws, as the retainer's: no spigot, no insert, no screw
-const SEATED = FIX === 'cartridge' ? [[12.35, 10.85], [-12.35, -10.85]] : []
+const SEATED = FIX === 'cartridge' ? POGO.seated : []
 const seated = ([x, y]) => SEATED.some(([sx, sy]) => sx === x && sy === y)
 const SCREWED = HOLES.filter(hole => !seated(hole))   // the cartridge's own screws
-// --fix cartridge, as joystick/Alpsalpine-pogo/retainer/retainer.js has it (its comments say what each rests on): the
-// keyboard board's top over the case's bottom, the board 3.8 mm over it on the base's spacers (the pins at 3.8 mm),
-// the case's top layer 18..21 and its opening, the mount's courtyard the case cuts round
-const CART = {
-    keyboardTop: 8.0, spacer: 3.8, clamp: 0.1, caseTop: 21.0, ledge: 18.0,
-    opening: {x0: -16.1, x1: 16.1, y: 14.6}, courtyard: {x0: -14.6, x1: 14.6, y: 13.1, grown: 1.5},
-    spacerD: 5.2, spigot: 2.15, spigotH: 1.2, chamfer: 0.2,
-    insert: {length: 3.0, hole: 3.2, extra: 0.2},               // M2 x 3 x 3.2, in the spacers' tops
-    plate: {t: 1.0, inset: 0.3, r: 2.15, pads: {x0: 9.4, x1: 12.6, y: 8.0}},
-    rim: {gap: 0.15, wall: 1.0, z0: -1.6},
-    arm: {root: 9.0, free: -7.0, z0: 0.4, post: 1.5}, hook: {length: 4.0, reach: 1.0, ramp: 0.7, flat: 0.5},
-    lever: {length: 4.0, t: 1.5, over: 1.5}, slot: 0.5, grip: {ribs: 2, rib: 0.2, pitch: 0.35, depth: 0.3},
-    bend: 1.2,                                                   // the arms' room to bend in, past the rim's inside
-    solder: {x0: 9.4, x1: 12.6, y: 8.0, h: 1.0},                // the pogo pins' solder on the board's top
-    // the screws: the two at the spigots' corners (16.4 mm off the ball's axis, past the shell) countersunk down
-    // through the cup's bosses and the board into the inserts in the spacers, as the retainer's
-    top: {length: 12, clear: 2.3, head: 3.8, way: 0.4},
-    // the spacers over the seat's screws (M2 pan heads, 4.0 round, 1.6 tall), a pocket from below; the plate open
-    // over the seat's PA's pins
-    seatHole: {d: 6.0, pocket: 4.4, depth: 1.7}, window: {x0: -6, x1: 6, y0: -8.28, y1: -5.72},
-}
+// --fix cartridge: the pogo cartridge's sizes, as joystick/Alpsalpine-pogo/retainer/retainer.js takes them
+// (tools/pogo.js; the retainer's comments say what each rests on), and the cup's own: the arms' room to bend in, past
+// the rim's inside; the pogo pins' solder on the board's top; and the screws' way down, `way` wider than their heads.
+// The screws: the two at the spigots' corners (16.4 mm off the ball's axis, past the shell) countersunk down through
+// the cup's bosses and the board into the inserts in the spacers, as the retainer's
+const CART = {...POGO, bend: 1.2, solder: {x0: 9.4, x1: 12.6, y: 8.0, h: 1.0}, way: 0.4}
 const HEAD = {d: 4.4, h: 2.0}                    // pockets for the screw heads (M2 pan or DIN 965 heads)
 const STANDOFF = 3.0                             // the skirts keep this far from the holes' centres (standoffs 2.51)
 const PLATE = 1.0                                // over the board's top
@@ -167,19 +170,14 @@ const SEAT_PLINTH = LENS + Z_GAP + SEAT_PLINTH_OVER
 const RETAIN_Z = CENTRE + (R + CLEAR) * Math.sin(RETAIN.elevation * Math.PI / 180)
 const TOP = STYLE === 'seat' ? RETAIN_Z + SUPPORT / 2 + RETAIN.over : CENTRE + Math.sqrt((R + CLEAR) ** 2 - LIP.mouth ** 2)
 const SEGMENTS = 128
+const STL_HEADER = 'ErgoCai PMW3610-pogo ball cup (manifold-3d)'   // the cup's and the base's
 // --style seat: a holding ball's hole axis, its distance from the ball's axis at RETAIN_Z: the cavity's wall there,
 // and RETAIN.out more
 const retainAxis = () => (R + CLEAR) * Math.cos(RETAIN.elevation * Math.PI / 180) + RETAIN.out
 const retainers = () => RETAIN.azimuths.map(a => [retainAxis() * Math.cos(a * Math.PI / 180), retainAxis() * Math.sin(a * Math.PI / 180), RETAIN_Z])
 
 const main = async () => {
-    // the package exports ES modules only, so it is found by hand and imported by its file
-    const where = process.env.MANIFOLD || path.join(__dirname, 'node_modules')
-    const entry = [path.join(where, 'manifold-3d', 'manifold.js'), path.join(where, 'node_modules', 'manifold-3d', 'manifold.js')]
-        .find(f => fs.existsSync(f))
-    if (!entry) throw new Error(`no manifold-3d in ${where}: npm install in ${__dirname}, or MANIFOLD=<node_modules>`)
-    const wasm = await (await import(pathToFileURL(entry).href)).default()
-    wasm.setup()
+    const wasm = await loadManifold(__dirname, `npm install in ${__dirname}, or MANIFOLD=<node_modules>`)
     const {Manifold, CrossSection} = wasm
 
     // the board's outline grown by d, as a cross-section (symmetric in y, so the same in both frames)
@@ -217,8 +215,8 @@ const main = async () => {
     }
     let skirt = slab(board(SKIRT.gap + SKIRT.wall).subtract(board(SKIRT.gap)), -SKIRT.down, PLATE / 2)
         .intersect(Manifold.cube([BOARD.x1 - BOARD.x0 + 10, 2 * (BOARD.y1 - BOARD.r - STANDOFF + BOARD.r), 20], true))
-    if (FIX === 'tabs') cup = cup.add(skirt)
-    else if (STYLE !== 'seat') for (const [x, y] of HOLES) cup = cup.add(near(BOSS.d, x, y, 0, BOSS.h))
+    if (MAKES.skirt) cup = cup.add(skirt)
+    if (MAKES.bosses) for (const [x, y] of HOLES) cup = cup.add(near(BOSS.d, x, y, 0, BOSS.h))
     // the snap tabs: a piece of the wall at the top and bottom edges' middles, cut free on three sides and run down
     // past the board, a hook under its bottom face
     const edge = BOARD.y1 + SKIRT.gap                   // the tabs' inner face, off the board's edge
@@ -237,18 +235,17 @@ const main = async () => {
         frees.push(Manifold.cube([TAB.width + 2 * TAB.slot, TAB.thick + 2 * TAB.slot + 2, TAB.top - zLow + 0.1])
             .translate([-TAB.width / 2 - TAB.slot, s > 0 ? sy0 : sy0 - 2, zLow - 0.05]))
     }
-    if (FIX === 'tabs') cup = cup.subtract(Manifold.union(frees)).add(Manifold.union(tabs))
+    if (MAKES.skirt) cup = cup.subtract(Manifold.union(frees)).add(Manifold.union(tabs))
 
     const cut = []
     cut.push(Manifold.sphere(R + CLEAR, SEGMENTS).translate([0, 0, CENTRE]))
     cut.push(Manifold.cube([POCKET.x1 - POCKET.x0, POCKET.y1 - POCKET.y0, BOTTOM + 0.01])
         .translate([POCKET.x0, -POCKET.y1, -0.01]))       // KiCad's y range, flipped
-    if (FIX !== 'screws') cut.push(slab(board(SKIRT.gap), -BOARD.t - SKIRT.gap, 0))   // the module board, and room round it
+    if (MAKES.board) cut.push(slab(board(SKIRT.gap), -BOARD.t - SKIRT.gap, 0))   // the module board, and room round it
     // the module's screw heads under the plate (tabs), or the cup's own screws through it (screws), or its inserts
     // (cartridge: the screws' clearance and countersinks below)
-    if (FIX !== 'cartridge') for (const [x, y] of HOLES) cut.push(FIX === 'tabs' ? near(HEAD.d, x, y, -0.1, HEAD.h)
-        : STYLE === 'seat' ? near(INSERT.hole, x, y, -0.1, INSERT.depth)
-        : near(BOSS.hole, x, y, -0.1, BOSS.h + 0.1))
+    const hole = {head: [HEAD.d, HEAD.h], insert: [INSERT.hole, INSERT.depth], boss: [BOSS.hole, BOSS.h + 0.1]}[MAKES.holes]
+    if (hole) for (const [x, y] of HOLES) cut.push(near(hole[0], x, y, -0.1, hole[1]))
     // each support ball's seat: a hole along the line to the ball's centre, from inside the cup down to where the
     // support ball, touching the ball, has its far side
     const reach = R + SUPPORT                           // from the ball's centre to the seat's bottom
@@ -290,16 +287,16 @@ const main = async () => {
         cut.push(Manifold.cube([OUTER + 2, LIP.slit, TOP - (CENTRE - LIP.below) + 1])
             .translate([0, -LIP.slit / 2, CENTRE - LIP.below]).rotate([0, 0, 30 + 360 * k / LIP.fingers]))
     }
-    if (FIX === 'cartridge') {
+    if (MAKES.cartridge) {
         // the bosses: the screws' clearance, countersunk at the top
         for (const [x, y] of SCREWED) {
-            cut.push(near(CART.top.clear, x, y, -0.1, SEAT_PLINTH + 0.1))
-            const sink = CART.top.head / 2 + 0.1
-            cut.push(Manifold.cylinder(sink - CART.top.clear / 2 + 0.01, CART.top.clear / 2, sink + 0.01, 48)
-                .translate([x, -y, SEAT_PLINTH - (sink - CART.top.clear / 2)]))
+            cut.push(near(CART.screw.clear, x, y, -0.1, SEAT_PLINTH + 0.1))
+            const sink = CART.screw.head / 2 + 0.1
+            cut.push(Manifold.cylinder(sink - CART.screw.clear / 2 + 0.01, CART.screw.clear / 2, sink + 0.01, 48)
+                .translate([x, -y, SEAT_PLINTH - (sink - CART.screw.clear / 2)]))
             // and over it a way down for the head and the driver, past the shell's bulge at the equator (the head's
             // edge 14.5 mm off the axis, the shell's outside 15): a groove up its outside
-            cut.push(near(CART.top.head + CART.top.way, x, y, SEAT_PLINTH, TOP + 1))
+            cut.push(near(CART.screw.head + CART.way, x, y, SEAT_PLINTH, TOP + 1))
         }
         // the pins' solder on the board's top
         cut.push(Manifold.cube([CART.solder.x1 - CART.solder.x0, 2 * CART.solder.y, CART.solder.h + 0.1])
@@ -317,15 +314,15 @@ const main = async () => {
         cup = cup.add(Manifold.union(strips).subtract(Manifold.sphere(R + CLEAR, SEGMENTS).translate([0, 0, CENTRE])))
     }
     let base = null
-    if (FIX === 'cartridge' || CASE) ({cup, base} = cartridge(wasm, cup))
+    if (MAKES.frame) ({cup, base} = cartridge(wasm, cup))
 
     const supports = AZIMUTHS.map(a => {
         const d = R + SUPPORT / 2, t = TILT * Math.PI / 180, p = a * Math.PI / 180
         return [d * Math.sin(t) * Math.cos(p), d * Math.sin(t) * Math.sin(p), CENTRE - d * Math.cos(t)]
     })
     if (STYLE === 'seat') supports.push(...retainers())     // and the balls that hold the ball down
-    fs.writeFileSync(OUT, stl(cup))
-    if (base) fs.writeFileSync(BASE_OUT || path.join(path.dirname(OUT), 'base.stl'), stl(base.translate([0, 0, CART.spacer + BOARD.t + CART.spigotH])))
+    fs.writeFileSync(OUT, stl(cup, STL_HEADER))
+    if (base) fs.writeFileSync(BASE_OUT || path.join(path.dirname(OUT), 'base.stl'), stl(base.translate([0, 0, CART.spacer.h + BOARD.t + CART.spacer.spigotH]), STL_HEADER))
     const ball = Manifold.sphere(R, 96).translate([0, 0, CENTRE])
     const supportBalls = Manifold.union(supports.map(s => Manifold.sphere(SUPPORT / 2, 24).translate(s)))
     const boardSolid = slab(board(0), -BOARD.t, 0)
@@ -337,8 +334,8 @@ const main = async () => {
                        {name: 'ball', solid: Manifold.sphere(R, 72).translate([0, 0, CENTRE]), rgb: [0.78, 0.1, 0.1]}]
         supports.forEach((s, i) => parts.push({name: `support ${i + 1}`, solid: Manifold.sphere(SUPPORT / 2, 20).translate(s),
                                                rgb: [0.55, 0.56, 0.6]}))
-        fs.writeFileSync(STEP, step(parts, path.basename(STEP, path.extname(STEP))))
-        if (GLB) { fs.writeFileSync(GLB, glb(parts)); console.log(`${GLB}: the same, glTF`) }
+        fs.writeFileSync(STEP, step(parts, path.basename(STEP, path.extname(STEP)), 'cup.js'))
+        if (GLB) { fs.writeFileSync(GLB, glb(parts, 'ErgoCai cup.js (manifold-3d)')); console.log(`${GLB}: the same, glTF`) }
         console.log(`${STEP}: ${parts.map(p => p.name).join(', ')}`)
     }
     const box = cup.boundingBox()
@@ -354,52 +351,31 @@ const main = async () => {
 // and the post under the stick, where the sensor is): {cup: the cup and the frame, base}. The cup's frame: x as the
 // board's, y as its -y, the board's top at z = 0.
 const cartridge = (wasm, seat) => {
-    const {Manifold, CrossSection} = wasm
+    const shape = shapes(wasm)
+    const {Manifold, box, disc, rounded} = shape
     const C = CART
     // (case: the frame on the keyboard board's top, no module board inside its rim)
-    const boardTop = CASE ? C.keyboardTop : C.keyboardTop + C.spacer + BOARD.t
+    const boardTop = CASE ? C.keyboardTop : C.keyboardTop + C.spacer.h + BOARD.t
     const rimZ0 = CASE ? 0 : C.rim.z0
     const ledge = C.ledge - boardTop, caseTop = C.caseTop - boardTop
-    const box = (x0, x1, y0, y1, z0, z1) => Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, -y1, z0])
-    const disc = (d, x, y, z0, z1) => Manifold.cylinder(z1 - z0, d / 2, d / 2, 48).translate([x, -y, z0])
-    const rounded = (by, z0, z1) => CrossSection.square([C.courtyard.x1 - C.courtyard.x0, 2 * C.courtyard.y])
-        .translate([C.courtyard.x0, -C.courtyard.y]).offset(by, 'Round', 2, 64).extrude(z1 - z0).translate([0, 0, z0])
-    const inner = {x0: BOARD.x0 - C.rim.gap, x1: BOARD.x1 + C.rim.gap, y: BOARD.y1 + C.rim.gap}
-    const outer = {x0: inner.x0 - C.rim.wall, x1: inner.x1 + C.rim.wall, y: inner.y + C.rim.wall}
     const holdTop = ledge + C.clamp
     const parts = []
     // the rim, the board's bottom to the hooks' tops, open over the arms
-    parts.push(box(outer.x0, outer.x1, -outer.y, outer.y, rimZ0, holdTop).subtract(box(inner.x0, inner.x1, -inner.y, inner.y, rimZ0 - 1, holdTop + 1)))
-    const sides = [{out: -1, x0: outer.x0, x1: inner.x0}, {out: 1, x0: inner.x1, x1: outer.x1}]
-    const openings = sides.map(({x0, x1}) => box(x0 - 0.1, x1 + 0.1, C.arm.free - C.slot, C.arm.root - C.arm.post, 0, holdTop + 1))
+    parts.push(box(RIM_OUT.x0, RIM_OUT.x1, -RIM_OUT.y, RIM_OUT.y, rimZ0, holdTop).subtract(box(RIM_IN.x0, RIM_IN.x1, -RIM_IN.y, RIM_IN.y, rimZ0 - 1, holdTop + 1)))
+    const openings = ARM_SIDES.map(({x0, x1}) => box(x0 - 0.1, x1 + 0.1, C.arm.free - C.slot, C.arm.root - C.arm.post, 0, holdTop + 1))
     parts[0] = parts[0].subtract(Manifold.union(openings))
     // the arms, their hooks and levers
-    const tabs = []
-    for (const {out, x0, x1} of sides) {
-        parts.push(box(x0, x1, C.arm.root - C.arm.post, C.arm.root, rimZ0, holdTop))
-        parts.push(box(x0, x1, C.arm.free, C.arm.root, C.arm.z0, holdTop))
-        const face = out > 0 ? x1 : x0, reach = out * C.hook.reach
-        const z1 = holdTop, zFlat = z1 - C.hook.flat, z0 = zFlat - C.hook.ramp
-        const hy0 = C.arm.free, hy1 = C.arm.free + C.hook.length
-        const corners = [[face, z0], [face, z1], [face + reach, z1], [face + reach, zFlat]]
-        tabs.push(Manifold.hull(corners.flatMap(([x, z]) => [[x, -hy0, z], [x, -hy1, z]])))
-        const lx0 = out > 0 ? x1 - C.lever.t : x0, lx1 = out > 0 ? x1 : x0 + C.lever.t
-        const r = C.lever.t / 2, top = caseTop + C.lever.over
-        tabs.push(box(lx0, lx1, C.arm.free, C.arm.free + C.lever.length, C.arm.z0, top - r))
-        tabs.push(Manifold.cylinder(C.lever.length, r, r, 48).rotate([90, 0, 0]).translate([(lx0 + lx1) / 2, -C.arm.free, top - r]))
-        for (let k = 0; k < C.grip.ribs; k++) {
-            const z = caseTop + 0.15 + C.grip.pitch * k
-            tabs.push(box(out > 0 ? x1 : x0 - C.grip.depth, out > 0 ? x1 + C.grip.depth : x0, C.arm.free, C.arm.free + C.lever.length, z, z + C.grip.rib))
-        }
-    }
+    const arms = hookArms(shape, rimZ0, holdTop, caseTop)
+    parts.push(...arms.parts)
+    const tabs = arms.tabs
     // the cup inside the opening (less the frame's own clearance), and clear of the arms and levers bending in
-    const fit = rounded(C.courtyard.grown - (C.opening.y - outer.y), -2, TOP + 1)
+    const fit = rounded(C.courtyard.grown - (C.opening.y - RIM_OUT.y), -2, TOP + 1)
     let cup = seat.intersect(fit)
-    for (const {out, x0, x1} of sides) {
-        const room = out > 0 ? [inner.x1 - C.lever.t - C.bend, outer.x1 + 1] : [outer.x0 - 1, inner.x0 + C.lever.t + C.bend]
+    for (const {out} of ARM_SIDES) {
+        const room = out > 0 ? [RIM_IN.x1 - C.lever.t - C.bend, RIM_OUT.x1 + 1] : [RIM_OUT.x0 - 1, RIM_IN.x0 + C.lever.t + C.bend]
         cup = cup.subtract(box(room[0], room[1], C.arm.free - C.slot, C.arm.root - C.arm.post + C.slot, -0.1, caseTop + C.lever.over + 1))
     }
-    const frame = Manifold.union([Manifold.union(parts).intersect(rounded(C.courtyard.grown - (C.opening.y - outer.y), rimZ0 - 1, holdTop + 0.02)),
+    const frame = Manifold.union([Manifold.union(parts).intersect(rounded(C.courtyard.grown - (C.opening.y - RIM_OUT.y), rimZ0 - 1, holdTop + 0.02)),
                                   cup, ...tabs])
     if (CASE) {
         console.log(`case: the frame on the keyboard board's top (${boardTop.toFixed(1)} over the case's bottom), the hooks ${C.clamp} mm over ` +
@@ -409,135 +385,23 @@ const cartridge = (wasm, seat) => {
     // the base: the plate on the keyboard board, open over the contact pads; the spacers under the board's holes,
     // each with a spigot into the mount's hole and an insert in its top (over the seat's screws: wider, a pocket from
     // below over the head, no spigot, no insert)
-    const floor = -BOARD.t - C.spacer
-    const plate = CrossSection.square([BOARD.x1 - BOARD.x0 - 2 * C.plate.inset - 2 * C.plate.r, 2 * (BOARD.y1 - C.plate.inset - C.plate.r)])
-        .translate([BOARD.x0 + C.plate.inset + C.plate.r, -(BOARD.y1 - C.plate.inset - C.plate.r)]).offset(C.plate.r, 'Round', 2, 64)
-        .extrude(C.plate.t).translate([0, 0, floor])
-        .subtract(box(C.plate.pads.x0, C.plate.pads.x1, -C.plate.pads.y, C.plate.pads.y, floor - 1, floor + C.plate.t + 1))
+    const floor = -BOARD.t - C.spacer.h
+    const plate = basePlate(shape, floor)
     const spacers = HOLES.map(([x, y]) => {
-        if (seated([x, y])) return disc(C.seatHole.d, x, y, floor, floor + C.spacer)
-        return disc(C.spacerD, x, y, floor, floor + C.spacer)
-            .add(disc(C.spigot, x, y, floor - C.spigotH, floor + 0.01))
-            .add(Manifold.cylinder(C.chamfer, C.spigot / 2 - C.chamfer, C.spigot / 2, 48).translate([x, -y, floor - C.spigotH - C.chamfer]))
-            .subtract(disc(C.insert.hole, x, y, floor + C.spacer - C.insert.length - C.insert.extra, floor + C.spacer + 0.01))
+        if (seated([x, y])) return disc(C.seatHole.d, x, y, floor, floor + C.spacer.h)
+        return disc(C.spacer.d, x, y, floor, floor + C.spacer.h)
+            .add(disc(C.spacer.spigot, x, y, floor - C.spacer.spigotH, floor + 0.01))
+            .add(Manifold.cylinder(C.spacer.chamfer, C.spacer.spigot / 2 - C.spacer.chamfer, C.spacer.spigot / 2, 48).translate([x, -y, floor - C.spacer.spigotH - C.spacer.chamfer]))
+            .subtract(disc(C.insert.hole, x, y, floor + C.spacer.h - C.insert.length - C.insert.extra, floor + C.spacer.h + 0.01))
     })
-    const base = Manifold.union([plate, ...spacers])
-        .subtract(Manifold.union(SEATED.map(([x, y]) => disc(C.seatHole.pocket, x, y, floor - 1, floor + C.seatHole.depth))))
-        .subtract(box(C.window.x0, C.window.x1, C.window.y0, C.window.y1, floor - 1, floor + C.plate.t + 1))
-    const topReach = C.top.length - SEAT_PLINTH - BOARD.t
+    const base = baseCuts(shape, Manifold.union([plate, ...spacers]), floor)
+    const topReach = C.screw.length - SEAT_PLINTH - BOARD.t
     if (topReach > C.insert.length) throw new Error(`the screws reach ${(topReach - C.insert.length).toFixed(1)} mm past their inserts`)
     console.log(`cartridge: the board's top ${boardTop.toFixed(1)} over the case's bottom, the hooks ${C.clamp} mm over the ledge at ` +
-                `${ledge.toFixed(1)}; ${SCREWED.length} screws M2 x ${C.top.length} countersunk, down (${topReach.toFixed(1)} mm into the spacers' inserts); ` +
+                `${ledge.toFixed(1)}; ${SCREWED.length} screws M2 x ${C.screw.length} countersunk, down (${topReach.toFixed(1)} mm into the spacers' inserts); ` +
                 `over the seat's screws at ${SEATED.map(([x, y]) => `(${x}, ${y})`).join(' and ')}, ${C.seatHole.d} mm spacers, ` +
                 `${C.seatHole.pocket} x ${C.seatHole.depth} mm pockets, no spigots, no inserts; the plate open over ${Object.values(C.window).join(',')}`)
     return {cup: frame, base}
-}
-
-// glTF binary of solids, a mesh each with its normals, in a colour of its own. glTF is in metres with y up, so
-// the model's (x, y, z) in mm is written as (x, z, -y) / 1000.
-const glb = (parts) => {
-    const chunks = [], bufferViews = [], accessors = [], meshes = [], materials = []
-    let offset = 0
-    const add = (array, target) => {
-        const bytes = Buffer.from(array.buffer)
-        chunks.push(bytes)
-        bufferViews.push({buffer: 0, byteOffset: offset, byteLength: bytes.length, target})
-        offset += bytes.length
-        return bufferViews.length - 1
-    }
-    for (const {name, solid, rgb} of parts) {
-        const {numProp, vertProperties: v, triVerts: t} = solid.calculateNormals(0, 30).getMesh()
-        const count = v.length / numProp
-        const positions = new Float32Array(count * 3), normals = new Float32Array(count * 3)
-        const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity]
-        for (let i = 0; i < count; i++) {
-            const [x, y, z, nx, ny, nz] = [0, 1, 2, 3, 4, 5].map(k => v[i * numProp + k])
-            const p = [x / 1000, z / 1000, -y / 1000]
-            positions.set(p, i * 3)
-            normals.set([nx, nz, -ny], i * 3)
-            p.forEach((value, k) => { min[k] = Math.min(min[k], value); max[k] = Math.max(max[k], value) })
-        }
-        const indices = new Uint32Array(t)
-        accessors.push({bufferView: add(positions, 34962), componentType: 5126, count, type: 'VEC3', min, max})
-        accessors.push({bufferView: add(normals, 34962), componentType: 5126, count, type: 'VEC3'})
-        accessors.push({bufferView: add(indices, 34963), componentType: 5125, count: indices.length, type: 'SCALAR'})
-        materials.push({name, pbrMetallicRoughness: {baseColorFactor: [...rgb, 1], metallicFactor: 0, roughnessFactor: 0.7}})
-        const at = accessors.length - 3
-        meshes.push({name, primitives: [{attributes: {POSITION: at, NORMAL: at + 1}, indices: at + 2, material: materials.length - 1}]})
-    }
-    const binary = Buffer.concat(chunks)
-    const json = {
-        asset: {version: '2.0', generator: 'ErgoCai cup.js (manifold-3d)'},
-        scene: 0, scenes: [{nodes: meshes.map((_, i) => i)}], nodes: meshes.map((m, i) => ({mesh: i, name: m.name})),
-        meshes, materials, buffers: [{byteLength: binary.length}], bufferViews, accessors,
-    }
-    const pad = (buffer, fill) => Buffer.concat([buffer, Buffer.alloc((4 - buffer.length % 4) % 4, fill)])
-    const jsonChunk = pad(Buffer.from(JSON.stringify(json)), 0x20), binChunk = pad(binary, 0)
-    const header = Buffer.alloc(12), jsonHead = Buffer.alloc(8), binHead = Buffer.alloc(8)
-    header.writeUInt32LE(0x46546c67, 0); header.writeUInt32LE(2, 4)
-    header.writeUInt32LE(12 + 8 + jsonChunk.length + 8 + binChunk.length, 8)
-    jsonHead.writeUInt32LE(jsonChunk.length, 0); jsonHead.writeUInt32LE(0x4e4f534a, 4)
-    binHead.writeUInt32LE(binChunk.length, 0); binHead.writeUInt32LE(0x004e4942, 4)
-    return Buffer.concat([header, jsonHead, jsonChunk, binHead, binChunk])
-}
-
-// STEP (AP242) of tessellated solids: each a TRIANGULATED_FACE of the mesh, in a colour of its own, with normals
-// that keep edges over 30 degrees sharp. OCCT (7.7 on) reads these as faces that carry their triangulation, which is
-// what KiCad's 3D viewer and its .glb export draw; a faceted B-rep (FACE and POLY_LOOP) comes in without one and is
-// left out of the .glb.
-const step = (parts, title) => {
-    const out = []
-    let id = 0
-    const e = (text) => { out.push(`#${++id}=${text};`); return `#${id}` }
-    const num = (v) => (Math.abs(v) < 5e-5 ? 0 : v).toFixed(4).replace(/0+$/, '')     // REAL: always a point
-    const app = e(`APPLICATION_CONTEXT('managed model based 3d engineering')`)
-    e(`APPLICATION_PROTOCOL_DEFINITION('international standard','ap242_managed_model_based_3d_engineering',2011,${app})`)
-    const product = e(`PRODUCT('${title}','${title}','',(${e(`PRODUCT_CONTEXT('',${app},'mechanical')`)}))`)
-    const definition = e(`PRODUCT_DEFINITION('design','',${e(`PRODUCT_DEFINITION_FORMATION('','',${product})`)},` +
-                         `${e(`PRODUCT_DEFINITION_CONTEXT('part definition',${app},'design')`)})`)
-    const shape = e(`PRODUCT_DEFINITION_SHAPE('','',${definition})`)
-    const mm = e(`(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.))`)
-    const rad = e(`(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.))`)
-    const sr = e(`(NAMED_UNIT(*)SI_UNIT($,.STERADIAN.)SOLID_ANGLE_UNIT())`)
-    const accuracy = e(`UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-05),${mm},'distance_accuracy_value','confusion accuracy')`)
-    const context = e(`(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((${accuracy}))` +
-                      `GLOBAL_UNIT_ASSIGNED_CONTEXT((${mm},${rad},${sr}))REPRESENTATION_CONTEXT('',''))`)
-    const solids = [], styled = []
-    for (const {name, solid, rgb} of parts) {
-        const {numProp, vertProperties: v, triVerts: t} = solid.calculateNormals(0, 30).getMesh()
-        const count = v.length / numProp
-        const triple = (i, at) => `(${[0, 1, 2].map(k => num(v[i * numProp + at + k])).join(',')})`
-        const points = [], normals = []
-        for (let i = 0; i < count; i++) {
-            points.push(triple(i, 0))
-            // a point's normal must not be (0, 0, 0): OCCT drops the whole solid over one (as cartridge.js found);
-            // calculateNormals gives none to points only on slivers of no area, and any unit vector does there
-            const n = [3, 4, 5].map(k => v[i * numProp + k])
-            normals.push(Math.hypot(...n) > 1e-6 ? triple(i, 3) : '(0.,0.,1.)')
-        }
-        const triangles = []
-        // and the triangles with an area only (the slivers change nothing of the shape)
-        const at = (i, k) => v[i * numProp + k]
-        for (let i = 0; i < t.length; i += 3) {
-            const [a0, b0, c0] = [t[i], t[i + 1], t[i + 2]], u = [0, 1, 2].map(k => at(b0, k) - at(a0, k)), w = [0, 1, 2].map(k => at(c0, k) - at(a0, k))
-            if (Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) < 1e-9) continue
-            triangles.push(`(${a0 + 1},${b0 + 1},${c0 + 1})`)
-        }
-        const coordinates = e(`COORDINATES_LIST('',${count},(${points.join(',')}))`)
-        const face = e(`TRIANGULATED_FACE('',${coordinates},${count},(${normals.join(',')}),$,(),(${triangles.join(',')}))`)
-        const item = e(`TESSELLATED_SOLID('${name}',(${face}),$)`)
-        solids.push(item)
-        const fill = e(`FILL_AREA_STYLE('',(${e(`FILL_AREA_STYLE_COLOUR('',${e(`COLOUR_RGB('',${rgb.map(num).join(',')})`)})`)}))`)
-        const side = e(`SURFACE_SIDE_STYLE('',(${e(`SURFACE_STYLE_FILL_AREA(${fill})`)}))`)
-        styled.push(e(`STYLED_ITEM('',(${e(`PRESENTATION_STYLE_ASSIGNMENT((${e(`SURFACE_STYLE_USAGE(.BOTH.,${side})`)}))`)}),${item})`))
-    }
-    const representation = e(`TESSELLATED_SHAPE_REPRESENTATION('${title}',(${solids.join(',')}),${context})`)
-    e(`SHAPE_DEFINITION_REPRESENTATION(${shape},${representation})`)
-    e(`MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(${styled.join(',')}),${context})`)
-    return ['ISO-10303-21;', 'HEADER;', `FILE_DESCRIPTION(('${title}'),'2;1');`,
-            `FILE_NAME('${title}.step','',(''),(''),'cup.js','manifold-3d','');`,
-            `FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));`, 'ENDSEC;',
-            'DATA;', ...out, 'ENDSEC;', 'END-ISO-10303-21;', ''].join('\n')
 }
 
 // What to buy besides the print, from the numbers above
@@ -591,7 +455,7 @@ const partsList = () => [
           'takes either (ErgoCaiLib Pogo_ModuleMount_1x6_P2.54mm); the module is fastened first, then the cup snaps on |'
         : FIX === 'cartridge'
         ? `| Inserts | ${SCREWED.length} | M2 heat-set inserts (M2 x 3 x 3.2) | melted into the base's spacers from above |\n` +
-          `| Screws | ${SCREWED.length} | M2 x ${CART.top.length} countersunk (DIN 965 / ISO 7046) | the module board in the frame, on the base: ` +
+          `| Screws | ${SCREWED.length} | M2 x ${CART.screw.length} countersunk (DIN 965 / ISO 7046) | the module board in the frame, on the base: ` +
           `down through the cup's corners and the board into the spacers' inserts, their heads flush; the base's spigots go ` +
           `into the mount's holes, and the frame's arms snap under the case's top layer: no screws into the keyboard; at ` +
           `${SEATED.map(([x, y]) => `(${x}, ${y})`).join(' and ')} none: the base's spacers there sit over the pogo seat's ` +
@@ -633,7 +497,7 @@ const partsList = () => [
             `- The hooks' tops stand ${CART.clamp} mm over the case's ledge: if the cartridge will not snap in, file ` +
                 'them down a little; if it rattles, raise `clamp` in cup.js and print again.',
             '- Base: plate down, flat, no supports; PETG or PLA. The spigots go into the mount\'s holes (2.2 mm): ' +
-                `${CART.spigot} mm, sand them if they bind. Over the seat's screws, no spigots: ${CART.seatHole.pocket} mm ` +
+                `${CART.spacer.spigot} mm, sand them if they bind. Over the seat's screws, no spigots: ${CART.seatHole.pocket} mm ` +
                 `pockets, ${CART.seatHole.depth} deep, take their heads.`,
         ] : [
             '- Plinth down, flat: no supports. PETG or PLA.',
@@ -689,7 +553,7 @@ const sections = ({cup, ball, supports, board}) => {
     if (tabs) view(`z -2.0: the tabs' hooks`, -2.0, 30, 410, 6, plan)
     else if (cart) view('z 3.0: the frame, the arms', 3.0, 30, 410, 6, plan)
     else view('z 1.5: the screw bosses', 1.5, 30, 410, 6, plan)
-    if (cart && !CASE) view(`z ${(-BOARD.t - CART.spacer + 0.5).toFixed(1)}: the base, the spacers`, -BOARD.t - CART.spacer + 0.5, 260, 410, 6, plan)
+    if (cart && !CASE) view(`z ${(-BOARD.t - CART.spacer.h + 0.5).toFixed(1)}: the base, the spacers`, -BOARD.t - CART.spacer.h + 0.5, 260, 410, 6, plan)
     else view('z 0.5: plate, pockets', 0.5, 260, 410, 6, plan)
     if (CASE) view('z 0.5: the frame, the pocket', 0.5, 260, 410, 6, plan)
     const zs = supports.boundingBox().min[2] + SUPPORT / 2          // the lowest balls': the supports
@@ -705,33 +569,6 @@ const sections = ({cup, ball, supports, board}) => {
         `<text x="30" y="${h - 12}" font-size="11" font-family="sans-serif">trackball/${FIX === 'screws' || CASE ? 'PMW3610' : 'PMW3610-pogo'} cup ` +
         `(cup.js${tabs ? '' : ' --fix ' + FIX}${STYLE === 'round' ? '' : ' --style ' + STYLE}): grey the cup${CASE ? ', its frame' : cart ? ', its frame and the base' : ''}, red the ${BALL} mm ball, dark the ${SUPPORT} mm ${STYLE === 'seat' ? '' : 'support '}balls, ` +
         `green the ${FIX === 'screws' || CASE ? 'keyboard' : 'module'} board; mm</text></svg>\n`
-}
-
-// binary STL, as ergogen writes its cases
-const stl = (solid) => {
-    const {numProp, vertProperties: v, triVerts: t} = solid.getMesh()
-    const count = t.length / 3
-    const buffer = new ArrayBuffer(84 + 50 * count)
-    const view = new DataView(buffer)
-    const header = 'ErgoCai PMW3610-pogo ball cup (manifold-3d)'
-    for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i))
-    view.setUint32(80, count, true)
-    let at = 84
-    for (let i = 0; i < count; i++) {
-        const corner = k => [0, 1, 2].map(axis => v[t[3 * i + k] * numProp + axis])
-        const [a, b, c] = [corner(0), corner(1), corner(2)]
-        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
-        const w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-        const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
-        const len = Math.hypot(n[0], n[1], n[2]) || 1
-        for (const value of [n[0] / len, n[1] / len, n[2] / len, ...a, ...b, ...c]) {
-            view.setFloat32(at, value, true)
-            at += 4
-        }
-        view.setUint16(at, 0, true)
-        at += 2
-    }
-    return new Uint8Array(buffer)
 }
 
 main().catch(e => { console.error(e); process.exit(1) })
