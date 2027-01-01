@@ -83,6 +83,23 @@ const STYLE = arg('style', 'round')
 if (!['round', 'petals', 'seat'].includes(STYLE)) throw new Error(`--style round, petals or seat, not ${STYLE}`)
 if (STYLE !== 'round' && FIX === 'tabs') throw new Error(`--style ${STYLE} has no skirts for the tabs: --fix screws or cartridge`)
 if ((FIX === 'cartridge' || CASE) && STYLE !== 'seat') throw new Error(`--fix ${FIX} is for --style seat`)
+// what main makes for each of the six --fix and --style the checks above let through (the body and the rim's cuts,
+// and with seat the holding balls and the lens's retainer, go by --style alone):
+// - skirt: the skirts round the board's left and right edges, and the snap tabs;
+// - bosses: the plate's corners, under the screw heads;
+// - board: the module board's room, under the plate;
+// - holes: at each of HOLES, the module's screw heads' pockets (head), the inserts' holes (insert) or the screws' holes
+//   through the bosses (boss);
+// - cartridge: the cartridge's screws' clearance, countersinks and ways down, and the pins' solder;
+// - frame: the cartridge's frame round the cup, and but for case its base (cartridge())
+const MAKES = {
+    'tabs round': {skirt: true, board: true, holes: 'head'},
+    'screws round': {bosses: true, holes: 'boss'},
+    'screws petals': {bosses: true, holes: 'boss'},
+    'screws seat': {holes: 'insert'},
+    'cartridge seat': {board: true, cartridge: true, frame: true},
+    'case seat': {board: true, frame: true},
+}[`${FIX} ${STYLE}`]
 
 const Z_GAP = 2.4                                // reference plane to the ball's surface
 // between the ball and the cup: --style seat leaves the ball the support balls' half that stands out of the wall
@@ -198,8 +215,8 @@ const main = async () => {
     }
     let skirt = slab(board(SKIRT.gap + SKIRT.wall).subtract(board(SKIRT.gap)), -SKIRT.down, PLATE / 2)
         .intersect(Manifold.cube([BOARD.x1 - BOARD.x0 + 10, 2 * (BOARD.y1 - BOARD.r - STANDOFF + BOARD.r), 20], true))
-    if (FIX === 'tabs') cup = cup.add(skirt)
-    else if (STYLE !== 'seat') for (const [x, y] of HOLES) cup = cup.add(near(BOSS.d, x, y, 0, BOSS.h))
+    if (MAKES.skirt) cup = cup.add(skirt)
+    if (MAKES.bosses) for (const [x, y] of HOLES) cup = cup.add(near(BOSS.d, x, y, 0, BOSS.h))
     // the snap tabs: a piece of the wall at the top and bottom edges' middles, cut free on three sides and run down
     // past the board, a hook under its bottom face
     const edge = BOARD.y1 + SKIRT.gap                   // the tabs' inner face, off the board's edge
@@ -218,18 +235,17 @@ const main = async () => {
         frees.push(Manifold.cube([TAB.width + 2 * TAB.slot, TAB.thick + 2 * TAB.slot + 2, TAB.top - zLow + 0.1])
             .translate([-TAB.width / 2 - TAB.slot, s > 0 ? sy0 : sy0 - 2, zLow - 0.05]))
     }
-    if (FIX === 'tabs') cup = cup.subtract(Manifold.union(frees)).add(Manifold.union(tabs))
+    if (MAKES.skirt) cup = cup.subtract(Manifold.union(frees)).add(Manifold.union(tabs))
 
     const cut = []
     cut.push(Manifold.sphere(R + CLEAR, SEGMENTS).translate([0, 0, CENTRE]))
     cut.push(Manifold.cube([POCKET.x1 - POCKET.x0, POCKET.y1 - POCKET.y0, BOTTOM + 0.01])
         .translate([POCKET.x0, -POCKET.y1, -0.01]))       // KiCad's y range, flipped
-    if (FIX !== 'screws') cut.push(slab(board(SKIRT.gap), -BOARD.t - SKIRT.gap, 0))   // the module board, and room round it
+    if (MAKES.board) cut.push(slab(board(SKIRT.gap), -BOARD.t - SKIRT.gap, 0))   // the module board, and room round it
     // the module's screw heads under the plate (tabs), or the cup's own screws through it (screws), or its inserts
     // (cartridge: the screws' clearance and countersinks below)
-    if (FIX !== 'cartridge') for (const [x, y] of HOLES) cut.push(FIX === 'tabs' ? near(HEAD.d, x, y, -0.1, HEAD.h)
-        : STYLE === 'seat' ? near(INSERT.hole, x, y, -0.1, INSERT.depth)
-        : near(BOSS.hole, x, y, -0.1, BOSS.h + 0.1))
+    const hole = {head: [HEAD.d, HEAD.h], insert: [INSERT.hole, INSERT.depth], boss: [BOSS.hole, BOSS.h + 0.1]}[MAKES.holes]
+    if (hole) for (const [x, y] of HOLES) cut.push(near(hole[0], x, y, -0.1, hole[1]))
     // each support ball's seat: a hole along the line to the ball's centre, from inside the cup down to where the
     // support ball, touching the ball, has its far side
     const reach = R + SUPPORT                           // from the ball's centre to the seat's bottom
@@ -271,7 +287,7 @@ const main = async () => {
         cut.push(Manifold.cube([OUTER + 2, LIP.slit, TOP - (CENTRE - LIP.below) + 1])
             .translate([0, -LIP.slit / 2, CENTRE - LIP.below]).rotate([0, 0, 30 + 360 * k / LIP.fingers]))
     }
-    if (FIX === 'cartridge') {
+    if (MAKES.cartridge) {
         // the bosses: the screws' clearance, countersunk at the top
         for (const [x, y] of SCREWED) {
             cut.push(near(CART.screw.clear, x, y, -0.1, SEAT_PLINTH + 0.1))
@@ -298,7 +314,7 @@ const main = async () => {
         cup = cup.add(Manifold.union(strips).subtract(Manifold.sphere(R + CLEAR, SEGMENTS).translate([0, 0, CENTRE])))
     }
     let base = null
-    if (FIX === 'cartridge' || CASE) ({cup, base} = cartridge(wasm, cup))
+    if (MAKES.frame) ({cup, base} = cartridge(wasm, cup))
 
     const supports = AZIMUTHS.map(a => {
         const d = R + SUPPORT / 2, t = TILT * Math.PI / 180, p = a * Math.PI / 180
