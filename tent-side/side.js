@@ -66,7 +66,7 @@
 //   --shift <mm> moves every part that much into the case, which has to overlap
 const fs = require('fs')
 const path = require('path')
-const {pathToFileURL} = require('url')
+const {loadManifold, readStl, stl, glb} = require('../tools/mesh')
 
 const arg = name => {
     const i = process.argv.indexOf(`--${name}`)
@@ -88,6 +88,7 @@ const WALLS = {
 const CASE = {face: 8, top: 21}
 const BUMPER = {x: 138.04, d: 8.0, h: 2.5}
 const SEGMENTS = 64
+const GENERATOR = 'ErgoCai side.js (manifold-3d)'    // the glTF files' asset.generator
 const rad = d => d * Math.PI / 180
 // the tilts: the first is exact, the second is solved, the one nearest this number (it names the files)
 const TILTS = [10, 15]
@@ -257,12 +258,7 @@ for (const foot of Object.values(FEET)) for (const a of Object.values(foot.angle
 // screw, and the three as one) and spring, and the block's M2 screws and nuts; pose turns a leg to a gear angle about
 // its pivot (also for guide.js)
 const build = async () => {
-    const where = process.env.MANIFOLD || path.join(__dirname, 'node_modules')
-    const entry = [path.join(where, 'manifold-3d', 'manifold.js'), path.join(where, 'node_modules', 'manifold-3d', 'manifold.js')]
-        .find(p => fs.existsSync(p))
-    if (!entry) throw new Error(`no manifold-3d in ${where}: npm install, or set MANIFOLD`)
-    const wasm = await (await import(pathToFileURL(entry).href)).default()
-    wasm.setup()
+    const wasm = await loadManifold(__dirname)
     const {Manifold, CrossSection} = wasm
 
     // a shape drawn in the wall's plane (y, z), made a slab from x0 to x1 (the turn (u, v, w) -> (w, u, v))
@@ -437,12 +433,12 @@ const main = async () => {
                 fs.writeFileSync(path.join(OUT, `block${foot.turned ? '-turned' : ''}${side}.glb`), glb([{name: 'block', solid: m(p.block), rgb: [0.86, 0.9, 0.95]},
                     {name: 'm2-screws', solid: m(p.screws), rgb: [0.7, 0.72, 0.75]}, {name: 'm2-nuts', solid: m(p.nuts), rgb: [0.55, 0.57, 0.6]},
                     {name: 'm3-screw', solid: m(p.screw), rgb: [0.7, 0.72, 0.75]}, {name: 'washer', solid: m(p.washer), rgb: [0.62, 0.64, 0.67]},
-                    {name: 'sleeve', solid: m(p.sleeve), rgb: [0.8, 0.79, 0.74]}, {name: 'spring', solid: m(p.spring), rgb: [0.45, 0.47, 0.5]}]))
+                    {name: 'sleeve', solid: m(p.sleeve), rgb: [0.8, 0.79, 0.74]}, {name: 'spring', solid: m(p.spring), rgb: [0.45, 0.47, 0.5]}], GENERATOR))
             }
             const angles = [...new Set(Object.values(FEET).flatMap(foot => Object.values(foot.angle)))].sort((a, b) => a - b)
             for (const a of angles) {
                 const foot = Object.values(FEET)[0], p = Object.values(parts)[0]
-                fs.writeFileSync(path.join(OUT, `leg-${a}${side}.glb`), glb([{name: 'leg', solid: m(pose(foot, p.leg, a)), rgb: [0.95, 0.6, 0.25]}]))
+                fs.writeFileSync(path.join(OUT, `leg-${a}${side}.glb`), glb([{name: 'leg', solid: m(pose(foot, p.leg, a)), rgb: [0.95, 0.6, 0.25]}], GENERATOR))
             }
         }
     }
@@ -452,19 +448,9 @@ const main = async () => {
 // Every part at every tilt, in the right half's case frame, against the case layers of the dump (ergogen's STLs, z 0
 // at each layer's bottom; stacked as in ErgoCai.ts) and against every other part: the overlaps' volumes, mm3
 const check = (wasm, parts, pose, CHECK, SHIFT) => {
-    const {Manifold, Mesh} = wasm
-    const solidOf = file => {
-        const buf = fs.readFileSync(file), view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength), n = view.getUint32(80, true)
-        const verts = [], index = new Map(), tris = new Uint32Array(3 * n)
-        for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) {
-            const at = 84 + 50 * i + 12 + 12 * k, v = [0, 1, 2].map(j => view.getFloat32(at + 4 * j, true)), key = v.join(',')
-            if (!index.has(key)) { index.set(key, verts.length / 3); verts.push(...v) }
-            tris[3 * i + k] = index.get(key)
-        }
-        return new Manifold(new Mesh({numProp: 3, vertProperties: new Float32Array(verts), triVerts: tris}))
-    }
+    const {Manifold} = wasm
     const stack = [['right_bottom', 0], ['right_gap', 3], ['right_switchplate_tent_side', 8], ['right_middle', 13], ['right_top', 18]]
-    const layers = stack.map(([name, z]) => [name, solidOf(path.join(CHECK, `${name}.stl`)).translate([0, 0, z])])
+    const layers = stack.map(([name, z]) => [name, readStl(wasm, path.join(CHECK, `${name}.stl`)).translate([0, 0, z])])
     // a foot's solid in the half's frame (SHIFT further in)
     const place = (name, solid) => solid.translate([SHIFT, 0, 0]).rotate([0, 0, FEET[name].turn]).translate([...FEET[name].O, 0])
     let worst = 0
@@ -543,75 +529,6 @@ const check = (wasm, parts, pose, CHECK, SHIFT) => {
         console.log(`check full turn leg-${name}: ${lines.join('; ')}`)
     }
     console.log(`check: largest overlap ${worst.toFixed(4)} mm3`)
-}
-
-// binary STL, as ergogen writes its cases
-const stl = (solid, header) => {
-    const {numProp, vertProperties: v, triVerts: t} = solid.getMesh()
-    const count = t.length / 3
-    const view = new DataView(new ArrayBuffer(84 + 50 * count))
-    for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i))
-    view.setUint32(80, count, true)
-    let at = 84
-    for (let i = 0; i < count; i++) {
-        const [a, b, c] = [0, 1, 2].map(k => [0, 1, 2].map(axis => v[t[3 * i + k] * numProp + axis]))
-        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-        const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
-        const len = Math.hypot(...n) || 1
-        for (const value of [n[0] / len, n[1] / len, n[2] / len, ...a, ...b, ...c]) {
-            view.setFloat32(at, value, true)
-            at += 4
-        }
-        at += 2
-    }
-    return new Uint8Array(view.buffer)
-}
-
-// glTF binary of solids, a mesh each with its normals, in a colour of its own; glTF is in metres with y up
-const glb = (parts) => {
-    const chunks = [], bufferViews = [], accessors = [], meshes = [], materials = []
-    let offset = 0
-    const add = (array, target) => {
-        const bytes = Buffer.from(array.buffer)
-        chunks.push(bytes)
-        bufferViews.push({buffer: 0, byteOffset: offset, byteLength: bytes.length, target})
-        offset += bytes.length
-        return bufferViews.length - 1
-    }
-    for (const {name, solid, rgb} of parts) {
-        const {numProp, vertProperties: v, triVerts: t} = solid.calculateNormals(0, 30).getMesh()
-        const count = v.length / numProp
-        const positions = new Float32Array(count * 3), normals = new Float32Array(count * 3)
-        const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity]
-        for (let i = 0; i < count; i++) {
-            const [x, y, z, nx, ny, nz] = [0, 1, 2, 3, 4, 5].map(k => v[i * numProp + k])
-            const p = [x / 1000, z / 1000, -y / 1000]
-            positions.set(p, i * 3)
-            normals.set([nx, nz, -ny], i * 3)
-            p.forEach((value, k) => { min[k] = Math.min(min[k], value); max[k] = Math.max(max[k], value) })
-        }
-        const indices = new Uint32Array(t)
-        accessors.push({bufferView: add(positions, 34962), componentType: 5126, count, type: 'VEC3', min, max})
-        accessors.push({bufferView: add(normals, 34962), componentType: 5126, count, type: 'VEC3'})
-        accessors.push({bufferView: add(indices, 34963), componentType: 5125, count: indices.length, type: 'SCALAR'})
-        materials.push({name, pbrMetallicRoughness: {baseColorFactor: [...rgb, 1], metallicFactor: 0, roughnessFactor: 0.7}})
-        const at = accessors.length - 3
-        meshes.push({name, primitives: [{attributes: {POSITION: at, NORMAL: at + 1}, indices: at + 2, material: materials.length - 1}]})
-    }
-    const binary = Buffer.concat(chunks)
-    const json = {
-        asset: {version: '2.0', generator: 'ErgoCai side.js (manifold-3d)'},
-        scene: 0, scenes: [{nodes: meshes.map((_, i) => i)}], nodes: meshes.map((m, i) => ({mesh: i, name: m.name})),
-        meshes, materials, buffers: [{byteLength: binary.length}], bufferViews, accessors,
-    }
-    const pad = (buffer, fill) => Buffer.concat([buffer, Buffer.alloc((4 - buffer.length % 4) % 4, fill)])
-    const jsonChunk = pad(Buffer.from(JSON.stringify(json)), 0x20), binChunk = pad(binary, 0)
-    const header = Buffer.alloc(12), jsonHead = Buffer.alloc(8), binHead = Buffer.alloc(8)
-    header.writeUInt32LE(0x46546c67, 0); header.writeUInt32LE(2, 4)
-    header.writeUInt32LE(12 + 8 + jsonChunk.length + 8 + binChunk.length, 8)
-    jsonHead.writeUInt32LE(jsonChunk.length, 0); jsonHead.writeUInt32LE(0x4e4f534a, 4)
-    binHead.writeUInt32LE(binChunk.length, 0); binHead.writeUInt32LE(0x004e4942, 4)
-    return Buffer.concat([header, jsonHead, jsonChunk, binHead, binChunk])
 }
 
 module.exports = {WALLS, CASE, BUMPER, TILTS, TILT, TEETH, GEAR, BLOCK, TAB, MARK, MARKS, LEG, AXLE, SPRING, INSERT, MOUNT, NUT, FEET, ZP, X0, X1, Z0, SEAT, HEAD, FLOOR, RATCHET, SOLVED, build}

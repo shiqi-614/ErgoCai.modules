@@ -16,6 +16,19 @@ const loadManifold = async (dir, install = 'npm install, or set MANIFOLD') => {
     return wasm
 }
 
+// a binary STL file as a solid, the corners at the same point made one vertex
+const readStl = (wasm, file) => {
+    const {Manifold, Mesh} = wasm
+    const buf = fs.readFileSync(file), view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength), n = view.getUint32(80, true)
+    const verts = [], index = new Map(), tris = new Uint32Array(3 * n)
+    for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) {
+        const at = 84 + 50 * i + 12 + 12 * k, v = [0, 1, 2].map(j => view.getFloat32(at + 4 * j, true)), key = v.join(',')
+        if (!index.has(key)) { index.set(key, verts.length / 3); verts.push(...v) }
+        tris[3 * i + k] = index.get(key)
+    }
+    return new Manifold(new Mesh({numProp: 3, vertProperties: new Float32Array(verts), triVerts: tris}))
+}
+
 // binary STL of a solid, as ergogen writes its cases: `header` in the 80-byte header
 const stl = (solid, header) => {
     const {numProp, vertProperties: v, triVerts: t} = solid.getMesh()
@@ -86,4 +99,4 @@ const glb = (parts, generator) => {
     return Buffer.concat([header, jsonHead, jsonChunk, binHead, binChunk])
 }
 
-module.exports = {loadManifold, stl, glb}
+module.exports = {loadManifold, readStl, stl, glb}
