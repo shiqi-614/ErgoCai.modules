@@ -91,22 +91,11 @@ def grow_circle(it, osh, gap_nm):
 GRAVE = []  # removed items stay referenced until the board is saved
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('src')
-    ap.add_argument('dst')
-    ap.add_argument('--line', type=float, default=0.15, help='mm, the thinnest silk line')
-    ap.add_argument('--text', type=float, default=1.0, help='mm, the lowest silk text')
-    ap.add_argument('--stroke', type=float, default=0.15, help="mm, the thinnest text stroke")
-    ap.add_argument('--ratio', type=float, default=6, help="a text's height over its stroke, at most (0: any)")
-    ap.add_argument('--pad-gap', type=float, default=0.15, help='mm, silk to a solder-mask opening')
-    a = ap.parse_args()
-    pcbnew.KIID.SeedGenerator(zlib.crc32(open(a.src, 'rb').read()))
-    board = pcbnew.LoadBoard(a.src)
-    LINE, TEXT, STROKE, GAP = (pcbnew.FromMM(v) for v in (a.line, a.text, a.stroke, a.pad_gap))
-    opens = openings(board)
-    owners = {fp.GetReference(): fp for fp in board.GetFootprints()}
-    widened, scaled, fixed, left = {}, [], [], []
+def minimums(board, a, LINE, TEXT, STROKE):
+    """the silk lines up to --line, the texts up to --text and their strokes up to --stroke and 1/--ratio of their
+    height: how many lines of each owner and width were widened, what each text was and is, and what is not a text
+    or a shape (not checked)"""
+    widened, scaled, left = {}, [], []
     for owner, it in list(silk_items(board)):
         L = it.GetLayer()
         if L not in SILK:
@@ -132,7 +121,13 @@ def main():
         else:
             left.append('%s %s on %s: not a text or a shape, not checked' % (owner, it.GetClass(), board.GetLayerName(L)))
             continue
-    # the gap to the pads, after the widths
+    return widened, scaled, left
+
+
+def pad_gaps(board, a, opens, owners, GAP, left):
+    """the silk nearer than --pad-gap to a pad's opening, after the widths: the lines cut back and the circles round
+    a pad grown, what was done to each; the rest appended to left, to move by hand"""
+    fixed = []
     for owner, it in list(silk_items(board)):
         L = it.GetLayer()
         if L not in SILK or (it.Type() in TEXT_TYPES and (not it.IsVisible() or not it.GetText())):
@@ -156,7 +151,11 @@ def main():
             fixed.append('%s: %s' % (what, grow_circle(it, osh, GAP + STEP)))
         else:
             left.append(what)
-    pcbnew.SaveBoard(a.dst, board)
+    return fixed
+
+
+def report(a, widened, scaled, fixed, left):
+    """what was done, and what is left"""
     for k in sorted(widened):
         print('line %s mm -> %.2f: %d' % (k, a.line, widened[k]))
     for s in scaled:
@@ -167,6 +166,27 @@ def main():
         print('LEFT', s)
     print('%d lines widened, %d texts made higher or bolder, %d cut or grown for the pad gap, %d left to move by hand'
           % (sum(widened.values()), len(scaled), len(fixed), len(left)))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('src')
+    ap.add_argument('dst')
+    ap.add_argument('--line', type=float, default=0.15, help='mm, the thinnest silk line')
+    ap.add_argument('--text', type=float, default=1.0, help='mm, the lowest silk text')
+    ap.add_argument('--stroke', type=float, default=0.15, help="mm, the thinnest text stroke")
+    ap.add_argument('--ratio', type=float, default=6, help="a text's height over its stroke, at most (0: any)")
+    ap.add_argument('--pad-gap', type=float, default=0.15, help='mm, silk to a solder-mask opening')
+    a = ap.parse_args()
+    pcbnew.KIID.SeedGenerator(zlib.crc32(open(a.src, 'rb').read()))
+    board = pcbnew.LoadBoard(a.src)
+    LINE, TEXT, STROKE, GAP = (pcbnew.FromMM(v) for v in (a.line, a.text, a.stroke, a.pad_gap))
+    opens = openings(board)
+    owners = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    widened, scaled, left = minimums(board, a, LINE, TEXT, STROKE)
+    fixed = pad_gaps(board, a, opens, owners, GAP, left)
+    pcbnew.SaveBoard(a.dst, board)
+    report(a, widened, scaled, fixed, left)
 
 
 if __name__ == '__main__':
