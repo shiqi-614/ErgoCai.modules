@@ -177,51 +177,57 @@ const height = (wall, u, t, a) => {
     return {K: ZP - Z0(t) - T * (f.O[0] + Math.max(ex * X0, ex * X1)) - LEG.w / 2 * Math.hypot(1, ey * T),
             P: -Math.sin(A) + T * ey * Math.cos(A), Q: Math.cos(A) + T * ey * Math.sin(A)}
 }
-// For a second tilt t2: the leg's length and offset from the given foot's two tilts; the other foot's u from its
-// first; and how far its tip misses the table at t2, which the second tilt makes 0
 const given = Object.values(FEET).filter(f => f.u !== undefined), free = Object.values(FEET).filter(f => f.u === undefined)
 if (given.length !== 1 || free.length !== 1) throw new Error('side.js: FEET needs one foot with its u, the other without')
-const at = t2 => {
-    const [G] = given, [S] = free
-    const [h, k] = [[TILTS[0], G.gear[0]], [t2, G.gear[1]]].map(([t, a]) => height(G.wall, G.u, t, a))
-    const det = h.P * k.Q - k.P * h.Q
-    const L = (k.K * h.Q - h.K * k.Q) / det, delta = (k.P * h.K - h.P * k.K) / det
-    const s0 = height(S.wall, 0, TILTS[0], S.gear[0]), s1 = height(S.wall, 1, TILTS[0], S.gear[0])
-    const u = -(s0.K + L * s0.P + delta * s0.Q) / (s1.K - s0.K)
-    const s = height(S.wall, u, t2, S.gear[1])
-    return {L, delta, u, miss: s.K + L * s.P + delta * s.Q}
-}
-// the roots of the miss (bisected where it changes sign, not where it jumps), the one nearest TILTS[1]
-let t2
-for (let i = 0, step = 0.05; TILTS[0] + 0.5 + i * step < 45; i++) {
-    let lo = TILTS[0] + 0.5 + i * step, hi = lo + step
-    if (at(lo).miss * at(hi).miss > 0) continue
-    for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (at(lo).miss * at(mid).miss <= 0) hi = mid; else lo = mid }
-    const r = (lo + hi) / 2
-    if (Math.abs(at(r).miss) < 1e-9 && (t2 === undefined || Math.abs(r - TILTS[1]) < Math.abs(t2 - TILTS[1]))) t2 = r
-}
-if (t2 === undefined) throw new Error('side.js: no second tilt puts both tips on the table')
-const SOLVED = at(t2)
-free[0].u = SOLVED.u
-// each tilt's angle, by its name in TILTS
-const TILT = {[TILTS[0]]: TILTS[0], [TILTS[1]]: t2}
-for (const foot of Object.values(FEET)) {
-    Object.assign(foot, frame(foot.wall, foot.u))
-    foot.flat = [foot.u - WALLS[foot.wall].flat[1], foot.u - WALLS[foot.wall].flat[0]] // the flat face's stretch, foot y
-    foot.angle = {0: 0, [TILTS[0]]: foot.gear[0], [TILTS[1]]: foot.gear[1]}
-    foot.screws = BLOCK.screws.map(y => foot.turned ? -y : y)
-    foot.tab = foot.turned ? -TAB.y : TAB.y
-    foot.zp = ZP
-    foot.L = SOLVED.L
-    foot.delta = SOLVED.delta
-    foot.lane = ZP + foot.delta
-    foot.tip = a => [-(foot.L * Math.cos(rad(a)) + foot.delta * Math.sin(rad(a))), ZP - foot.L * Math.sin(rad(a)) + foot.delta * Math.cos(rad(a))]
-    // the tip's least height over the table at tilt t (by its name), from its point, which the solution makes 0
-    foot.over = t => {
-        const [y, z] = foot.tip(foot.angle[t]), T = Math.tan(rad(TILT[t])), ex = foot.ex[0], ey = foot.ey[0]
-        return z - Z0(TILT[t]) - T * (foot.O[0] + Math.max(ex * X0, ex * X1) + ey * y) - LEG.w / 2 * Math.hypot(1, ey * T)
+// The feet solved: the second tilt, the root of the miss nearest TILTS[1]; the free foot's u; and each foot's frame,
+// its leg and its tip from them. Returns the solution at the second tilt and each tilt's angle by its name
+const solveFeet = () => {
+    // for a second tilt t2: the leg's length and offset from the given foot's two tilts; the other foot's u from its
+    // first; and how far its tip misses the table at t2, which the second tilt makes 0
+    const at = t2 => {
+        const [G] = given, [S] = free
+        const [h, k] = [[TILTS[0], G.gear[0]], [t2, G.gear[1]]].map(([t, a]) => height(G.wall, G.u, t, a))
+        const det = h.P * k.Q - k.P * h.Q
+        const L = (k.K * h.Q - h.K * k.Q) / det, delta = (k.P * h.K - h.P * k.K) / det
+        const s0 = height(S.wall, 0, TILTS[0], S.gear[0]), s1 = height(S.wall, 1, TILTS[0], S.gear[0])
+        const u = -(s0.K + L * s0.P + delta * s0.Q) / (s1.K - s0.K)
+        const s = height(S.wall, u, t2, S.gear[1])
+        return {L, delta, u, miss: s.K + L * s.P + delta * s.Q}
     }
+    // the roots of the miss (bisected where it changes sign, not where it jumps), the one nearest TILTS[1]
+    let t2
+    for (let i = 0, step = 0.05; TILTS[0] + 0.5 + i * step < 45; i++) {
+        let lo = TILTS[0] + 0.5 + i * step, hi = lo + step
+        if (at(lo).miss * at(hi).miss > 0) continue
+        for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (at(lo).miss * at(mid).miss <= 0) hi = mid; else lo = mid }
+        const r = (lo + hi) / 2
+        if (Math.abs(at(r).miss) < 1e-9 && (t2 === undefined || Math.abs(r - TILTS[1]) < Math.abs(t2 - TILTS[1]))) t2 = r
+    }
+    if (t2 === undefined) throw new Error('side.js: no second tilt puts both tips on the table')
+    const solved = at(t2)
+    free[0].u = solved.u
+    // each tilt's angle, by its name in TILTS
+    const tilt = {[TILTS[0]]: TILTS[0], [TILTS[1]]: t2}
+    for (const foot of Object.values(FEET)) {
+        Object.assign(foot, frame(foot.wall, foot.u))
+        foot.flat = [foot.u - WALLS[foot.wall].flat[1], foot.u - WALLS[foot.wall].flat[0]] // the flat face's stretch, foot y
+        foot.angle = {0: 0, [TILTS[0]]: foot.gear[0], [TILTS[1]]: foot.gear[1]}
+        foot.screws = BLOCK.screws.map(y => foot.turned ? -y : y)
+        foot.tab = foot.turned ? -TAB.y : TAB.y
+        foot.zp = ZP
+        foot.L = solved.L
+        foot.delta = solved.delta
+        foot.lane = ZP + foot.delta
+        foot.tip = a => [-(foot.L * Math.cos(rad(a)) + foot.delta * Math.sin(rad(a))), ZP - foot.L * Math.sin(rad(a)) + foot.delta * Math.cos(rad(a))]
+        // the tip's least height over the table at tilt t (by its name), from its point, which the solution makes 0
+        foot.over = t => {
+            const [y, z] = foot.tip(foot.angle[t]), T = Math.tan(rad(tilt[t])), ex = foot.ex[0], ey = foot.ey[0]
+            return z - Z0(tilt[t]) - T * (foot.O[0] + Math.max(ex * X0, ex * X1) + ey * y) - LEG.w / 2 * Math.hypot(1, ey * T)
+        }
+    }
+    return {solved, tilt}
 }
+const {solved: SOLVED, tilt: TILT} = solveFeet()
 // The block's marks (psi: degrees from its +y toward +z round the pivot): where each foot's leg points at each tilt,
 // on the block as that foot has it (turned over: 180 more; the left half's block is the mirror image, its marks where
 // they are on the right one); the stowed ones long lines, the others the foot's kind, one for the first tilt, two for
