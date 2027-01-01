@@ -44,7 +44,7 @@
 //   (under 1 % strain); the skirts on the left and right edges only locate the cup.
 const fs = require('fs')
 const path = require('path')
-const {pathToFileURL} = require('url')
+const {loadManifold, stl, glb, step} = require('../../../tools/mesh')
 
 const arg = (name, value) => {
     const i = process.argv.indexOf(`--${name}`)
@@ -167,19 +167,14 @@ const SEAT_PLINTH = LENS + Z_GAP + SEAT_PLINTH_OVER
 const RETAIN_Z = CENTRE + (R + CLEAR) * Math.sin(RETAIN.elevation * Math.PI / 180)
 const TOP = STYLE === 'seat' ? RETAIN_Z + SUPPORT / 2 + RETAIN.over : CENTRE + Math.sqrt((R + CLEAR) ** 2 - LIP.mouth ** 2)
 const SEGMENTS = 128
+const STL_HEADER = 'ErgoCai PMW3610-pogo ball cup (manifold-3d)'   // the cup's and the base's
 // --style seat: a holding ball's hole axis, its distance from the ball's axis at RETAIN_Z: the cavity's wall there,
 // and RETAIN.out more
 const retainAxis = () => (R + CLEAR) * Math.cos(RETAIN.elevation * Math.PI / 180) + RETAIN.out
 const retainers = () => RETAIN.azimuths.map(a => [retainAxis() * Math.cos(a * Math.PI / 180), retainAxis() * Math.sin(a * Math.PI / 180), RETAIN_Z])
 
 const main = async () => {
-    // the package exports ES modules only, so it is found by hand and imported by its file
-    const where = process.env.MANIFOLD || path.join(__dirname, 'node_modules')
-    const entry = [path.join(where, 'manifold-3d', 'manifold.js'), path.join(where, 'node_modules', 'manifold-3d', 'manifold.js')]
-        .find(f => fs.existsSync(f))
-    if (!entry) throw new Error(`no manifold-3d in ${where}: npm install in ${__dirname}, or MANIFOLD=<node_modules>`)
-    const wasm = await (await import(pathToFileURL(entry).href)).default()
-    wasm.setup()
+    const wasm = await loadManifold(__dirname, `npm install in ${__dirname}, or MANIFOLD=<node_modules>`)
     const {Manifold, CrossSection} = wasm
 
     // the board's outline grown by d, as a cross-section (symmetric in y, so the same in both frames)
@@ -324,8 +319,8 @@ const main = async () => {
         return [d * Math.sin(t) * Math.cos(p), d * Math.sin(t) * Math.sin(p), CENTRE - d * Math.cos(t)]
     })
     if (STYLE === 'seat') supports.push(...retainers())     // and the balls that hold the ball down
-    fs.writeFileSync(OUT, stl(cup))
-    if (base) fs.writeFileSync(BASE_OUT || path.join(path.dirname(OUT), 'base.stl'), stl(base.translate([0, 0, CART.spacer + BOARD.t + CART.spigotH])))
+    fs.writeFileSync(OUT, stl(cup, STL_HEADER))
+    if (base) fs.writeFileSync(BASE_OUT || path.join(path.dirname(OUT), 'base.stl'), stl(base.translate([0, 0, CART.spacer + BOARD.t + CART.spigotH]), STL_HEADER))
     const ball = Manifold.sphere(R, 96).translate([0, 0, CENTRE])
     const supportBalls = Manifold.union(supports.map(s => Manifold.sphere(SUPPORT / 2, 24).translate(s)))
     const boardSolid = slab(board(0), -BOARD.t, 0)
@@ -337,8 +332,8 @@ const main = async () => {
                        {name: 'ball', solid: Manifold.sphere(R, 72).translate([0, 0, CENTRE]), rgb: [0.78, 0.1, 0.1]}]
         supports.forEach((s, i) => parts.push({name: `support ${i + 1}`, solid: Manifold.sphere(SUPPORT / 2, 20).translate(s),
                                                rgb: [0.55, 0.56, 0.6]}))
-        fs.writeFileSync(STEP, step(parts, path.basename(STEP, path.extname(STEP))))
-        if (GLB) { fs.writeFileSync(GLB, glb(parts)); console.log(`${GLB}: the same, glTF`) }
+        fs.writeFileSync(STEP, step(parts, path.basename(STEP, path.extname(STEP)), 'cup.js'))
+        if (GLB) { fs.writeFileSync(GLB, glb(parts, 'ErgoCai cup.js (manifold-3d)')); console.log(`${GLB}: the same, glTF`) }
         console.log(`${STEP}: ${parts.map(p => p.name).join(', ')}`)
     }
     const box = cup.boundingBox()
@@ -431,113 +426,6 @@ const cartridge = (wasm, seat) => {
                 `over the seat's screws at ${SEATED.map(([x, y]) => `(${x}, ${y})`).join(' and ')}, ${C.seatHole.d} mm spacers, ` +
                 `${C.seatHole.pocket} x ${C.seatHole.depth} mm pockets, no spigots, no inserts; the plate open over ${Object.values(C.window).join(',')}`)
     return {cup: frame, base}
-}
-
-// glTF binary of solids, a mesh each with its normals, in a colour of its own. glTF is in metres with y up, so
-// the model's (x, y, z) in mm is written as (x, z, -y) / 1000.
-const glb = (parts) => {
-    const chunks = [], bufferViews = [], accessors = [], meshes = [], materials = []
-    let offset = 0
-    const add = (array, target) => {
-        const bytes = Buffer.from(array.buffer)
-        chunks.push(bytes)
-        bufferViews.push({buffer: 0, byteOffset: offset, byteLength: bytes.length, target})
-        offset += bytes.length
-        return bufferViews.length - 1
-    }
-    for (const {name, solid, rgb} of parts) {
-        const {numProp, vertProperties: v, triVerts: t} = solid.calculateNormals(0, 30).getMesh()
-        const count = v.length / numProp
-        const positions = new Float32Array(count * 3), normals = new Float32Array(count * 3)
-        const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity]
-        for (let i = 0; i < count; i++) {
-            const [x, y, z, nx, ny, nz] = [0, 1, 2, 3, 4, 5].map(k => v[i * numProp + k])
-            const p = [x / 1000, z / 1000, -y / 1000]
-            positions.set(p, i * 3)
-            normals.set([nx, nz, -ny], i * 3)
-            p.forEach((value, k) => { min[k] = Math.min(min[k], value); max[k] = Math.max(max[k], value) })
-        }
-        const indices = new Uint32Array(t)
-        accessors.push({bufferView: add(positions, 34962), componentType: 5126, count, type: 'VEC3', min, max})
-        accessors.push({bufferView: add(normals, 34962), componentType: 5126, count, type: 'VEC3'})
-        accessors.push({bufferView: add(indices, 34963), componentType: 5125, count: indices.length, type: 'SCALAR'})
-        materials.push({name, pbrMetallicRoughness: {baseColorFactor: [...rgb, 1], metallicFactor: 0, roughnessFactor: 0.7}})
-        const at = accessors.length - 3
-        meshes.push({name, primitives: [{attributes: {POSITION: at, NORMAL: at + 1}, indices: at + 2, material: materials.length - 1}]})
-    }
-    const binary = Buffer.concat(chunks)
-    const json = {
-        asset: {version: '2.0', generator: 'ErgoCai cup.js (manifold-3d)'},
-        scene: 0, scenes: [{nodes: meshes.map((_, i) => i)}], nodes: meshes.map((m, i) => ({mesh: i, name: m.name})),
-        meshes, materials, buffers: [{byteLength: binary.length}], bufferViews, accessors,
-    }
-    const pad = (buffer, fill) => Buffer.concat([buffer, Buffer.alloc((4 - buffer.length % 4) % 4, fill)])
-    const jsonChunk = pad(Buffer.from(JSON.stringify(json)), 0x20), binChunk = pad(binary, 0)
-    const header = Buffer.alloc(12), jsonHead = Buffer.alloc(8), binHead = Buffer.alloc(8)
-    header.writeUInt32LE(0x46546c67, 0); header.writeUInt32LE(2, 4)
-    header.writeUInt32LE(12 + 8 + jsonChunk.length + 8 + binChunk.length, 8)
-    jsonHead.writeUInt32LE(jsonChunk.length, 0); jsonHead.writeUInt32LE(0x4e4f534a, 4)
-    binHead.writeUInt32LE(binChunk.length, 0); binHead.writeUInt32LE(0x004e4942, 4)
-    return Buffer.concat([header, jsonHead, jsonChunk, binHead, binChunk])
-}
-
-// STEP (AP242) of tessellated solids: each a TRIANGULATED_FACE of the mesh, in a colour of its own, with normals
-// that keep edges over 30 degrees sharp. OCCT (7.7 on) reads these as faces that carry their triangulation, which is
-// what KiCad's 3D viewer and its .glb export draw; a faceted B-rep (FACE and POLY_LOOP) comes in without one and is
-// left out of the .glb.
-const step = (parts, title) => {
-    const out = []
-    let id = 0
-    const e = (text) => { out.push(`#${++id}=${text};`); return `#${id}` }
-    const num = (v) => (Math.abs(v) < 5e-5 ? 0 : v).toFixed(4).replace(/0+$/, '')     // REAL: always a point
-    const app = e(`APPLICATION_CONTEXT('managed model based 3d engineering')`)
-    e(`APPLICATION_PROTOCOL_DEFINITION('international standard','ap242_managed_model_based_3d_engineering',2011,${app})`)
-    const product = e(`PRODUCT('${title}','${title}','',(${e(`PRODUCT_CONTEXT('',${app},'mechanical')`)}))`)
-    const definition = e(`PRODUCT_DEFINITION('design','',${e(`PRODUCT_DEFINITION_FORMATION('','',${product})`)},` +
-                         `${e(`PRODUCT_DEFINITION_CONTEXT('part definition',${app},'design')`)})`)
-    const shape = e(`PRODUCT_DEFINITION_SHAPE('','',${definition})`)
-    const mm = e(`(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.))`)
-    const rad = e(`(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.))`)
-    const sr = e(`(NAMED_UNIT(*)SI_UNIT($,.STERADIAN.)SOLID_ANGLE_UNIT())`)
-    const accuracy = e(`UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-05),${mm},'distance_accuracy_value','confusion accuracy')`)
-    const context = e(`(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((${accuracy}))` +
-                      `GLOBAL_UNIT_ASSIGNED_CONTEXT((${mm},${rad},${sr}))REPRESENTATION_CONTEXT('',''))`)
-    const solids = [], styled = []
-    for (const {name, solid, rgb} of parts) {
-        const {numProp, vertProperties: v, triVerts: t} = solid.calculateNormals(0, 30).getMesh()
-        const count = v.length / numProp
-        const triple = (i, at) => `(${[0, 1, 2].map(k => num(v[i * numProp + at + k])).join(',')})`
-        const points = [], normals = []
-        for (let i = 0; i < count; i++) {
-            points.push(triple(i, 0))
-            // a point's normal must not be (0, 0, 0): OCCT drops the whole solid over one (as cartridge.js found);
-            // calculateNormals gives none to points only on slivers of no area, and any unit vector does there
-            const n = [3, 4, 5].map(k => v[i * numProp + k])
-            normals.push(Math.hypot(...n) > 1e-6 ? triple(i, 3) : '(0.,0.,1.)')
-        }
-        const triangles = []
-        // and the triangles with an area only (the slivers change nothing of the shape)
-        const at = (i, k) => v[i * numProp + k]
-        for (let i = 0; i < t.length; i += 3) {
-            const [a0, b0, c0] = [t[i], t[i + 1], t[i + 2]], u = [0, 1, 2].map(k => at(b0, k) - at(a0, k)), w = [0, 1, 2].map(k => at(c0, k) - at(a0, k))
-            if (Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) < 1e-9) continue
-            triangles.push(`(${a0 + 1},${b0 + 1},${c0 + 1})`)
-        }
-        const coordinates = e(`COORDINATES_LIST('',${count},(${points.join(',')}))`)
-        const face = e(`TRIANGULATED_FACE('',${coordinates},${count},(${normals.join(',')}),$,(),(${triangles.join(',')}))`)
-        const item = e(`TESSELLATED_SOLID('${name}',(${face}),$)`)
-        solids.push(item)
-        const fill = e(`FILL_AREA_STYLE('',(${e(`FILL_AREA_STYLE_COLOUR('',${e(`COLOUR_RGB('',${rgb.map(num).join(',')})`)})`)}))`)
-        const side = e(`SURFACE_SIDE_STYLE('',(${e(`SURFACE_STYLE_FILL_AREA(${fill})`)}))`)
-        styled.push(e(`STYLED_ITEM('',(${e(`PRESENTATION_STYLE_ASSIGNMENT((${e(`SURFACE_STYLE_USAGE(.BOTH.,${side})`)}))`)}),${item})`))
-    }
-    const representation = e(`TESSELLATED_SHAPE_REPRESENTATION('${title}',(${solids.join(',')}),${context})`)
-    e(`SHAPE_DEFINITION_REPRESENTATION(${shape},${representation})`)
-    e(`MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(${styled.join(',')}),${context})`)
-    return ['ISO-10303-21;', 'HEADER;', `FILE_DESCRIPTION(('${title}'),'2;1');`,
-            `FILE_NAME('${title}.step','',(''),(''),'cup.js','manifold-3d','');`,
-            `FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));`, 'ENDSEC;',
-            'DATA;', ...out, 'ENDSEC;', 'END-ISO-10303-21;', ''].join('\n')
 }
 
 // What to buy besides the print, from the numbers above
@@ -705,33 +593,6 @@ const sections = ({cup, ball, supports, board}) => {
         `<text x="30" y="${h - 12}" font-size="11" font-family="sans-serif">trackball/${FIX === 'screws' || CASE ? 'PMW3610' : 'PMW3610-pogo'} cup ` +
         `(cup.js${tabs ? '' : ' --fix ' + FIX}${STYLE === 'round' ? '' : ' --style ' + STYLE}): grey the cup${CASE ? ', its frame' : cart ? ', its frame and the base' : ''}, red the ${BALL} mm ball, dark the ${SUPPORT} mm ${STYLE === 'seat' ? '' : 'support '}balls, ` +
         `green the ${FIX === 'screws' || CASE ? 'keyboard' : 'module'} board; mm</text></svg>\n`
-}
-
-// binary STL, as ergogen writes its cases
-const stl = (solid) => {
-    const {numProp, vertProperties: v, triVerts: t} = solid.getMesh()
-    const count = t.length / 3
-    const buffer = new ArrayBuffer(84 + 50 * count)
-    const view = new DataView(buffer)
-    const header = 'ErgoCai PMW3610-pogo ball cup (manifold-3d)'
-    for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i))
-    view.setUint32(80, count, true)
-    let at = 84
-    for (let i = 0; i < count; i++) {
-        const corner = k => [0, 1, 2].map(axis => v[t[3 * i + k] * numProp + axis])
-        const [a, b, c] = [corner(0), corner(1), corner(2)]
-        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
-        const w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-        const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
-        const len = Math.hypot(n[0], n[1], n[2]) || 1
-        for (const value of [n[0] / len, n[1] / len, n[2] / len, ...a, ...b, ...c]) {
-            view.setFloat32(at, value, true)
-            at += 4
-        }
-        view.setUint16(at, 0, true)
-        at += 2
-    }
-    return new Uint8Array(buffer)
 }
 
 main().catch(e => { console.error(e); process.exit(1) })
