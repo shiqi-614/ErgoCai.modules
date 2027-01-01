@@ -23,8 +23,10 @@ import tempfile
 
 import pcbnew
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # kicad_silk.py, beside it (python3 -I leaves it out)
+from kicad_silk import SILK, silk_items, openings, near, gap
+
 mm = pcbnew.ToMM
-SILK = {pcbnew.F_SilkS: pcbnew.F_Mask, pcbnew.B_SilkS: pcbnew.B_Mask}
 
 
 def jlc(multi):
@@ -75,31 +77,11 @@ def where(x, y):
     return '(%.2f, %.2f)' % (x, y)
 
 
-def shape_gap(shape, opens):
-    """the smallest gap from a shape to the openings (to 1 um), and whose; (None, None) if none is within 1 mm"""
-    best = None
-    for osh, _, name in opens:
-        if osh.Collide(shape, 1):
-            return 0.0, name
-        lo, hi = 0, pcbnew.FromMM(1.0)
-        if not osh.Collide(shape, hi):
-            continue
-        while hi - lo > 1000:
-            mid = (lo + hi) // 2
-            if osh.Collide(shape, mid):
-                hi = mid
-            else:
-                lo = mid
-        if best is None or hi < best[0]:
-            best = (hi, name)
-    return (mm(best[0]), best[1]) if best else (None, None)
-
-
 def measure(board_path):
     b = pcbnew.LoadBoard(board_path)
     n_cu = b.GetCopperLayerCount()
     J = jlc(n_cu > 2)
-    res, under, below_rec, bga, near = {}, [], [], {}, []
+    res, under, below_rec, bga, near_pads = {}, [], [], {}, []
 
     def note(key, val, what):
         if key not in res or val < res[key]['min']:
@@ -187,16 +169,14 @@ def measure(board_path):
             for L, M in ((pcbnew.F_Cu, pcbnew.F_Mask), (pcbnew.B_Cu, pcbnew.B_Mask)):
                 ex = mm(p.GetSolderMaskExpansion(M)) if p.IsOnLayer(M) else 0
                 if p.IsOnLayer(L) and (is_bga or ex > 1e-6):
-                    near.append((nm, p, L, is_bga, ex))
+                    near_pads.append((nm, p, L, is_bga, ex))
 
     # pads to the copper of other nets on their layer (tracks, vias, pads, zones' fills), to 1 um:
     # - BGA pads: JLCPCB's "BGA pad to trace clearance >= 0.1 mm", its pad to track minimum (the 0.09 it allows on
     #   multilayer boards is not used);
     # - pads whose mask opening is larger than their copper: MASK_TO_COPPER. An opening grown by e is e nearer than the
     #   pad: KiCad plots it with its corners rounded by e, as the mask dams below take it
-    for nm, p, L, is_bga, ex in near:
-        bb = p.GetBoundingBox()
-        bb.Inflate(pcbnew.FromMM(1.0))
+    for nm, p, L, is_bga, ex in near_pads:
         cu = [(t.GetEffectiveShape(L), t.GetBoundingBox(), '%s [%s]' % ('Via' if t.Type() == pcbnew.PCB_VIA_T else
                                                                           'Track', t.GetNetname()))
               for t in b.GetTracks() if t.IsOnLayer(L) and t.GetNetCode() != p.GetNetCode()]
@@ -205,7 +185,7 @@ def measure(board_path):
                for f in b.GetFootprints() for q in f.Pads() if q.IsOnLayer(L) and q.GetNetCode() != p.GetNetCode()]
         cu += [(z.GetFilledPolysList(L), z.GetBoundingBox(), 'Zone [%s]' % z.GetNetname()) for z in b.Zones()
                if not z.GetIsRuleArea() and z.IsOnLayer(L) and z.GetNetCode() != p.GetNetCode()]
-        g, name = shape_gap(p.GetEffectiveShape(L), [o for o in cu if bb.Intersects(o[1])])
+        g, name = gap(p.GetEffectiveShape(L), near(p, cu, pcbnew.FromMM(1.0)))
         if g is None:
             continue
         what = '%s [%s] / %s on %s' % (nm, p.GetNetname(), name, b.GetLayerName(L))
@@ -261,16 +241,8 @@ def measure(board_path):
                     mask_pairs.append((side, ops[i][0], ops[j][0], round(d, 4)))
 
     # silkscreen: line widths, text heights and strokes, and the gap to the pads' mask openings
-    opens = {m: [] for m in SILK.values()}
-    for fp in b.GetFootprints():
-        for p in fp.Pads():
-            for m in opens:
-                if p.IsOnLayer(m):
-                    opens[m].append((p.GetEffectiveShape(m), p.GetBoundingBox(), '%s.%s' % (fp.GetReference(), p.GetNumber())))
-    items = [('board', it) for it in b.GetDrawings()]
-    for fp in b.GetFootprints():
-        items += [(fp.GetReference(), it) for it in list(fp.GraphicalItems()) + list(fp.GetFields())]
-    for owner, it in items:
+    opens = openings(b)
+    for owner, it in silk_items(b):
         L = it.GetLayer()
         if L not in SILK:
             continue
@@ -296,9 +268,7 @@ def measure(board_path):
                 under.append(('silk line width', mm(it.GetWidth()), J['silk_line'], what))
         else:
             continue
-        bb = it.GetBoundingBox()
-        bb.Inflate(pcbnew.FromMM(1.0))
-        g, name = shape_gap(it.GetEffectiveShape(), [o for o in opens[SILK[L]] if bb.Intersects(o[1])])
+        g, name = gap(it.GetEffectiveShape(), near(it, opens[SILK[L]], pcbnew.FromMM(1.0)))
         if g is not None:
             note('silk to a pad', g, '%s / %s' % (what, name))
             if g < J['silk_pad'] - 0.0005:
