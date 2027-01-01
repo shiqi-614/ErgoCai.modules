@@ -34,7 +34,8 @@ Scripts made v1.2 from v1.1 and v1.3 from v1.2, and are not kept here: edit the 
 
 The cable: PAP-10V-S housings, SPHD-001T-P0.5 contacts, 22 AWG, flat and without a twist, so the keyboard's pin k
 meets EP_J1 pin 11 - k (from the keyboard's pin 1: GND, 3V3, DIN, CLK, CS, DC, RST, BUSY, LED, GND). On the keyboard
-it is ErgoCai's B10B-PASK (screen/screen-socket-pa: top entry, on the front) or ErgoCai Curved's carrier's S10B-PASK-2.
+it is ErgoCai's B10B-PASK (screen/screen-socket-pa: top entry, on the front) or ErgoCai Curved's carrier's S10B-PASK-2
+(screen/screen-socket-pa-side: side entry, the same pins).
 
 EP_J1 is 5.7 mm tall, 6.2 with its plug in: the standoffs are 8 mm on ErgoCai. ErgoCai Curved has none: the module is
 inside the case, under the e-ink's plate, its front against the plate's underside, held by four M2 x 4 self-tapping
