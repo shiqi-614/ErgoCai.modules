@@ -45,6 +45,7 @@
 const fs = require('fs')
 const path = require('path')
 const {loadManifold, stl, glb, step} = require('../../../tools/mesh')
+const {POGO, RIM_IN, RIM_OUT, ARM_SIDES, shapes, hookArms, basePlate, baseCuts} = require('../../../tools/pogo')
 
 const arg = (name, value) => {
     const i = process.argv.indexOf(`--${name}`)
@@ -102,30 +103,15 @@ const LOBES = CASE ? [[-12.35, 10.85], [12.35, 10.85], [-12.35, -10.85], [12.35,
 const HOLES = CASE ? [] : FIX === 'screws' ? [[-11.8, 11.8], [12.35, 11.8], [-11.8, -11.8], [12.35, -11.8]]
                                : [[-12.35, 10.85], [12.35, 10.85], [-12.35, -10.85], [12.35, -10.85]]
 // --fix cartridge: the two over ErgoCai Curved's seat's screws, as the retainer's: no spigot, no insert, no screw
-const SEATED = FIX === 'cartridge' ? [[12.35, 10.85], [-12.35, -10.85]] : []
+const SEATED = FIX === 'cartridge' ? POGO.seated : []
 const seated = ([x, y]) => SEATED.some(([sx, sy]) => sx === x && sy === y)
 const SCREWED = HOLES.filter(hole => !seated(hole))   // the cartridge's own screws
-// --fix cartridge, as joystick/Alpsalpine-pogo/retainer/retainer.js has it (its comments say what each rests on): the
-// keyboard board's top over the case's bottom, the board 3.8 mm over it on the base's spacers (the pins at 3.8 mm),
-// the case's top layer 18..21 and its opening, the mount's courtyard the case cuts round
-const CART = {
-    keyboardTop: 8.0, spacer: 3.8, clamp: 0.1, caseTop: 21.0, ledge: 18.0,
-    opening: {x0: -16.1, x1: 16.1, y: 14.6}, courtyard: {x0: -14.6, x1: 14.6, y: 13.1, grown: 1.5},
-    spacerD: 5.2, spigot: 2.15, spigotH: 1.2, chamfer: 0.2,
-    insert: {length: 3.0, hole: 3.2, extra: 0.2},               // M2 x 3 x 3.2, in the spacers' tops
-    plate: {t: 1.0, inset: 0.3, r: 2.15, pads: {x0: 9.4, x1: 12.6, y: 8.0}},
-    rim: {gap: 0.15, wall: 1.0, z0: -1.6},
-    arm: {root: 9.0, free: -7.0, z0: 0.4, post: 1.5}, hook: {length: 4.0, reach: 1.0, ramp: 0.7, flat: 0.5},
-    lever: {length: 4.0, t: 1.5, over: 1.5}, slot: 0.5, grip: {ribs: 2, rib: 0.2, pitch: 0.35, depth: 0.3},
-    bend: 1.2,                                                   // the arms' room to bend in, past the rim's inside
-    solder: {x0: 9.4, x1: 12.6, y: 8.0, h: 1.0},                // the pogo pins' solder on the board's top
-    // the screws: the two at the spigots' corners (16.4 mm off the ball's axis, past the shell) countersunk down
-    // through the cup's bosses and the board into the inserts in the spacers, as the retainer's
-    top: {length: 12, clear: 2.3, head: 3.8, way: 0.4},
-    // the spacers over the seat's screws (M2 pan heads, 4.0 round, 1.6 tall), a pocket from below; the plate open
-    // over the seat's PA's pins
-    seatHole: {d: 6.0, pocket: 4.4, depth: 1.7}, window: {x0: -6, x1: 6, y0: -8.28, y1: -5.72},
-}
+// --fix cartridge: the pogo cartridge's sizes, as joystick/Alpsalpine-pogo/retainer/retainer.js takes them
+// (tools/pogo.js; the retainer's comments say what each rests on), and the cup's own: the arms' room to bend in, past
+// the rim's inside; the pogo pins' solder on the board's top; and the screws' way down, `way` wider than their heads.
+// The screws: the two at the spigots' corners (16.4 mm off the ball's axis, past the shell) countersunk down through
+// the cup's bosses and the board into the inserts in the spacers, as the retainer's
+const CART = {...POGO, bend: 1.2, solder: {x0: 9.4, x1: 12.6, y: 8.0, h: 1.0}, way: 0.4}
 const HEAD = {d: 4.4, h: 2.0}                    // pockets for the screw heads (M2 pan or DIN 965 heads)
 const STANDOFF = 3.0                             // the skirts keep this far from the holes' centres (standoffs 2.51)
 const PLATE = 1.0                                // over the board's top
@@ -288,13 +274,13 @@ const main = async () => {
     if (FIX === 'cartridge') {
         // the bosses: the screws' clearance, countersunk at the top
         for (const [x, y] of SCREWED) {
-            cut.push(near(CART.top.clear, x, y, -0.1, SEAT_PLINTH + 0.1))
-            const sink = CART.top.head / 2 + 0.1
-            cut.push(Manifold.cylinder(sink - CART.top.clear / 2 + 0.01, CART.top.clear / 2, sink + 0.01, 48)
-                .translate([x, -y, SEAT_PLINTH - (sink - CART.top.clear / 2)]))
+            cut.push(near(CART.screw.clear, x, y, -0.1, SEAT_PLINTH + 0.1))
+            const sink = CART.screw.head / 2 + 0.1
+            cut.push(Manifold.cylinder(sink - CART.screw.clear / 2 + 0.01, CART.screw.clear / 2, sink + 0.01, 48)
+                .translate([x, -y, SEAT_PLINTH - (sink - CART.screw.clear / 2)]))
             // and over it a way down for the head and the driver, past the shell's bulge at the equator (the head's
             // edge 14.5 mm off the axis, the shell's outside 15): a groove up its outside
-            cut.push(near(CART.top.head + CART.top.way, x, y, SEAT_PLINTH, TOP + 1))
+            cut.push(near(CART.screw.head + CART.way, x, y, SEAT_PLINTH, TOP + 1))
         }
         // the pins' solder on the board's top
         cut.push(Manifold.cube([CART.solder.x1 - CART.solder.x0, 2 * CART.solder.y, CART.solder.h + 0.1])
@@ -320,7 +306,7 @@ const main = async () => {
     })
     if (STYLE === 'seat') supports.push(...retainers())     // and the balls that hold the ball down
     fs.writeFileSync(OUT, stl(cup, STL_HEADER))
-    if (base) fs.writeFileSync(BASE_OUT || path.join(path.dirname(OUT), 'base.stl'), stl(base.translate([0, 0, CART.spacer + BOARD.t + CART.spigotH]), STL_HEADER))
+    if (base) fs.writeFileSync(BASE_OUT || path.join(path.dirname(OUT), 'base.stl'), stl(base.translate([0, 0, CART.spacer.h + BOARD.t + CART.spacer.spigotH]), STL_HEADER))
     const ball = Manifold.sphere(R, 96).translate([0, 0, CENTRE])
     const supportBalls = Manifold.union(supports.map(s => Manifold.sphere(SUPPORT / 2, 24).translate(s)))
     const boardSolid = slab(board(0), -BOARD.t, 0)
@@ -349,52 +335,31 @@ const main = async () => {
 // and the post under the stick, where the sensor is): {cup: the cup and the frame, base}. The cup's frame: x as the
 // board's, y as its -y, the board's top at z = 0.
 const cartridge = (wasm, seat) => {
-    const {Manifold, CrossSection} = wasm
+    const shape = shapes(wasm)
+    const {Manifold, box, disc, rounded} = shape
     const C = CART
     // (case: the frame on the keyboard board's top, no module board inside its rim)
-    const boardTop = CASE ? C.keyboardTop : C.keyboardTop + C.spacer + BOARD.t
+    const boardTop = CASE ? C.keyboardTop : C.keyboardTop + C.spacer.h + BOARD.t
     const rimZ0 = CASE ? 0 : C.rim.z0
     const ledge = C.ledge - boardTop, caseTop = C.caseTop - boardTop
-    const box = (x0, x1, y0, y1, z0, z1) => Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, -y1, z0])
-    const disc = (d, x, y, z0, z1) => Manifold.cylinder(z1 - z0, d / 2, d / 2, 48).translate([x, -y, z0])
-    const rounded = (by, z0, z1) => CrossSection.square([C.courtyard.x1 - C.courtyard.x0, 2 * C.courtyard.y])
-        .translate([C.courtyard.x0, -C.courtyard.y]).offset(by, 'Round', 2, 64).extrude(z1 - z0).translate([0, 0, z0])
-    const inner = {x0: BOARD.x0 - C.rim.gap, x1: BOARD.x1 + C.rim.gap, y: BOARD.y1 + C.rim.gap}
-    const outer = {x0: inner.x0 - C.rim.wall, x1: inner.x1 + C.rim.wall, y: inner.y + C.rim.wall}
     const holdTop = ledge + C.clamp
     const parts = []
     // the rim, the board's bottom to the hooks' tops, open over the arms
-    parts.push(box(outer.x0, outer.x1, -outer.y, outer.y, rimZ0, holdTop).subtract(box(inner.x0, inner.x1, -inner.y, inner.y, rimZ0 - 1, holdTop + 1)))
-    const sides = [{out: -1, x0: outer.x0, x1: inner.x0}, {out: 1, x0: inner.x1, x1: outer.x1}]
-    const openings = sides.map(({x0, x1}) => box(x0 - 0.1, x1 + 0.1, C.arm.free - C.slot, C.arm.root - C.arm.post, 0, holdTop + 1))
+    parts.push(box(RIM_OUT.x0, RIM_OUT.x1, -RIM_OUT.y, RIM_OUT.y, rimZ0, holdTop).subtract(box(RIM_IN.x0, RIM_IN.x1, -RIM_IN.y, RIM_IN.y, rimZ0 - 1, holdTop + 1)))
+    const openings = ARM_SIDES.map(({x0, x1}) => box(x0 - 0.1, x1 + 0.1, C.arm.free - C.slot, C.arm.root - C.arm.post, 0, holdTop + 1))
     parts[0] = parts[0].subtract(Manifold.union(openings))
     // the arms, their hooks and levers
-    const tabs = []
-    for (const {out, x0, x1} of sides) {
-        parts.push(box(x0, x1, C.arm.root - C.arm.post, C.arm.root, rimZ0, holdTop))
-        parts.push(box(x0, x1, C.arm.free, C.arm.root, C.arm.z0, holdTop))
-        const face = out > 0 ? x1 : x0, reach = out * C.hook.reach
-        const z1 = holdTop, zFlat = z1 - C.hook.flat, z0 = zFlat - C.hook.ramp
-        const hy0 = C.arm.free, hy1 = C.arm.free + C.hook.length
-        const corners = [[face, z0], [face, z1], [face + reach, z1], [face + reach, zFlat]]
-        tabs.push(Manifold.hull(corners.flatMap(([x, z]) => [[x, -hy0, z], [x, -hy1, z]])))
-        const lx0 = out > 0 ? x1 - C.lever.t : x0, lx1 = out > 0 ? x1 : x0 + C.lever.t
-        const r = C.lever.t / 2, top = caseTop + C.lever.over
-        tabs.push(box(lx0, lx1, C.arm.free, C.arm.free + C.lever.length, C.arm.z0, top - r))
-        tabs.push(Manifold.cylinder(C.lever.length, r, r, 48).rotate([90, 0, 0]).translate([(lx0 + lx1) / 2, -C.arm.free, top - r]))
-        for (let k = 0; k < C.grip.ribs; k++) {
-            const z = caseTop + 0.15 + C.grip.pitch * k
-            tabs.push(box(out > 0 ? x1 : x0 - C.grip.depth, out > 0 ? x1 + C.grip.depth : x0, C.arm.free, C.arm.free + C.lever.length, z, z + C.grip.rib))
-        }
-    }
+    const arms = hookArms(shape, rimZ0, holdTop, caseTop)
+    parts.push(...arms.parts)
+    const tabs = arms.tabs
     // the cup inside the opening (less the frame's own clearance), and clear of the arms and levers bending in
-    const fit = rounded(C.courtyard.grown - (C.opening.y - outer.y), -2, TOP + 1)
+    const fit = rounded(C.courtyard.grown - (C.opening.y - RIM_OUT.y), -2, TOP + 1)
     let cup = seat.intersect(fit)
-    for (const {out, x0, x1} of sides) {
-        const room = out > 0 ? [inner.x1 - C.lever.t - C.bend, outer.x1 + 1] : [outer.x0 - 1, inner.x0 + C.lever.t + C.bend]
+    for (const {out} of ARM_SIDES) {
+        const room = out > 0 ? [RIM_IN.x1 - C.lever.t - C.bend, RIM_OUT.x1 + 1] : [RIM_OUT.x0 - 1, RIM_IN.x0 + C.lever.t + C.bend]
         cup = cup.subtract(box(room[0], room[1], C.arm.free - C.slot, C.arm.root - C.arm.post + C.slot, -0.1, caseTop + C.lever.over + 1))
     }
-    const frame = Manifold.union([Manifold.union(parts).intersect(rounded(C.courtyard.grown - (C.opening.y - outer.y), rimZ0 - 1, holdTop + 0.02)),
+    const frame = Manifold.union([Manifold.union(parts).intersect(rounded(C.courtyard.grown - (C.opening.y - RIM_OUT.y), rimZ0 - 1, holdTop + 0.02)),
                                   cup, ...tabs])
     if (CASE) {
         console.log(`case: the frame on the keyboard board's top (${boardTop.toFixed(1)} over the case's bottom), the hooks ${C.clamp} mm over ` +
@@ -404,25 +369,20 @@ const cartridge = (wasm, seat) => {
     // the base: the plate on the keyboard board, open over the contact pads; the spacers under the board's holes,
     // each with a spigot into the mount's hole and an insert in its top (over the seat's screws: wider, a pocket from
     // below over the head, no spigot, no insert)
-    const floor = -BOARD.t - C.spacer
-    const plate = CrossSection.square([BOARD.x1 - BOARD.x0 - 2 * C.plate.inset - 2 * C.plate.r, 2 * (BOARD.y1 - C.plate.inset - C.plate.r)])
-        .translate([BOARD.x0 + C.plate.inset + C.plate.r, -(BOARD.y1 - C.plate.inset - C.plate.r)]).offset(C.plate.r, 'Round', 2, 64)
-        .extrude(C.plate.t).translate([0, 0, floor])
-        .subtract(box(C.plate.pads.x0, C.plate.pads.x1, -C.plate.pads.y, C.plate.pads.y, floor - 1, floor + C.plate.t + 1))
+    const floor = -BOARD.t - C.spacer.h
+    const plate = basePlate(shape, floor)
     const spacers = HOLES.map(([x, y]) => {
-        if (seated([x, y])) return disc(C.seatHole.d, x, y, floor, floor + C.spacer)
-        return disc(C.spacerD, x, y, floor, floor + C.spacer)
-            .add(disc(C.spigot, x, y, floor - C.spigotH, floor + 0.01))
-            .add(Manifold.cylinder(C.chamfer, C.spigot / 2 - C.chamfer, C.spigot / 2, 48).translate([x, -y, floor - C.spigotH - C.chamfer]))
-            .subtract(disc(C.insert.hole, x, y, floor + C.spacer - C.insert.length - C.insert.extra, floor + C.spacer + 0.01))
+        if (seated([x, y])) return disc(C.seatHole.d, x, y, floor, floor + C.spacer.h)
+        return disc(C.spacer.d, x, y, floor, floor + C.spacer.h)
+            .add(disc(C.spacer.spigot, x, y, floor - C.spacer.spigotH, floor + 0.01))
+            .add(Manifold.cylinder(C.spacer.chamfer, C.spacer.spigot / 2 - C.spacer.chamfer, C.spacer.spigot / 2, 48).translate([x, -y, floor - C.spacer.spigotH - C.spacer.chamfer]))
+            .subtract(disc(C.insert.hole, x, y, floor + C.spacer.h - C.insert.length - C.insert.extra, floor + C.spacer.h + 0.01))
     })
-    const base = Manifold.union([plate, ...spacers])
-        .subtract(Manifold.union(SEATED.map(([x, y]) => disc(C.seatHole.pocket, x, y, floor - 1, floor + C.seatHole.depth))))
-        .subtract(box(C.window.x0, C.window.x1, C.window.y0, C.window.y1, floor - 1, floor + C.plate.t + 1))
-    const topReach = C.top.length - SEAT_PLINTH - BOARD.t
+    const base = baseCuts(shape, Manifold.union([plate, ...spacers]), floor)
+    const topReach = C.screw.length - SEAT_PLINTH - BOARD.t
     if (topReach > C.insert.length) throw new Error(`the screws reach ${(topReach - C.insert.length).toFixed(1)} mm past their inserts`)
     console.log(`cartridge: the board's top ${boardTop.toFixed(1)} over the case's bottom, the hooks ${C.clamp} mm over the ledge at ` +
-                `${ledge.toFixed(1)}; ${SCREWED.length} screws M2 x ${C.top.length} countersunk, down (${topReach.toFixed(1)} mm into the spacers' inserts); ` +
+                `${ledge.toFixed(1)}; ${SCREWED.length} screws M2 x ${C.screw.length} countersunk, down (${topReach.toFixed(1)} mm into the spacers' inserts); ` +
                 `over the seat's screws at ${SEATED.map(([x, y]) => `(${x}, ${y})`).join(' and ')}, ${C.seatHole.d} mm spacers, ` +
                 `${C.seatHole.pocket} x ${C.seatHole.depth} mm pockets, no spigots, no inserts; the plate open over ${Object.values(C.window).join(',')}`)
     return {cup: frame, base}
@@ -479,7 +439,7 @@ const partsList = () => [
           'takes either (ErgoCaiLib Pogo_ModuleMount_1x6_P2.54mm); the module is fastened first, then the cup snaps on |'
         : FIX === 'cartridge'
         ? `| Inserts | ${SCREWED.length} | M2 heat-set inserts (M2 x 3 x 3.2) | melted into the base's spacers from above |\n` +
-          `| Screws | ${SCREWED.length} | M2 x ${CART.top.length} countersunk (DIN 965 / ISO 7046) | the module board in the frame, on the base: ` +
+          `| Screws | ${SCREWED.length} | M2 x ${CART.screw.length} countersunk (DIN 965 / ISO 7046) | the module board in the frame, on the base: ` +
           `down through the cup's corners and the board into the spacers' inserts, their heads flush; the base's spigots go ` +
           `into the mount's holes, and the frame's arms snap under the case's top layer: no screws into the keyboard; at ` +
           `${SEATED.map(([x, y]) => `(${x}, ${y})`).join(' and ')} none: the base's spacers there sit over the pogo seat's ` +
@@ -521,7 +481,7 @@ const partsList = () => [
             `- The hooks' tops stand ${CART.clamp} mm over the case's ledge: if the cartridge will not snap in, file ` +
                 'them down a little; if it rattles, raise `clamp` in cup.js and print again.',
             '- Base: plate down, flat, no supports; PETG or PLA. The spigots go into the mount\'s holes (2.2 mm): ' +
-                `${CART.spigot} mm, sand them if they bind. Over the seat's screws, no spigots: ${CART.seatHole.pocket} mm ` +
+                `${CART.spacer.spigot} mm, sand them if they bind. Over the seat's screws, no spigots: ${CART.seatHole.pocket} mm ` +
                 `pockets, ${CART.seatHole.depth} deep, take their heads.`,
         ] : [
             '- Plinth down, flat: no supports. PETG or PLA.',
@@ -577,7 +537,7 @@ const sections = ({cup, ball, supports, board}) => {
     if (tabs) view(`z -2.0: the tabs' hooks`, -2.0, 30, 410, 6, plan)
     else if (cart) view('z 3.0: the frame, the arms', 3.0, 30, 410, 6, plan)
     else view('z 1.5: the screw bosses', 1.5, 30, 410, 6, plan)
-    if (cart && !CASE) view(`z ${(-BOARD.t - CART.spacer + 0.5).toFixed(1)}: the base, the spacers`, -BOARD.t - CART.spacer + 0.5, 260, 410, 6, plan)
+    if (cart && !CASE) view(`z ${(-BOARD.t - CART.spacer.h + 0.5).toFixed(1)}: the base, the spacers`, -BOARD.t - CART.spacer.h + 0.5, 260, 410, 6, plan)
     else view('z 0.5: plate, pockets', 0.5, 260, 410, 6, plan)
     if (CASE) view('z 0.5: the frame, the pocket', 0.5, 260, 410, 6, plan)
     const zs = supports.boundingBox().min[2] + SUPPORT / 2          // the lowest balls': the supports

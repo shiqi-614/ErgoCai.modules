@@ -64,78 +64,43 @@
 const fs = require('fs')
 const path = require('path')
 const {loadManifold, stl, glb, step} = require('../../../tools/mesh')
+const {POGO, RIM_IN, RIM_OUT, ARM_SIDES, shapes, hookArms, basePlate, baseCuts} = require('../../../tools/pogo')
 
 const arg = (name, value) => {
     const i = process.argv.indexOf(`--${name}`)
     return i > 0 ? process.argv[i + 1] : value
 }
-const SPACER_H = Number(arg('spacer', 3.8))      // the board's bottom over the keyboard board's top
-const CLAMP = Number(arg('clamp', 0.1))          // the hooks, over the ledge
+const SPACER_H = Number(arg('spacer', POGO.spacer.h))   // the board's bottom over the keyboard board's top
+const CLAMP = Number(arg('clamp', POGO.clamp))          // the hooks, over the ledge
 const OUT = arg('out', path.join(__dirname, 'retainer.stl'))
 const BASE_OUT = arg('base-out', path.join(__dirname, 'base.stl'))
 const STEP = arg('step', '')
 const GLB = arg('glb', '')
 
-const BOARD = {x0: -14.5, x1: 14.5, y0: -13.0, y1: 13.0, t: 1.6}
+// the pogo cartridge's sizes (tools/pogo.js, which cup.js --fix cartridge takes too)
+const {board: BOARD, seated: SEATED, opening: OPENING, courtyard: COURTYARD, spacer: SPACER, seatHole: SEAT_HOLE,
+       screw: SCREW, insert: INSERT, plate: PLATE, window: WINDOW, arm: ARM, hook: HOOK, lever: LEVER, slot: SLOT} = POGO
 const HOLES = [[-12.35, -10.85], [-12.35, 10.85], [12.35, -10.85], [12.35, 10.85]]
-// the two over ErgoCai Curved's seat's screws: no spigot, no insert, and the frame no screw there
-const SEATED = [[12.35, 10.85], [-12.35, -10.85]]
 const seated = ([x, y]) => SEATED.some(([sx, sy]) => sx === x && sy === y)
 const SCREWED = HOLES.filter(hole => !seated(hole))   // the cartridge's own screws
-const KEYBOARD = {top: 8.0, t: 1.6}              // the keyboard board, its top over the case's bottom
-const OPENING = {x0: -16.1, x1: 16.1, y: 14.6}   // the top layer's opening
-const COURTYARD = {x0: -14.6, x1: 14.6, y: 13.1, grown: 1.5}   // the mount's, which the case cuts round, grown
-const BOARD_TOP = KEYBOARD.top + SPACER_H + BOARD.t
-const LEDGE = 18.0 - BOARD_TOP                   // the top layer's underside over the board's top
-const CASE_TOP = 21.0 - BOARD_TOP
+const BOARD_TOP = POGO.keyboardTop + SPACER_H + BOARD.t
+const LEDGE = POGO.ledge - BOARD_TOP             // the top layer's underside over the board's top
+const CASE_TOP = POGO.caseTop - BOARD_TOP
 const FOOT = {d: 4.0, h: 1.2}                    // a column from each foot up to the cover, the screw through it
-// a spacer: 5.2 mm round, for the insert in its top and 1 mm of wall round it; it reaches 0.45 mm past the board's
-// edge, under the frame's rim, and keeps 0.9 mm off the pins' bodies under the board (x 10..12, |y| < 7.35)
-const SPACER = {d: 5.2, spigot: 2.15, spigotH: 1.2, chamfer: 0.2}
-// a spacer over a seat's screw (an M2 pan head): 6 mm round, 0.8 mm of wall round a pocket from its bottom 4.4 round
-// and 1.7 deep; it keeps 0.52 mm off the pins' bodies and reaches 0.85 mm past the board's edges, under the frame's rim
-const SEAT_HOLE = {d: 6.0, pocket: 4.4, depth: 1.7}
-// the screws that make the frame, the module board and the base one: M2 countersunk machine screws, 12 mm overall,
-// from the cover's top down the corner columns and through the board's holes into the inserts; their heads flush
-const SCREW = {length: 12, clear: 2.3, head: 3.8}
-// M2 brass heat-set inserts, 3 mm long and 3.2 mm round (M2 x 3 x 3.2): their hole in the spacer's top, 0.2 mm
-// deeper than they are long, melted in with a soldering iron flush with the top before the board goes on
-const INSERT = {length: 3.0, hole: 3.2, extra: 0.2}
 // under the stick: as tall as the spacers, so the base prints flat on their tops (and the post's), and the board
 // rests on it too
 const POST = {d: 5.0, gap: 0}
-// the plate the spacers and the post stand on, on the keyboard board: the board's outline, round at its corners,
-// less the contact pads (x 9.6..12.4, |y| < 7.75) and a little round them
-const PLATE = {t: 1.0, inset: 0.3, r: 2.15, pads: {x0: 9.4, x1: 12.6, y: 8.0}}
-// open, too, over the pins of ErgoCai Curved's seat's PA socket: 0.4 mm round their pads (1.2 x 1.75, x -5..5 at y -7)
-const WINDOW = {x0: -6, x1: 6, y0: -8.28, y1: -5.72}
-const RIM = {gap: 0.15, wall: 1.0, z0: -1.6, z1: 2.0}
-// the hook arms, one on each short side (the pin end, +x, and the far end): y from the root to the free end, the
-// arm's height, its root post; the hook; the lever at the free end, its length along the arm, its thickness (into
-// the frame), and how far it stands up past the case's top
-const ARM = {root: 9.0, free: -7.0, z0: 0.4, post: 1.5}
-const HOOK = {length: 4.0, reach: 1.0, ramp: 0.7, flat: 0.5}   // out of the arm; its ramp, then its flat, to its top
-const LEVER = {length: 4.0, t: 1.5, over: 1.5}
-const SLOT = 0.5                                 // between the arm's free end and the rim
+const RIM = {...POGO.rim, z1: 2.0}               // z1: the corners that join the feet to the rim, their top
 // the cover: its thickness, the cap's hole and its chamfer round the top, its gap to the case's opening, its
 // posts' side, and the chamfer of its outer top edge
 const COVER = {t: 1.2, hole: 13.0, dish: 0.4, clear: 0.3, post: 2.0, edge: 0.4}
-const GRIP = {ribs: 2, rib: 0.2, pitch: 0.35, depth: 0.3}      // the levers' ribs, on their outer faces, under the round top
 const LEVER_ROOM = {around: 0.4, squeeze: 0.8}   // the levers' slots: round them, and inward for their travel
-const SEGMENTS = 48
+const SEGMENTS = POGO.segments
 
 const main = async () => {
-    const {Manifold, CrossSection} = await loadManifold(__dirname)
+    const shape = shapes(await loadManifold(__dirname))
+    const {Manifold, box, disc, rounded} = shape
 
-    // a box from KiCad coordinates (y down) to the model's (y up)
-    const box = (x0, x1, y0, y1, z0, z1) => Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, -y1, z0])
-    const disc = (d, x, y, z0, z1) => Manifold.cylinder(z1 - z0, d / 2, d / 2, SEGMENTS).translate([x, -y, z0])
-    // the mount's courtyard grown by `by`, round at the corners as ergogen's expand makes the case's opening
-    const rounded = (by, z0, z1) => CrossSection.square([COURTYARD.x1 - COURTYARD.x0, 2 * COURTYARD.y])
-        .translate([COURTYARD.x0, -COURTYARD.y]).offset(by, 'Round', 2, 64).extrude(z1 - z0).translate([0, 0, z0])
-
-    const inner = {x0: BOARD.x0 - RIM.gap, x1: BOARD.x1 + RIM.gap, y: BOARD.y1 + RIM.gap}
-    const outer = {x0: inner.x0 - RIM.wall, x1: inner.x1 + RIM.wall, y: inner.y + RIM.wall}
     const holdTop = LEDGE + CLAMP                // the hooks' tops
     const parts = []
 
@@ -143,11 +108,9 @@ const main = async () => {
     // the wall: there it is open from the board's top to `SLOT` over the arm (they bend in, over the board), and up
     // to the cover over the lever's end of the arm (the lever comes up there, and bends in with it)
     const coverZ0 = CASE_TOP - COVER.t
-    const rim = box(outer.x0, outer.x1, -outer.y, outer.y, RIM.z0, coverZ0 + 0.01)
-        .subtract(box(inner.x0, inner.x1, -inner.y, inner.y, RIM.z0 - 1, coverZ0 + 1))
-    // an arm's side, in x: [the rim's inside, its outside], and which way is out
-    const sides = [{out: -1, x0: outer.x0, x1: inner.x0}, {out: 1, x0: inner.x1, x1: outer.x1}]
-    const openings = sides.flatMap(({x0, x1}) => [
+    const rim = box(RIM_OUT.x0, RIM_OUT.x1, -RIM_OUT.y, RIM_OUT.y, RIM.z0, coverZ0 + 0.01)
+        .subtract(box(RIM_IN.x0, RIM_IN.x1, -RIM_IN.y, RIM_IN.y, RIM.z0 - 1, coverZ0 + 1))
+    const openings = ARM_SIDES.flatMap(({x0, x1}) => [
         box(x0 - 0.1, x1 + 0.1, ARM.free - SLOT, ARM.root - ARM.post, 0, holdTop + SLOT),
         box(x0 - 0.1, x1 + 0.1, ARM.free - SLOT, ARM.free + LEVER.length + SLOT, 0, coverZ0 + 1)])
     parts.push(rim.subtract(Manifold.union(openings)))
@@ -156,34 +119,15 @@ const main = async () => {
     // toward the board's corner)
     for (const [x, y] of HOLES) {
         parts.push(disc(FOOT.d, x, y, 0, coverZ0 + 0.01))
-        const cx = x < 0 ? outer.x0 : outer.x1, cy = y < 0 ? -outer.y : outer.y
+        const cx = x < 0 ? RIM_OUT.x0 : RIM_OUT.x1, cy = y < 0 ? -RIM_OUT.y : RIM_OUT.y
         parts.push(box(Math.min(x, cx), Math.max(x, cx), Math.min(y, cy), Math.max(y, cy), 0, RIM.z1))
     }
 
     // the hook arms: a post at the root (rim to the arm's top), the arm, the hook at the free end, its lever (the
     // hooks and the levers in tabs: they reach out of the rim)
-    const tabs = []
-    for (const {out, x0, x1} of sides) {
-        parts.push(box(x0, x1, ARM.root - ARM.post, ARM.root, RIM.z0, holdTop))
-        parts.push(box(x0, x1, ARM.free, ARM.root, ARM.z0, holdTop))
-        // the hook: its section in x-z, swept along y; flat on top, a ramp underneath
-        const face = out > 0 ? x1 : x0, reach = out * HOOK.reach
-        const z1 = holdTop, zFlat = z1 - HOOK.flat, z0 = zFlat - HOOK.ramp
-        const hy0 = ARM.free, hy1 = ARM.free + HOOK.length
-        const corners = [[face, z0], [face, z1], [face + reach, z1], [face + reach, zFlat]]
-        tabs.push(Manifold.hull(corners.flatMap(([x, z]) => [[x, -hy0, z], [x, -hy1, z]])))
-        // the lever, thicker than the arm on its inside (over the board's edge, above it): a finger tab, round on
-        // top, with ribs on its outer face above the case's top
-        const lx0 = out > 0 ? x1 - LEVER.t : x0, lx1 = out > 0 ? x1 : x0 + LEVER.t
-        const r = LEVER.t / 2, top = CASE_TOP + LEVER.over
-        tabs.push(box(lx0, lx1, ARM.free, ARM.free + LEVER.length, ARM.z0, top - r))
-        tabs.push(Manifold.cylinder(LEVER.length, r, r, SEGMENTS).rotate([90, 0, 0]).translate([(lx0 + lx1) / 2, -ARM.free, top - r]))
-        for (let k = 0; k < GRIP.ribs; k++) {
-            const z = CASE_TOP + 0.15 + GRIP.pitch * k
-            if (z + GRIP.rib > top - r) throw new Error('a lever rib reaches its round top: fewer ribs, or a taller lever')
-            tabs.push(box(out > 0 ? x1 : x0 - GRIP.depth, out > 0 ? x1 + GRIP.depth : x0, ARM.free, ARM.free + LEVER.length, z, z + GRIP.rib))
-        }
-    }
+    const arms = hookArms(shape, RIM.z0, holdTop, CASE_TOP)
+    parts.push(...arms.parts)
+    const tabs = arms.tabs
 
     // the cover: the top layer's opening less a little, round at the corners as it is, its top edge chamfered;
     // less the cap's hole with a chamfer round its top, the levers' slots and the screws' countersinks. On posts at
@@ -192,16 +136,16 @@ const main = async () => {
     let cover = Manifold.hull([rounded(coverOut, coverZ0, CASE_TOP - COVER.edge), rounded(coverOut - COVER.edge, CASE_TOP - COVER.edge, CASE_TOP)])
         .subtract(Manifold.cylinder(COVER.t + 2, COVER.hole, COVER.hole, 128).translate([0, 0, coverZ0 - 1]))
         .subtract(Manifold.cylinder(COVER.dish + 0.01, COVER.hole, COVER.hole + COVER.dish + 0.01, 128).translate([0, 0, CASE_TOP - COVER.dish]))
-    for (const {out, x0, x1} of sides) {
+    for (const {out, x0, x1} of ARM_SIDES) {
         const sx0 = out > 0 ? x1 - LEVER.t - LEVER_ROOM.squeeze : x0 - LEVER_ROOM.around
         const sx1 = out > 0 ? x1 + LEVER_ROOM.around : x0 + LEVER.t + LEVER_ROOM.squeeze
         cover = cover.subtract(box(sx0, sx1, ARM.free - LEVER_ROOM.around, ARM.free + LEVER.length + LEVER_ROOM.around, coverZ0 - 1, CASE_TOP + 1))
         parts.push(box(x0, x1, ARM.root - ARM.post, ARM.root, holdTop - 0.01, coverZ0 + 0.01))
     }
-    for (const x of [outer.x0, outer.x1 - COVER.post]) for (const y of [-outer.y, outer.y - COVER.post])
+    for (const x of [RIM_OUT.x0, RIM_OUT.x1 - COVER.post]) for (const y of [-RIM_OUT.y, RIM_OUT.y - COVER.post])
         parts.push(box(x, x + COVER.post, y, y + COVER.post, RIM.z0, coverZ0 + 0.01))
     // all but the cover, the hooks and the levers stays inside the rim, round at its corners like the opening
-    const inside = Manifold.union(parts).intersect(rounded(COURTYARD.grown - (OPENING.y - outer.y), RIM.z0 - 1, coverZ0 + 0.02))
+    const inside = Manifold.union(parts).intersect(rounded(COURTYARD.grown - (OPENING.y - RIM_OUT.y), RIM.z0 - 1, coverZ0 + 0.02))
     // the screws: clearance down the columns and the feet, a 90 degree countersink in the cover
     const sink = SCREW.head / 2 + 0.1
     const screwHoles = Manifold.union(SCREWED.flatMap(([x, y]) => [disc(SCREW.clear, x, y, -1, CASE_TOP + 1),
@@ -224,15 +168,10 @@ const main = async () => {
     const seatSpacer = Manifold.cylinder(SPACER_H, SEAT_HOLE.d / 2, SEAT_HOLE.d / 2, SEGMENTS)
     const placed = ([x, y]) => (seated([x, y]) ? seatSpacer : spacer).translate([x, -y, floor])
     // the base: the spacers and the post on the plate
-    const plate = CrossSection.square([BOARD.x1 - BOARD.x0 - 2 * PLATE.inset - 2 * PLATE.r, 2 * (BOARD.y1 - PLATE.inset - PLATE.r)])
-        .translate([BOARD.x0 + PLATE.inset + PLATE.r, -(BOARD.y1 - PLATE.inset - PLATE.r)]).offset(PLATE.r, 'Round', 2, 64)
-        .extrude(PLATE.t).translate([0, 0, floor])
-        .subtract(box(PLATE.pads.x0, PLATE.pads.x1, -PLATE.pads.y, PLATE.pads.y, floor - 1, floor + PLATE.t + 1))
+    const plate = basePlate(shape, floor)
     const post = Manifold.cylinder(SPACER_H - POST.gap, POST.d / 2, POST.d / 2, SEGMENTS).translate([0, 0, floor])
     // less the pockets over the seat's screw heads, up through the plate, and the window over its PA's pins
-    const base = Manifold.union([...HOLES.map(placed), post, plate])
-        .subtract(Manifold.union(SEATED.map(([x, y]) => disc(SEAT_HOLE.pocket, x, y, floor - 1, floor + SEAT_HOLE.depth))))
-        .subtract(box(WINDOW.x0, WINDOW.x1, WINDOW.y0, WINDOW.y1, floor - 1, floor + PLATE.t + 1))
+    const base = baseCuts(shape, Manifold.union([...HOLES.map(placed), post, plate]), floor)
 
     fs.writeFileSync(OUT, stl(frame, 'ErgoCai joystick retainer (manifold-3d)'))
     fs.writeFileSync(BASE_OUT, stl(base.translate([0, 0, -floor + SPACER.spigotH]), 'ErgoCai joystick retainer base (manifold-3d)'))
@@ -247,7 +186,7 @@ const main = async () => {
     }
 
     // what the hooks and the arms come to: how far each reaches under the ledge, and bends to pass it
-    const under = [OPENING.x0 - (outer.x0 - HOOK.reach), outer.x1 + HOOK.reach - OPENING.x1]
+    const under = [OPENING.x0 - (RIM_OUT.x0 - HOOK.reach), RIM_OUT.x1 + HOOK.reach - OPENING.x1]
     const length = ARM.root - ARM.post - (ARM.free + HOOK.length / 2)        // the root to the hook's middle
     const bend = Math.max(...under) + 0.05                                  // in past the top layer's edge
     const strain = 1.5 * RIM.wall * bend / length ** 2
