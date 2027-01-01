@@ -67,7 +67,6 @@ const SHELL = 1.0                                      // the seat's wall over t
 const TILT = 30, AZIMUTHS = [0, 135, 225]              // the support balls: under the equator, round the axis
 const SEAT = SUPPORT - 0.05                            // their holes, a press fit
 const RIM_UNDER = 2.0                                  // the seat's rim under the ball's equator: its side free for the thumb
-const WINDOW = {az0: -48, az1: 33, el: 24}             // the shell open toward the lens (degrees)
 // the stops: a 2 mm ball on each side of the lens, level with the ball's centre, in a post, that take the thumb's push
 // toward the sensor (the ball is free over the equator on the other sides); over the lens's window a roof from the
 // posts' tops to the hood, as wide as it, walled down to the case's top at its sides, which keeps light and dust off
@@ -105,9 +104,10 @@ const INSERT = {length: 3.0, hole: 3.2, extra: 0.2}
 const PLATE = {t: 1.0, inset: 0.3}
 // the hook arm: the thumb's end (-x, along y): from the root to the free end, the arm's
 // height and root post; the hook; the lever at the free end
-const ARMS = [{side: '-x', root: -8.0, free: 8.0}]
-const ARM = {z0: 0.4, post: 1.5}, HOOK = {length: 4.0, reach: 1.0, ramp: 0.7, flat: 0.5}
+const ARM = {root: -8.0, free: 8.0, z0: 0.4, post: 1.5}, HOOK = {length: 4.0, reach: 1.0, ramp: 0.7, flat: 0.5}
 const LEVER = {length: 4.0, t: 1.5, over: 1.5}, GAP = 0.5, BEND = 1.2
+// the arm's outside face, the rim's (the board's outline out by the rim's gap and wall), and the rim's inside there
+const ARM_FACE = OUTLINE.reduce((m, [x]) => Math.min(m, x), 0) - RIM.gap - RIM.wall, ARM_IN = ARM_FACE + RIM.wall
 // the tongue at the +x end: from the rim's face to `under` past the case's opening under its top layer, `half` each
 // way along y, `t` thick, its top on the layer's underside, the lower outer edge chamfered; the cover over it `clear`
 // back from the opening's edge (0.3 elsewhere), so the cartridge tilts on the tongue going in (15 degrees or so)
@@ -139,7 +139,7 @@ const main = async () => {
                     `the outline that fits is in build/opening.json; run build/mount_outline.py to put it into the mount`)
     }
     const holdTop = LEDGE + CLAMP, coverZ0 = CASE_TOP - COVER.t
-    const parts = [], cuts = [], tabs = []
+    const parts = [], cuts = []
 
     // the rim round the board, the board's bottom to the cover; the cover over the opening, its edge in steps
     parts.push(grown(board, RIM.gap + RIM.wall, RIM.z0, coverZ0 + 0.01).subtract(grown(board, RIM.gap, RIM.z0 - 1, coverZ0 + 1)))
@@ -186,22 +186,13 @@ const main = async () => {
         cuts.push(disc(SCREW.clear, x, y, -1, CASE_TOP + 1))
         cuts.push(Manifold.cylinder(sink - SCREW.clear / 2 + 0.01, SCREW.clear / 2, sink + 0.01, 48).translate([x, -y, CASE_TOP - (sink - SCREW.clear / 2)]))
     }
-    // the hook arms, the rim open over them; rooms for them to bend in
-    const inner = 0                                         // (the rim's inside is the board's outline grown by RIM.gap)
-    for (const A of ARMS) {
-        const alongY = A.side === '-x'
-        const lo = Math.min(A.root, A.free), hi = Math.max(A.root, A.free)
-        const face = alongY ? OUTLINE.reduce((m, [x]) => Math.min(m, x), 0) - RIM.gap - RIM.wall : 13 + RIM.gap + RIM.wall
-        const wallIn = alongY ? face + RIM.wall : face - RIM.wall
-        const out = alongY ? -1 : 1
-        // in KiCad coords: -x side: x from face to wallIn, y from lo..hi; +y side: y from wallIn..face, x lo..hi
-        const span = (a0, a1, z0, z1, d0 = 0, d1 = 0) => alongY ? box(Math.min(face, wallIn) - d0, Math.max(face, wallIn) + d1, a0, a1, z0, z1)
-                                                                : box(a0, a1, Math.min(face, wallIn) - d0, Math.max(face, wallIn) + d1, z0, z1)
-        const freeEnd = A.free, rootEnd = A.root, dirn = Math.sign(A.free - A.root)
-        cuts.push(span(Math.min(rootEnd + dirn * ARM.post, freeEnd + dirn * GAP), Math.max(rootEnd + dirn * ARM.post, freeEnd + dirn * GAP), 0, holdTop + GAP, 0.1, 0.1))
-        cuts.push(span(Math.min(freeEnd - dirn * LEVER.length, freeEnd + dirn * GAP), Math.max(freeEnd - dirn * LEVER.length, freeEnd + dirn * GAP), 0, coverZ0 + 1, 0.1, 0.1))
-        tabs.push({A, alongY, face, wallIn, out, dirn, span})
-    }
+    // the hook arm, the rim open over it; a room for it to bend in
+    // (in KiCad coords: x from the arm's face to the rim's inside, d0 and d1 more, y from a0 to a1; dirn the way from
+    // the arm's root to its free end)
+    const span = (a0, a1, z0, z1, d0 = 0, d1 = 0) => box(ARM_FACE - d0, ARM_IN + d1, a0, a1, z0, z1)
+    const dirn = Math.sign(ARM.free - ARM.root)
+    cuts.push(span(Math.min(ARM.root + dirn * ARM.post, ARM.free + dirn * GAP), Math.max(ARM.root + dirn * ARM.post, ARM.free + dirn * GAP), 0, holdTop + GAP, 0.1, 0.1))
+    cuts.push(span(Math.min(ARM.free - dirn * LEVER.length, ARM.free + dirn * GAP), Math.max(ARM.free - dirn * LEVER.length, ARM.free + dirn * GAP), 0, coverZ0 + 1, 0.1, 0.1))
     let frame = Manifold.union(parts).subtract(Manifold.union(cuts))
     // the stops (after the window's cut, which they stand in): the posts on the board, carved by the ball's cavity, each
     // ball's hole along the line to the ball's centre, from inside the cavity
@@ -220,7 +211,7 @@ const main = async () => {
     // the roof: on the matrix's side (the board's -y) from the ball's axis, over the lens's window; on the user's side
     // only over the header
     const ySplit = L.y1 + 0.5, userX = SENSOR.x0 - STOP.user
-    const [ux, uy] = posts[Math.min(...STOP.azimuths)]          // the user's side's post (model y up)
+    const [ux] = posts[Math.min(...STOP.azimuths)]              // the user's side's post (model y up)
     // the matrix's side's wall, and the roof over it, start where the ball's cavity leaves the wall 1.2 mm: nearer the
     // axis the cavity hollows the wall to a thin skin (the 25 mm ball's cavity reaches past the wall's face)
     const wallM = AXIS.x + Math.sqrt(Math.max(0, (R + CLEAR + 1.2) ** 2 - (hyM + AXIS.y) ** 2))
@@ -260,26 +251,20 @@ const main = async () => {
                                       box(lx0, lx1, -hyM, ly0 + 0.01, CASE_TOP, zLow + LENS.lip)])
         .subtract(Manifold.sphere(R + CLEAR, SEGMENTS * 2).translate(C)))
     const pieces = []
-    for (const {A, alongY, face, wallIn, out, dirn, span} of tabs) {
-        const lo = Math.min(A.root, A.free), hi = Math.max(A.root, A.free)
-        pieces.push(span(Math.min(A.root, A.root + dirn * ARM.post), Math.max(A.root, A.root + dirn * ARM.post), RIM.z0, coverZ0 + 0.01))   // root post
-        pieces.push(span(lo, hi, ARM.z0, holdTop))                                                                                      // the arm
+    {
+        const lo = Math.min(ARM.root, ARM.free), hi = Math.max(ARM.root, ARM.free)
+        pieces.push(span(Math.min(ARM.root, ARM.root + dirn * ARM.post), Math.max(ARM.root, ARM.root + dirn * ARM.post), RIM.z0, coverZ0 + 0.01))   // root post
+        pieces.push(span(lo, hi, ARM.z0, holdTop))                                                                                              // the arm
         // the hook: its section across the arm, swept along it; the lever at the free end, up through the cover
-        const h0 = Math.min(A.free, A.free - dirn * HOOK.length), h1 = Math.max(A.free, A.free - dirn * HOOK.length)
+        const h0 = Math.min(ARM.free, ARM.free - dirn * HOOK.length), h1 = Math.max(ARM.free, ARM.free - dirn * HOOK.length)
         const zf = holdTop - HOOK.flat, z0 = zf - HOOK.ramp
-        const across = [[face, z0], [face, holdTop], [face + out * HOOK.reach, holdTop], [face + out * HOOK.reach, zf]]
-        pieces.push(Manifold.hull(across.flatMap(([c, z]) => alongY ? [[c, -h0, z], [c, -h1, z]] : [[h0, -c, z], [h1, -c, z]])))
-        const l0 = Math.min(A.free, A.free - dirn * LEVER.length), l1 = Math.max(A.free, A.free - dirn * LEVER.length)
-        const t0 = out > 0 ? face - LEVER.t : face, t1 = out > 0 ? face : face + LEVER.t
-        pieces.push(alongY ? rbox(Math.min(t0, t1), Math.max(t0, t1), l0, l1, ARM.z0, CASE_TOP + LEVER.over, ROUND.lever)
-                           : rbox(l0, l1, Math.min(t0, t1), Math.max(t0, t1), ARM.z0, CASE_TOP + LEVER.over, ROUND.lever))
+        const across = [[ARM_FACE, z0], [ARM_FACE, holdTop], [ARM_FACE - HOOK.reach, holdTop], [ARM_FACE - HOOK.reach, zf]]
+        pieces.push(Manifold.hull(across.flatMap(([c, z]) => [[c, -h0, z], [c, -h1, z]])))
+        const l0 = Math.min(ARM.free, ARM.free - dirn * LEVER.length), l1 = Math.max(ARM.free, ARM.free - dirn * LEVER.length)
+        pieces.push(rbox(ARM_FACE, ARM_FACE + LEVER.t, l0, l1, ARM.z0, CASE_TOP + LEVER.over, ROUND.lever))
         // its room in the cover, and the seat's and the frame's clear of the arm bending in
-        const room = alongY ? box(Math.min(face, wallIn) - 0.5, Math.max(face, wallIn) + LEVER.t + BEND, l0 - 0.4, l1 + 0.4, coverZ0 - 1, CASE_TOP + 1)
-                            : box(l0 - 0.4, l1 + 0.4, Math.min(face, wallIn) - LEVER.t - BEND, Math.max(face, wallIn) + 0.5, coverZ0 - 1, CASE_TOP + 1)
-        frame = frame.subtract(room)
-        const bend = alongY ? box(wallIn, wallIn + BEND, lo - GAP, hi + GAP, -0.1, holdTop + GAP)
-                            : box(lo - GAP, hi + GAP, wallIn - BEND, wallIn, -0.1, holdTop + GAP)
-        frame = frame.subtract(bend)
+        frame = frame.subtract(box(ARM_FACE - 0.5, ARM_IN + LEVER.t + BEND, l0 - 0.4, l1 + 0.4, coverZ0 - 1, CASE_TOP + 1))
+        frame = frame.subtract(box(ARM_IN, ARM_IN + BEND, lo - GAP, hi + GAP, -0.1, holdTop + GAP))
     }
     // the tongue at the +x end, and the cover there back from the opening's edge
     {
